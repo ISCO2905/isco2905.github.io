@@ -3,223 +3,910 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isaac Cohen · Isaac TV</title>
+<title>Isaac Cohen · Producteur exécutif</title>
+<meta name="description" content="Isaac Cohen, producteur exécutif : YouTube, publicité, télévision, plateformes, cinéma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Syne:wght@700;800&family=Unbounded:wght@600;800&family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#070707;color:#ededed;font:15px/1.5 Inter,system-ui,sans-serif}
-  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,40px)}
-  .live{display:flex;align-items:center;gap:10px;background:#0b0b0c;border:1px solid #2a2a2a;border-radius:10px;padding:8px 14px;font:600 22px/1 ui-monospace,monospace}
-  .dot{width:9px;height:9px;border-radius:50%;background:#ff2d2d;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:.2}}
-  .tv{position:relative;margin:0 auto;width:min(1100px,94vw);aspect-ratio:16/9;background:#000;border:10px solid #0b0b0c;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-  .tv .idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#888}
-  .bar{width:min(1100px,94vw);margin:12px auto 0;display:flex;gap:12px;align-items:center}
-  .bar button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:15px;cursor:pointer}
-  .prog{flex:1;height:4px;background:#333;border-radius:2px;cursor:pointer}.prog i{display:block;height:4px;width:0;background:#ff3b30;border-radius:2px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding:28px clamp(16px,4vw,40px)}
-  .card{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:transform .28s}
-  .card:hover{transform:translateY(-8px) scale(1.03)}
-  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.5)}
-  .card b{display:block;margin-top:8px;font-size:14px}.card span{font-size:12px;color:#9a9a9a}
+body{margin:0;background:#070707}
+a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
+.curT,.curT *{cursor:none!important}
+@keyframes recT{50%{opacity:.2}}
+@keyframes hintT{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes shakeA{20%{transform:translate(-7px,2px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@keyframes shakeB{20%{transform:translate(7px,-2px)}40%{transform:translate(-6px,3px)}60%{transform:translate(3px,-1px)}80%{transform:translate(-2px,0)}}
+@keyframes shardT{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.7);opacity:0}}
+@keyframes crackT{from{stroke-dashoffset:7000}to{stroke-dashoffset:0}}
+@keyframes splashT{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.05)}}
+@keyframes inT{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.recT{animation:recT 1s steps(1) infinite}.hintT{animation:hintT 1.8s ease-in-out infinite}
+.shakeA{animation:shakeA .35s ease-out}.shakeB{animation:shakeB .35s ease-out}
+.shardT{animation:shardT 1s cubic-bezier(.3,.1,.6,1) forwards}
+.crackT{stroke-dasharray:7000;animation:crackT .6s ease-out both}
+.splashT{animation:splashT .8s cubic-bezier(.2,.7,.2,1) both}.inT{animation:inT .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mqT{to{transform:translateX(-50%)}}.mqT{animation:mqT 24s linear infinite}.mqT2{animation:mqT 40s linear infinite}
+@keyframes hitA{0%{transform:rotate(0)}35%{transform:rotate(-38deg)}60%{transform:rotate(12deg)}100%{transform:rotate(0)}}@keyframes hitB{0%{transform:rotate(0)}35%{transform:rotate(-40deg)}60%{transform:rotate(14deg)}100%{transform:rotate(0)}}.hitA{animation:hitA .35s ease-out}.hitB{animation:hitB .35s ease-out}
+.liftT{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease}.liftT:hover,.liftT:focus-visible{transform:translateY(-8px) scale(1.04);box-shadow:0 18px 34px rgba(0,0,0,0.6)!important;z-index:2}
+.appT{transition:transform .25s ease,box-shadow .25s ease}.tabT{transition:bottom .35s cubic-bezier(.2,.7,.2,1)}.tabT:hover{bottom:-40px!important}.icoT{transition:transform .2s}button:active .icoT{transform:scale(.9)}
+.rowT::-webkit-scrollbar,.scrollT::-webkit-scrollbar{display:none}
+.frostT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.crystalT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23c%29'/%3E%3C/svg%3E")}
+.patchT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5 -2.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");background-size:900px 900px}
+.iceT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.06' numOctaves='4' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4 -2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23i%29'/%3E%3C/svg%3E");background-size:700px 700px}
+.marbleT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.53 0 0 0 0 0.5 0 0 0 -9 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")}
 </style>
+<style>.ytMount iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
-<header>
-  <strong>Isaac Cohen · Isaac TV</strong>
-  <div class="live"><span class="dot"></span><span id="total">—</span></div>
-</header>
-<div class="tv" id="tv"><div class="idle" id="idle">Choisissez une vidéo</div></div>
-<div class="bar"><button id="pp" aria-label="Lecture ou pause">❚❚</button><div class="prog" id="prog"><i id="fill"></i></div><span id="time">0:00 / 0:00</span></div>
-<div class="grid" id="grid"></div>
+<div id="root"></div>
+<template id="tpl">
+<div class="curT" onMouseMove="{{onMove}}" onMouseOver="{{onOver}}" onMouseLeave="{{onLeave}}" style="position: relative; height: 100vh; overflow: hidden; background: #070707; color: #ededed; font-family: 'Geist Mono', ui-monospace, monospace">
+<div class="scrollT" ref="{{setBox}}" onScroll="{{onScroll}}" style="height: 100%; overflow-y: {{ov}}; scrollbar-width: none">
 
+  <div style="height: 2400px">
+    <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; transform: perspective(1100px) rotateX({{tiltA}}deg); transform-origin: 50% 100%; opacity: {{tiltO}}">
+      <div style="position: absolute; inset: 0; perspective: 900px; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
+        <div style="position: absolute; inset: 0; transform-style: preserve-3d">
+          <sc-for list="{{posters}}" as="p" hint-placeholder-count="16">
+            <a href="#" aria-label="{{p.t}}" style="position: absolute; left: 50%; top: 50%; width: 320px; height: 180px; margin: -90px 0 0 -160px; transform: translate3d({{p.x}}px, {{p.y}}px, {{p.z}}px) scale({{p.k}}); opacity: {{p.o}}; filter: blur({{p.b}}px); background: #111; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #ffffff">
+              <img src="{{p.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0))"></span>
+              <span style="position: absolute; left: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 4px">
+                <span style="font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1">{{p.t}}</span>
+                <span style="font-family: 'Anton', sans-serif; font-size: 15px; letter-spacing: 0.02em">{{p.r}}</span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; mix-blend-mode: difference; text-align: center; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
+        <h1 style="margin: 0; font-family: {{nameFamily}}; font-style: {{nameStyle}}; font-weight: {{nameWeight}}; font-size: {{nameSize}}; line-height: 0.95; letter-spacing: {{nameTrack}}; text-transform: {{nameCase}}; color: #ffffff">Isaac Cohen</h1>
+        <p style="margin: 20px 0 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #ffffff">Producteur exécutif</p>
+
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; top: calc(50% + clamp(78px, 9vw, 118px)); display: flex; flex-direction: column; align-items: center; pointer-events: none; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
+        <div style="display: flex; align-items: center; gap: 4px; color: #ffffff; padding: 8px; border-radius: 10px; background: #0b0b0c; border: 1px solid #2a2a2a; box-shadow: 0 14px 40px rgba(0,0,0,0.6)">
+          <sc-for list="{{liveDigits}}" as="dg" hint-placeholder-count="10">
+            <span style="width: {{dg.w}}px; height: 46px; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; background: {{dg.bg}}; border-radius: 4px; border-bottom: 2px solid #000">{{dg.c}}</span>
+          </sc-for>
+        </div>
+        <div style="margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 999px; background: #0b0b0c; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #ffffff"><span class="recT" style="width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d"></span>En direct · vues cumulées</div>
+      </div>
+
+      <div style="position: absolute; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
+        <a href="{{mailto}}" style="display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 6px; background: #ff2d2d; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(255, 45, 45, 0.3)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"></path><path d="M4 7l8 6 8-6"></path></svg>Travaillons ensemble</a>
+        <a href="#" download style="display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 6px; border: 1.5px solid #c13bff; color: #e7b8ff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; background: rgba(176, 38, 255, 0.12); box-shadow: 0 0 18px rgba(193, 59, 255, 0.55), inset 0 0 12px rgba(193, 59, 255, 0.25); text-shadow: 0 0 8px rgba(214, 120, 255, 0.8)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Télécharger mon C.V</a>
+      </div>
+
+
+      <div style="position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: {{hintOp}}"><span class="hintT" style="display: inline-block">Scroll ↓</span></div>
+
+      <sc-if value="{{showGlass}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{tap}}" aria-label="Tapotez trois fois pour casser la barrière" class="{{shakeClass}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; opacity: {{glassOp}}; background: rgba(196, 224, 238, 0.62); color: #08202e; font-family: 'Geist Mono', ui-monospace, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; overflow: hidden">
+          <span class="frostT" style="position: absolute; inset: 0; opacity: 0.42; mix-blend-mode: screen; pointer-events: none"></span>
+          <span class="crystalT" style="position: absolute; inset: 0; opacity: 0.85; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.15) 35%, #000000 85%); mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.15) 35%, #000000 85%)"></span>
+          <span class="patchT" style="position: absolute; inset: 0; opacity: 0.6; mix-blend-mode: screen; pointer-events: none"></span>
+          <span class="iceT" style="position: absolute; inset: -10%; opacity: 0.5; mix-blend-mode: screen; transform: rotate(-8deg); pointer-events: none"></span>
+          <span style="position: absolute; inset: 0; box-shadow: inset 0 0 220px rgba(70, 130, 165, 0.45); pointer-events: none"></span>
+          <span style="position: absolute; left: -20%; top: -40%; width: 60%; height: 180%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 45%, rgba(255,255,255,0) 100%); transform: rotate(24deg); pointer-events: none"></span>
+          <span style="position: absolute; right: 8%; top: -40%; width: 12%; height: 180%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%); transform: rotate(24deg); pointer-events: none"></span>
+          <sc-for list="{{drops}}" as="dr" hint-placeholder-count="0">
+            <span style="position: absolute; left: {{dr.x}}%; top: {{dr.y}}%; width: {{dr.s}}px; height: {{dr.h}}px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 0 48%, rgba(255,255,255,0.85) 60%, rgba(255,255,255,0.15) 72%, rgba(255,255,255,0) 74%); opacity: {{dr.o}}; pointer-events: none"></span>
+          </sc-for>
+          <span style="position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 0 0 6px rgba(255,255,255,0.12), inset 0 0 140px rgba(255,255,255,0.55); pointer-events: none"></span>
+          <svg aria-hidden="true" viewBox="0 0 {{vbW}} {{vbH}}" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+            <path d="{{ferns}}" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-linecap="round"></path>
+            <sc-for list="{{cracks}}" as="ck" hint-placeholder-count="0">
+              <path class="crackT" d="{{ck.d}}" fill="none" stroke="rgba(20, 45, 60, 0.45)" stroke-width="1.6" stroke-linejoin="round" transform="translate(0.8 0.8)"></path>
+              <path class="crackT" d="{{ck.d}}" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="1.1" stroke-linejoin="round"></path>
+              <circle cx="{{ck.x}}" cy="{{ck.y}}" r="{{ck.r}}" fill="rgba(255,255,255,0.85)" stroke="rgba(20,45,60,0.35)" stroke-width="1"></circle>
+            </sc-for>
+          </svg>
+          <span style="position: relative; font-family: 'Instrument Serif', serif; font-size: clamp(40px, 6.5vw, 92px); line-height: 1; text-align: center; padding: 0 24px; color: #08202e; text-shadow: 0 1px 0 rgba(255,255,255,0.6)">Cassez la barrière<br><em>entre nous.</em></span>
+          <span style="position: relative; display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #08202e">
+            Tapotez 3 fois
+            <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+              <span style="width: 11px; height: 11px; border: 1.5px solid #08202e; background: {{d.bg}}"></span>
+            </sc-for>
+          </span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{shatter}}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+          <sc-for list="{{shards}}" as="sh" hint-placeholder-count="0">
+            <div class="shardT" style="position: absolute; inset: 0; clip-path: {{sh.clip}}; --dx: {{sh.dx}}; --dy: {{sh.dy}}; --r: {{sh.r}}; transform-origin: {{sh.ox}}px {{sh.oy}}px; animation-delay: {{sh.dl}}s; background: rgba(196, 224, 238, 0.75); box-shadow: inset 0 0 30px rgba(255,255,255,0.7)">
+              <div class="frostT" style="position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: screen"></div>
+              <div class="crystalT" style="position: absolute; inset: 0; opacity: 0.6"></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{broken}}" hint-placeholder-val="{{ false }}">
+    <section style="transform: perspective(1100px) rotateX({{tiltB}}deg); transform-origin: 50% 0%; height: 100vh; overflow: hidden; box-sizing: border-box; padding: clamp(72px, 12vh, 96px) clamp(16px, 4vw, 40px) clamp(40px, 8vh, 120px); display: flex; flex-direction: column; justify-content: center; max-width: 1280px; margin: 0 auto">
+      <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a; margin-bottom: 40px">Au compteur</div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px)">
+        <sc-for list="{{stats}}" as="st" hint-placeholder-count="3">
+          <div style="opacity: {{st.o}}; transform: translateY({{st.y}}px)">
+            <div style="font-family: 'Anton', sans-serif; font-size: clamp(34px, 9vw, 128px); line-height: 1; color: {{st.c}}">{{st.n}}</div>
+            <div style="height: 4px; background: #1c1c1c; margin: 16px 0 12px"><div style="height: 4px; width: {{st.w}}; background: {{st.c}}"></div></div>
+            <div style="font-size: clamp(9px, 1.6vw, 12px); letter-spacing: 0.14em; text-transform: uppercase">{{st.l}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top: clamp(28px, 6vh, 56px); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a">Ils m'ont fait confiance</div>
+      <div style="margin-top: 18px; display: flex; align-items: center; gap: 12px">
+      <div class="rowT logosT" ref="{{setLogos}}" onMouseMove="{{logoMove}}" onMouseLeave="{{logoLeave}}" onMouseEnter="{{logoEnter}}" style="flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 18px 0; user-select: none">
+        <div style="display: inline-flex; gap: 20px">
+          <sc-for list="{{logos}}" as="lg" hint-placeholder-count="20">
+            <span style="flex: none; width: 150px; height: 56px; border: 1px dashed #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0.14em; color: #8a8a8a">[ LOGO {{lg.n}} ]</span>
+          </sc-for>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <div style="height: 350vh">
+      <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #ebeae7">
+        <div style="position: absolute; left: {{imgL}}px; top: {{imgT}}px; width: {{imgW}}px; height: {{imgH}}px; transform: translate({{camX}}px, {{camY}}px) scale({{camS}}); transform-origin: {{orgX}}px {{orgY}}px">
+          <img src="salon.webp" alt="Salon blanc minimaliste avec un grand écran mural et des trophées" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+          <div style="position: absolute; left: 30.641%; top: 13.299%; width: 42.170%; height: 35.052%; background: #050608"></div>
+        </div>
+
+        <div style="position: absolute; left: {{hbL}}px; top: {{hbT}}px; width: {{hbW}}px; height: {{hbH}}px; transform: scale({{hbK}}); transform-origin: 0 0; overflow: hidden; background: #050608; pointer-events: {{hubPE}}; container-type: size; font-family: 'Inter', system-ui, sans-serif; color: #ffffff">
+
+          <div style="position: absolute; inset: 0; background: {{ftBg}}; transition: background .5s"></div>
+          <div style="position: absolute; right: 0; top: 0; width: 62%; height: 72%; background: {{ftTint}}; transition: background .5s; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); overflow: hidden">[ VISUEL DU PROJET PHARE ]<sc-if value="{{ftHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{ftImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #050608 0%, rgba(5,6,8,0.85) 32%, rgba(5,6,8,0) 62%), linear-gradient(0deg, #050608 30%, rgba(5,6,8,0) 62%)"></div>
+
+          <sc-if value="{{showHome}}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: clamp(64px, 14cqh, 92px); box-sizing: border-box">
+              <div style="padding: 0 clamp(16px, 3.75cqw, 48px); max-width: 640px">
+                <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{ftC}}">Projet phare · {{ftK}}</div>
+                <div style="font-family: 'Instrument Serif', serif; font-size: clamp(36px, 4.7cqw, 60px); line-height: 0.95; margin: 10px 0">{{ftT}}</div>
+                <div style="font-size: clamp(13px, 1.25cqw, 16px); color: rgba(255,255,255,0.7); margin-bottom: 16px">{{ftR}} · [Année] · [Votre rôle] · [XX] M vues</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ftPlay}}" style="border: 0; padding: 10px 20px; border-radius: 6px; background: #ffffff; color: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px">▶ Regarder</button><a href="#" style="padding: 10px 20px; border-radius: 6px; background: rgba(255,255,255,0.14); color: #ffffff; font-weight: 600; font-size: 14px">Fiche projet</a></div>
+              </div>
+              <div style="flex: 1 1 auto; min-height: 12px"></div>
+              <div style="padding-left: clamp(16px, 3.75cqw, 48px)">
+                <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: rgba(255,255,255,0.85)">Mes projets phares</div>
+                <div class="rowT" style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 12px 16px 6px 4px">
+                  <sc-for list="{{featThumbs}}" as="th" hint-placeholder-count="5">
+                    <button type="button" class="liftT" onClick="{{th.play}}" onMouseEnter="{{th.pick}}" onFocus="{{th.pick}}" aria-label="Regarder {{th.t}}" style="width: clamp(170px, 17cqw, 220px); aspect-ratio: 16 / 9; border-radius: 8px; border: 0; padding: 0; background: {{th.bg}}; position: relative; overflow: hidden; flex: none; box-shadow: {{th.sh}}; color: #ffffff; font-family: 'Inter', sans-serif; text-align: left">
+                      <sc-if value="{{th.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{th.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+                      <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0))"></span>
+                      <span style="position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 11px">▶</span>
+                      <span style="position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{th.t}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="margin-top: clamp(10px, 2.5cqh, 18px); background: rgba(12, 13, 16, 0.92); border-top: 1px solid rgba(255,255,255,0.06); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(8px, 1.25cqw, 16px); padding: clamp(12px, 3cqh, 24px) clamp(12px, 3.75cqw, 48px)">
+                <sc-for list="{{apps}}" as="a" hint-placeholder-count="7">
+                  <button type="button" class="appT" onMouseEnter="{{a.focus}}" onFocus="{{a.focus}}" onClick="{{a.open}}" aria-label="Ouvrir {{a.k}}" style="flex: none; width: clamp(76px, 11.7cqw, 150px); height: clamp(70px, 13.5cqh, 86px); border-radius: 14px; border: 0; background: {{a.tile}}; color: {{a.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transform: scale({{a.sc}}); box-shadow: {{a.sh}}; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600">
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="{{a.fill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.d}}"></path></svg>
+                    {{a.k}}
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showApp}}" hint-placeholder-val="{{ false }}">
+            <div class="inT" style="position: absolute; inset: 0; background: #08090b">
+              <div style="position: absolute; right: 0; top: 0; width: 70%; height: 62%; background: {{appTint}}; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); overflow: hidden">[ BANDE-ANNONCE ]<sc-if value="{{appHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{appImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></div>
+              <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #08090b 0%, rgba(8,9,11,0.9) 30%, rgba(8,9,11,0) 60%), linear-gradient(0deg, #08090b 38%, rgba(8,9,11,0) 66%)"></div>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: clamp(64px, 13cqh, 84px) 0 clamp(16px, 3.5cqh, 24px) clamp(16px, 3.75cqw, 48px); box-sizing: border-box">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px">
+                  <button type="button" onClick="{{home}}" aria-label="Retour à l'accueil" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.3); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                  <span style="width: 36px; height: 36px; border-radius: 10px; background: {{appC}}; display: flex; align-items: center; justify-content: center; color: {{appInk}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{appFill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{appD}}"></path></svg></span>
+                  <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{appC}}">{{appK}}</span>
+                </div>
+                <div style="max-width: 600px; padding-right: 16px">
+                  <div style="font-family: 'Instrument Serif', serif; font-size: clamp(34px, 4.7cqw, 60px); line-height: 0.95; margin-bottom: 10px">{{appTitle}}</div>
+                  <div style="font-size: clamp(13px, 1.25cqw, 16px); color: rgba(255,255,255,0.7); margin-bottom: 18px">{{appClient}} · [Année] · [Votre rôle] · [XX] vues</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <button type="button" onClick="{{appPlay}}" style="border: 0; padding: 12px 24px; border-radius: 8px; background: #ffffff; color: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px">▶ Regarder</button>
+                    <a href="#" style="padding: 12px 24px; border-radius: 8px; background: rgba(255,255,255,0.14); color: #ffffff; font-weight: 600; font-size: 15px">Fiche projet</a>
+                  </div>
+                </div>
+                <div style="flex: 1 1 auto; min-height: 12px"></div>
+                <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px">Tous les projets</div>
+                <div class="rowT" style="display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 12px 48px 4px 4px">
+                  <sc-for list="{{appThumbs}}" as="g" hint-placeholder-count="6">
+                    <button type="button" class="liftT" onClick="{{g.play}}" aria-label="Regarder {{g.t}}" style="flex: none; width: clamp(150px, 16.4cqw, 210px); border: 0; padding: 0; background: transparent; text-align: left; font-family: 'Inter', sans-serif">
+                      <div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: {{g.bg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{g.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{g.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.45); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px">▶</span></div>
+                      <div style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #ffffff">{{g.t}}</div>
+                      <div style="font-size: 12px; color: rgba(255,255,255,0.6)">{{g.r}}</div>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{showPlay}}" hint-placeholder-val="{{ false }}">
+            <div class="inT" style="position: absolute; inset: 0; z-index: 25; background: #000000">
+              <div style="position: absolute; inset: 0; background: {{plBg}}; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: 0.16em; color: rgba(255,255,255,0.6)">[ VIDÉO — {{plT}} ]</div>
+              <sc-if value="{{plHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{plImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000000; display: block"></sc-if>
+              <div class="ytMount" style="position: absolute; inset: 0; z-index: 1"></div>
+              <sc-if value="{{plShowBig}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{togglePlay}}" aria-label="Lire la vidéo" style="position: absolute; left: 50%; top: 50%; width: 92px; height: 64px; margin: -32px 0 0 -46px; border: 0; border-radius: 18px; background: #ff0033; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"></path></svg></button></sc-if>
+              <div style="position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(14px, 3.5cqh, 24px) clamp(14px, 2.5cqw, 32px); display: flex; align-items: center; gap: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0)); pointer-events: none">
+                <button type="button" onClick="{{closePlay}}" aria-label="Fermer la vidéo" style="pointer-events: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 700">{{plT}}</div><div style="font-size: 13px; color: rgba(255,255,255,0.7)">{{plK}} · {{plR}}</div></div>
+
+              </div>
+              <sc-if value="{{plFake}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 20px clamp(14px, 2.5cqw, 32px) 24px; background: linear-gradient(0deg, rgba(0,0,0,0.75), rgba(0,0,0,0))">
+                <div style="height: 4px; border-radius: 2px; background: rgba(255,255,255,0.25)"><div style="height: 4px; border-radius: 2px; width: {{plProg}}; background: {{plC}}"></div></div>
+                <div style="display: flex; align-items: center; gap: 16px; margin-top: 14px; font-size: 13px">
+                  <button type="button" onClick="{{togglePlay}}" aria-label="Lecture ou pause" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #ffffff; color: #000000; font-size: 14px">{{plIcon}}</button>
+                  <span style="font-family: 'Geist Mono', monospace">{{plTime}} / [durée]</span>
+                </div>
+              </div></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{searchOpen}}" hint-placeholder-val="{{ false }}">
+            <div class="inT" style="position: absolute; inset: 0; z-index: 15; background: rgba(6, 7, 9, 0.97); padding: clamp(70px, 15cqh, 96px) clamp(16px, 3.75cqw, 48px) 24px; box-sizing: border-box; overflow-y: auto">
+              <label style="position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; background: #1c1d22; border: 1px solid rgba(255,255,255,0.12)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+                <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Rechercher un projet</span>
+                <input type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Projet, marque, catégorie…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 18px">
+              </label>
+              <div style="font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.75); margin: 22px 0 12px">{{searchTitle}}</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px">
+                <sc-for list="{{results}}" as="rs" hint-placeholder-count="5">
+                  <button type="button" class="liftT" onClick="{{rs.play}}" aria-label="Regarder {{rs.t}}" style="border: 0; padding: 0; background: transparent; text-align: left; color: #ffffff; font-family: 'Inter', sans-serif">
+                    <div style="aspect-ratio: 16 / 9; border-radius: 10px; background: {{rs.bg}}; position: relative; overflow: hidden"><sc-if value="{{rs.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{rs.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><span style="position: absolute; left: 10px; top: 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">{{rs.k}}</span><span style="position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; font-size: 11px">▶</span></div>
+                    <div style="margin-top: 8px; font-size: 14px; font-weight: 600">{{rs.t}}</div>
+                    <div style="font-size: 12px; color: rgba(255,255,255,0.6)">{{rs.r}}</div>
+                  </button>
+                </sc-for>
+              </div>
+              <sc-if value="{{noResult}}" hint-placeholder-val="{{ false }}"><div style="color: rgba(255,255,255,0.6); font-size: 15px">Aucun projet ne correspond.</div></sc-if>
+            </div>
+          </sc-if>
+
+          <div style="position: absolute; left: 0; right: 0; top: 0; z-index: 20; padding: clamp(12px, 4cqh, 26px) clamp(14px, 3.75cqw, 48px); display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: rgba(255,255,255,0.88); pointer-events: none">
+            <div style="display: flex; align-items: center; gap: 10px; pointer-events: auto"><button type="button" onClick="{{tvHome}}" aria-label="Accueil de la télé" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button><span style="width: 32px; height: 32px; border-radius: 50%; background: #c2a36b; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">IC</span><span>Isaac Cohen</span></div>
+            <div style="position: relative; display: flex; align-items: center; gap: 8px; pointer-events: auto">
+              <button type="button" onClick="{{toggleWifi}}" aria-label="Wi-Fi" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{wifiBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="20" r="1"></circle></svg></button>
+              <button type="button" onClick="{{toggleSearch}}" aria-label="Rechercher" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{searchBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></button>
+              <span style="font-weight: 600; font-size: 17px; margin-left: 4px">{{clock}}</span>
+              <sc-if value="{{wifiOpen}}" hint-placeholder-val="{{ false }}">
+                <div class="inT" style="position: absolute; right: 0; top: 52px; width: min(320px, 86cqw); background: rgba(28, 29, 34, 0.97); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-size: 14px">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 14px"><span>Wi-Fi</span><span style="width: 40px; height: 22px; border-radius: 11px; background: #30d158; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #ffffff"></span></span></div>
+                  <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.08)">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#30d158" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
+                    <span style="flex: 1"><span style="display: block; font-weight: 700">L'AVENIR</span><span style="font-size: 12px; color: #30d158">Connecté</span></span>
+                    <span style="color: #30d158; font-weight: 700">✓</span>
+                  </div>
+                  <div style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 14px 0 8px">Réseaux disponibles</div>
+                  <button type="button" onClick="{{tryPast}}" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; border: 0; background: transparent; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 14px; text-align: left">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"><path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="20" r="1"></circle></svg>
+                    <span style="flex: 1"><span style="display: block; font-weight: 600">LE_PASSÉ</span><span style="font-size: 12px; color: {{pastC}}">{{pastMsg}}</span></span>
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <sc-if value="{{showSplash}}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; z-index: 30; background: {{splashBg}}; display: flex; align-items: center; justify-content: center">
+              <div class="splashT" style="width: clamp(110px, 12.5cqw, 160px); height: clamp(110px, 12.5cqw, 160px); border-radius: 30%; background: {{appC}}; color: {{appInk}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 80px rgba(0,0,0,0.5)"><svg aria-hidden="true" width="50%" height="50%" viewBox="0 0 24 24" fill="{{appFill}}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{appD}}"></path></svg></div>
+            </div>
+          </sc-if>
+
+          <div style="position: absolute; inset: 0; z-index: 40; background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0) 60%); opacity: {{sheenOp}}; pointer-events: none"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer style="background: #0a0a0a; border-top: 1px solid #222; padding: 72px 40px 40px">
+      <div style="max-width: 1280px; margin: 0 auto">
+        <a href="{{mailto}}" style="display: inline-flex; align-items: center; gap: 16px; font-family: 'Anton', sans-serif; font-size: clamp(44px, 7vw, 96px); line-height: 1; text-transform: uppercase; color: #ffffff">Travaillons ensemble <span style="color: #ff2d2d">↗</span></a>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 56px; font-size: 13px; line-height: 2; color: #b5b5b5">
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Navigation</div>[Projets]<br>[À propos]<br>[Contact]</div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Contact</div>[e-mail]<br>[téléphone]<br>[ville]</div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Réseaux</div>[Instagram]<br>[LinkedIn]<br>[YouTube]</div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Documents</div>[CV à télécharger]<br>[Mentions légales]</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #222; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6f6f"><span>Isaac Cohen · Producteur exécutif</span><span>© 2026 · [à compléter]</span></div>
+        <div style="display: flex; justify-content: center; margin-top: 40px"><button type="button" onClick="{{toTop}}" aria-label="Remonter en haut de page" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #3a3a3a; background: #141414; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button></div>
+      </div>
+    </footer>
+  </sc-if>
+</div>
+
+<button type="button" onClick="{{goHome}}" aria-label="Retour à l'accueil" style="position: absolute; left: 18px; top: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button>
+<header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 32px 24px 84px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: {{chromeOp}}; pointer-events: none">
+  <nav style="display: flex; gap: 28px; pointer-events: auto; mix-blend-mode: difference"><a href="#">Projets</a><a href="#">À propos</a></nav>
+  <a href="#" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #0d0d0d"><span class="recT" style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span>REC · Contact</a>
+</header>
+
+<sc-if value="{{showQuick}}" hint-placeholder-val="{{ false }}">
+  <div class="tabT" style="position: absolute; left: 50%; bottom: -96px; width: 600px; max-width: calc(100% - 24px); transform: translateX(-50%) perspective(900px) rotateX(14deg); transform-origin: 50% 100%; background: #0d0d0f; border-radius: 30px; padding: 14px; box-sizing: border-box; box-shadow: 0 -10px 50px rgba(0,0,0,0.45), inset 0 0 0 2px #2b2b2e, inset 0 0 0 3px #000">
+    <div style="position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #1d2230"></div>
+    <nav aria-label="Accès rapide" style="border-radius: 18px; background: #12141a; background-image: radial-gradient(circle at 20% 0%, #2a2f45 0%, rgba(18,20,26,0) 60%), radial-gradient(circle at 90% 100%, #3a2030 0%, rgba(18,20,26,0) 55%); padding: 18px 18px 110px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{quick}}" as="q" hint-placeholder-count="7">
+        <button type="button" onClick="{{q.open}}" aria-label="Ouvrir {{q.k}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #f2f2f2; font-family: 'Inter', sans-serif; font-size: clamp(9px, 2.4vw, 11px); font-weight: 500; min-width: 0">
+          <span class="icoT" style="width: min(54px, 10vw); height: min(54px, 10vw); border-radius: 26%; background: {{q.c}}; color: {{q.ink}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,0.35)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="{{q.fill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{q.d}}"></path></svg></span>
+          {{q.k}}
+        </button>
+      </sc-for>
+    </nav>
+  </div>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: hidden">
+  <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; transform: translate({{hamX}}px, {{hamY}}px)">
+      <svg class="{{hitClass}}" width="40" height="40" viewBox="0 0 40 40" style="transform-origin: 32px 34px; overflow: visible; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.35))">
+        <defs>
+          <linearGradient id="steelB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f7"></stop><stop offset="0.5" stop-color="#9aa0a8"></stop><stop offset="1" stop-color="#5b6068"></stop></linearGradient>
+          <linearGradient id="gripB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b2b2e"></stop><stop offset="0.5" stop-color="#121214"></stop><stop offset="1" stop-color="#050506"></stop></linearGradient>
+        </defs>
+        <g transform="rotate(42 20 20)">
+          <rect x="18" y="13" width="4" height="25" rx="2" fill="url(#gripB)"></rect>
+          <rect x="17.6" y="15" width="4.8" height="1.6" rx="0.8" fill="#c8a45c"></rect>
+          <path d="M7 9.5 L33 9.5 L35.5 11.5 L33 13.5 L7 13.5 L3.5 11.5 Z" fill="url(#steelB)" stroke="#4a4e55" stroke-width="0.5"></path>
+          <path d="M8 10.3 L32 10.3" stroke="#ffffff" stroke-width="0.6" opacity="0.8"></path>
+        </g>
+      </svg>
+    </div>
+  </sc-if>
+  <svg width="{{lensS}}" height="{{lensS}}" viewBox="-16 -16 32 32" style="position: absolute; left: 0; top: 0; transform: translate({{lensX}}px, {{lensY}}px); opacity: {{lensOp}}; overflow: visible; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45))">
+    <circle r="15.5" fill="#141414" stroke="#000000" stroke-width="0.5"></circle>
+    <circle r="14.6" fill="none" stroke="#4a4a4c" stroke-width="1.6" stroke-dasharray="0.7 0.7" transform="rotate({{lensR}})"></circle>
+    <circle r="13" fill="#0c0c0d" stroke="#2e2e30" stroke-width="0.6"></circle>
+    <circle r="11.6" fill="#2a2a2d"></circle>
+    <polygon points="{{irisPts}}" fill="#0a1024"></polygon>
+    <path d="{{bladeD}}" fill="none" stroke="#5a5a5f" stroke-width="0.45"></path>
+    <circle r="11.6" fill="none" stroke="#000000" stroke-width="0.8"></circle>
+    <ellipse cx="-4.2" cy="-5" rx="3.2" ry="1.5" fill="#ffffff" opacity="0.55" transform="rotate(-35 -4.2 -5)"></ellipse>
+    <circle cx="4.5" cy="4.8" r="1.1" fill="#b89cff" opacity="0.6"></circle>
+    <circle cx="2.8" cy="6.4" r="0.6" fill="#7dffc4" opacity="0.5"></circle>
+  </svg>
+</div>
+</div>
+</template>
 <script>
+/* Mini moteur de rendu : transforme le gabarit de la maquette en page React autonome */
 (function (global) {
   'use strict';
-  const CONFIG = {
-    API_KEY: '',
-    REFRESH_SECONDS: 60,
-    VIDEOS: [
-      { id: 'C8ysBeg72Jg', v: 6086943, t: 'J’ai Arnaqué 10 Arnaqueurs À Paris !' },
-      { id: 'ZGwLEZptsLo', v: 3518348, t: "Le Siège d'Avion Qui Coûte 15 000€ (Première Air France)" },
-      { id: 'hn2mCUPy4jg', v: 2961390, t: "J'ai Testé 10 Promesses De Publicités !" },
-      { id: '8FgqQ319LfA', v: 2524247, t: 'Est-Il Possible De Renta Un Billet d’Avion De 1ère Classe ?' },
-      { id: '4tHTBw8zQJs', v: 2471957, t: 'J’ai Enquêté Sur 10 Lieux Ouverts 24h/24' },
-      { id: 'M3GUup5V1Zw', v: 2375055, t: "J'ai Arnaqué Un Serrurier « Arnaqueur »" },
-      { id: 'fTDf6WoIvqI', v: 2266743, t: 'J’ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)' },
-      { id: '7xYBHMMJDEc', v: 2255935, t: "J'ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
-      { id: 'c3CdBVVSKKg', v: 2243456, t: "J'ai Testé 30 Astuces De Rat !" },
-      { id: 'a43RYL_dYKo', v: 2225931, t: "J'ai Acheté 25 Objets Bannis ! (ILLÉGAL)" },
-      { id: 'tUSQV3_GTXM', v: 2118061, t: 'Est-Il Possible De Renta Un Hôtel All Inclusive ?' },
-      { id: 'xUEBuj27GMA', v: 2106400, t: 'J’ai Testé 10 Lieux Notés 1 Étoile ★☆☆☆☆' },
-      { id: '1GHVXnZpZ2U', v: 2106336, t: 'J’ai Enquêté Sur 30 Objets Générés Par IA !' },
-      { id: 'IQh99dnpt1I', v: 2104714, t: 'Le Jeu Du « Côte À Combien » (ft FastGoodCuisine & Flamby)' },
-      { id: 'xqOVEGJHQOU', v: 2072235, t: "J'ai Acheté 30 Pubs TikTok ! (ARNAQUE OU PAS ?)" },
-      { id: 'bEnN3h-5mWc', v: 1968743, t: 'ARNAQUE OU PAS ? (J’ai Acheté 25 Pubs TikTok)' },
-      { id: '9vSxvlybJnQ', v: 1939941, t: "J'ai Testé 15 Promesses De Publicités !" },
-      { id: 'CSU471M_GNE', v: 1709219, t: "J'ai Testé 15 Astuces Illégales Pour Gagner De l'Argent !" },
-      { id: '7DKX41789M4', v: 1428106, t: 'J’ai Testé 30 Expériences TikTok ! (ARNAQUE OU PAS ?)' },
-      { id: 'yXlRm-ztEc4', v: 1385735, t: 'J’ai Testé Les 10 Pires Hôtels De France ★☆☆☆☆' },
-      { id: 'fWkllJQMLHE', v: 1308173, t: 'J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)' },
-      { id: 'Shf06f_3PiQ', v: 1174703, t: '24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)' },
-      { id: 'iPvdpnAYSxE', v: 851564, t: '4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)' },
-      { id: 'UuckQ2IZ8-E', v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" }
-    ],
-    OFFLINE_AT: Date.UTC(2026, 11, 3, 16, 20),
-    OFFLINE_VIEWS_PER_SEC: 2
-  };
-  const thumb = (id, q) => `https://i.ytimg.com/vi/${id}/${q || 'maxresdefault'}.jpg`;
-  const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
-  const fmtFull = (n) => Math.floor(n).toLocaleString('fr-FR');
-  const fmtTime = (s) => {
-    s = Math.max(0, Math.floor(s || 0));
-    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0');
-  };
-  let apiPromise = null;
-  function loadIframeApi() {
-    if (global.YT && global.YT.Player) return Promise.resolve(global.YT);
-    if (apiPromise) return apiPromise;
-    apiPromise = new Promise((resolve) => {
-      const prev = global.onYouTubeIframeAPIReady;
-      global.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(global.YT); };
-      const s = document.createElement('script');
-      s.src = 'https://www.youtube.com/iframe_api';
-      s.async = true;
-      document.head.appendChild(s);
-    });
-    return apiPromise;
+  const h = React.createElement;
+  const EVENTS = { onclick: 'onClick', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onmousemove: 'onMouseMove', onmouseover: 'onMouseOver', onmousedown: 'onMouseDown', onmouseup: 'onMouseUp', onscroll: 'onScroll', onchange: 'onChange', onfocus: 'onFocus', onblur: 'onBlur', oninput: 'onInput', onkeydown: 'onKeyDown', ontouchstart: 'onTouchStart' };
+  const RENAME = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', crossorigin: 'crossOrigin', srcset: 'srcSet' };
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const ONE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^'.*'$/.test(path)) return path.slice(1, -1);
+    let v = scope;
+    for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
   }
-  class TvPlayer {
-    constructor(container, opts) {
-      this.container = container;
-      this.opts = opts || {};
-      this.player = null;
-      this.timer = null;
-      this.mount = document.createElement('div');
-      this.mount.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
-      container.appendChild(this.mount);
-    }
-    async play(videoId, startSeconds) {
-      const YT = await loadIframeApi();
-      if (this.player && this.player.loadVideoById) {
-        this.player.loadVideoById({ videoId, startSeconds: startSeconds || 0 });
-        return;
-      }
-      await new Promise((resolve) => {
-        this.player = new YT.Player(this.mount, {
-          width: '100%',
-          height: '100%',
-          videoId,
-          host: 'https://www.youtube-nocookie.com',
-          playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, start: startSeconds || 0, origin: location.origin },
-          events: {
-            onReady: (e) => { e.target.playVideo(); resolve(); },
-            onStateChange: (e) => this._state(e.data),
-            onError: (e) => this.opts.onState && this.opts.onState('error', e.data)
-          }
-        });
-        const iframe = this.player.getIframe && this.player.getIframe();
-        if (iframe) iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-      });
-    }
-    _state(code) {
-      const S = global.YT.PlayerState;
-      const name = code === S.PLAYING ? 'playing' : code === S.PAUSED ? 'paused' : code === S.ENDED ? 'ended' : code === S.BUFFERING ? 'buffering' : 'idle';
-      if (this.opts.onState) this.opts.onState(name);
-      clearInterval(this.timer);
-      if (name === 'playing') {
-        this.timer = setInterval(() => {
-          const d = this.player.getDuration() || 0, c = this.player.getCurrentTime() || 0;
-          if (this.opts.onProgress) this.opts.onProgress({ current: c, duration: d, ratio: d ? c / d : 0, label: fmtTime(c) + ' / ' + fmtTime(d) });
-        }, 250);
-      }
-      if (name === 'ended' && this.opts.onEnd) this.opts.onEnd();
-    }
-    toggle() {
-      if (!this.player) return;
-      const st = this.player.getPlayerState();
-      st === global.YT.PlayerState.PLAYING ? this.player.pauseVideo() : this.player.playVideo();
-    }
-    pause() { if (this.player) this.player.pauseVideo(); }
-    seek(ratio) { if (this.player) this.player.seekTo((this.player.getDuration() || 0) * ratio, true); }
-    stop() { clearInterval(this.timer); if (this.player) this.player.stopVideo(); }
-    destroy() { clearInterval(this.timer); if (this.player) this.player.destroy(); this.player = null; this.mount.remove(); }
+  const str = (v) => (v == null ? '' : String(v));
+  function value(raw) {
+    const m = raw.match(ONE);
+    if (m) return (sc) => lookup(m[1], sc);
+    if (!raw.includes('{{')) return () => raw;
+    return (sc) => raw.replace(HOLE, (_, p) => str(lookup(p, sc)));
   }
-  async function fetchStats(ids, key) {
-    const out = [];
-    for (let i = 0; i < ids.length; i += 50) {
-      const chunk = ids.slice(i, i + 50).join(',');
-      const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(chunk)}&key=${encodeURIComponent(key)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('YouTube API ' + res.status);
-      const data = await res.json();
-      (data.items || []).forEach((it) => out.push({ id: it.id, t: it.snippet.title, v: Number(it.statistics.viewCount || 0), date: it.snippet.publishedAt }));
+  function camel(k) {
+    if (k.startsWith('--')) return k;
+    if (k.startsWith('-webkit-')) k = 'Webkit-' + k.slice(8);
+    return k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  }
+  function parseStyle(css) {
+    const out = {};
+    let depth = 0, buf = '';
+    const parts = [];
+    for (const ch of css) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ';' && depth === 0) { parts.push(buf); buf = ''; } else buf += ch;
+    }
+    parts.push(buf);
+    for (const p of parts) {
+      const i = p.indexOf(':');
+      if (i < 0) continue;
+      const k = p.slice(0, i).trim(), v = p.slice(i + 1).trim();
+      if (k) out[camel(k)] = v;
     }
     return out;
   }
-  class LiveCatalog {
-    constructor(onUpdate) {
-      this.onUpdate = onUpdate || (() => {});
-      this.videos = CONFIG.VIDEOS.slice().sort((a, b) => b.v - a.v);
-      this.base = this.videos.reduce((a, x) => a + x.v, 0);
-      this.baseAt = CONFIG.OFFLINE_AT;
-      this.rate = CONFIG.OFFLINE_VIEWS_PER_SEC;
-      this.live = false;
+  function attrName(n, isSvg) {
+    if (EVENTS[n]) return EVENTS[n];
+    if (RENAME[n]) return RENAME[n];
+    if (n.startsWith('aria-') || n.startsWith('data-')) return n;
+    if (isSvg || n.includes('-')) return camel(n);
+    return n;
+  }
+
+  function compile(node, inSvg) {
+    if (node.nodeType === 3) {
+      const t = node.nodeValue;
+      if (!t.trim() && t.includes('\n')) return null;
+      const f = value(t);
+      return (sc) => str(f(sc));
     }
-    async start() {
-      this.onUpdate(this.list(), this.total());
-      if (!CONFIG.API_KEY) return this;
-      const tick = async () => {
-        try {
-          const fresh = await fetchStats(CONFIG.VIDEOS.map((x) => x.id), CONFIG.API_KEY);
-          if (!fresh.length) return;
-          const sum = fresh.reduce((a, x) => a + x.v, 0), now = Date.now();
-          if (this.live && now > this.baseAt) this.rate = Math.max(0, (sum - this.base) / ((now - this.baseAt) / 1000));
-          this.base = sum; this.baseAt = now; this.live = true;
-          this.videos = fresh.sort((a, b) => b.v - a.v);
-          this.onUpdate(this.list(), this.total());
-        } catch (e) { console.warn('[youtube-tv] relevé impossible :', e.message); }
-      };
-      await tick();
-      this._iv = setInterval(tick, CONFIG.REFRESH_SECONDS * 1000);
-      return this;
+    if (node.nodeType !== 1) return null;
+    const tag = node.tagName.toLowerCase();
+    const svg = inSvg || tag === 'svg';
+    const kids = [...node.childNodes].map((c) => compile(c, svg)).filter(Boolean);
+    const renderKids = (sc) => kids.map((k, i) => { const r = k(sc); return r && typeof r === 'object' && !Array.isArray(r) ? React.cloneElement(r, { key: i }) : r; });
+    if (tag === 'sc-for') {
+      const list = value(node.getAttribute('list') || '');
+      const as = node.getAttribute('as') || 'item';
+      return (sc) => (list(sc) || []).map((it, i) => h(React.Fragment, { key: i }, ...renderKids(Object.assign(Object.create(sc), { [as]: it, $index: i }))));
     }
-    stop() { clearInterval(this._iv); }
-    total() { return Math.floor(this.base + Math.max(0, (Date.now() - this.baseAt) / 1000) * this.rate); }
-    list() {
-      return this.videos.map((x, i) => ({ rank: i + 1, id: x.id, title: x.t, views: x.v, viewsLabel: fmtM(x.v) + ' vues', thumb: thumb(x.id), thumbSmall: thumb(x.id, 'hqdefault') }));
+    if (tag === 'sc-if') {
+      const cond = value(node.getAttribute('value') || '');
+      return (sc) => (cond(sc) ? h(React.Fragment, null, ...renderKids(sc)) : null);
+    }
+    if (tag === 'helmet') return null;
+    const attrs = [];
+    for (const a of node.attributes) {
+      if (a.name.startsWith('hint-')) continue;
+      attrs.push([a.name, attrName(a.name, svg), value(a.value)]);
+    }
+    return (sc) => {
+      const props = {};
+      for (const [raw, name, f] of attrs) {
+        let v = f(sc);
+        if (raw === 'style') v = parseStyle(str(v));
+        else if (raw === 'value' && tag === 'input') v = str(v);
+        if (v === undefined) continue;
+        props[name] = v;
+      }
+      return h(tag, props, ...renderKids(sc));
+    };
+  }
+
+  class DCLogic extends React.Component {
+    render() {
+      const vals = this.renderVals ? this.renderVals() : {};
+      return h(React.Fragment, null, ...DCLogic.tree.map((f, i) => { const r = f(vals); return r && typeof r === 'object' ? React.cloneElement(r, { key: i }) : r; }));
     }
   }
-  global.YouTubeTV = { CONFIG, TvPlayer, LiveCatalog, loadIframeApi, fetchStats, thumb, fmtM, fmtFull, fmtTime };
+  DCLogic.mount = function (Comp, tplEl, rootEl, props) {
+    DCLogic.tree = [...tplEl.content.childNodes].map((c) => compile(c, false)).filter(Boolean);
+    ReactDOM.createRoot(rootEl).render(h(Comp, props || {}));
+  };
+  global.DCLogic = DCLogic;
 })(window);
+
 </script>
 <script>
-{
-  const { TvPlayer, LiveCatalog, fmtFull } = window.YouTubeTV;
-  const tv = document.getElementById('tv');
-  const player = new TvPlayer(tv, {
-    onProgress: (p) => { document.getElementById('fill').style.width = (p.ratio * 100) + '%'; document.getElementById('time').textContent = p.label; },
-    onState: (s) => { document.getElementById('pp').textContent = s === 'playing' ? '❚❚' : '▶'; }
-  });
-  const grid = document.getElementById('grid');
-  const catalog = new LiveCatalog((list) => {
-    grid.innerHTML = '';
-    list.forEach((v) => {
-      const b = document.createElement('button');
-      b.className = 'card';
-      const img = document.createElement('img'); img.src = v.thumb; img.alt = ''; img.loading = 'lazy';
-      img.onerror = () => { img.src = v.thumbSmall; };
-      const t = document.createElement('b'); t.textContent = '#' + v.rank + ' · ' + v.title;
-      const s = document.createElement('span'); s.textContent = 'HugoPosé · ' + v.viewsLabel;
-      b.append(img, t, s);
-      b.onclick = () => { document.getElementById('idle')?.remove(); player.play(v.id); tv.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-      grid.appendChild(b);
-    });
-  });
-  catalog.start();
-  setInterval(() => { document.getElementById('total').textContent = fmtFull(catalog.total()) + ' vues'; }, 100);
-  document.getElementById('pp').onclick = () => player.toggle();
-  document.getElementById('prog').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); player.seek((e.clientX - r.left) / r.width); };
+
+let ytApi = null;
+function loadYT() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytApi) return ytApi;
+  ytApi = new Promise((res) => { window.onYouTubeIframeAPIReady = () => res(window.YT); const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); });
+  return ytApi;
 }
+function ytSync(c) {
+  const pl = c.state.play, want = pl && pl.id ? pl.id : null;
+  const m = document.querySelector('.ytMount');
+  if (c._ytId === want && c._ytMount === m && (!m || m.isConnected)) return;
+  if (c._yt) { try { c._yt.destroy(); } catch (e) {} c._yt = null; }
+  c._ytId = want; c._ytMount = m;
+  if (!want || !m) return;
+  m.innerHTML = '';
+  const d = document.createElement('div'); m.appendChild(d);
+  loadYT().then((YT) => {
+    if (c._ytId !== want || c._ytMount !== m) return;
+    c._yt = new YT.Player(d, { width: '100%', height: '100%', videoId: want, host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, origin: location.origin },
+      events: { onReady: (e) => { try { e.target.playVideo(); } catch (x) {} } } });
+  });
+}
+
+const CONTACT_EMAIL = 'cohenisaac141@gmail.com';
+// Vidéos HugoPosé produites par Isaac, classées par vues (relevé du 3 décembre 2026, 17 h 20)
+const VIDEOS = [
+  { id: "C8ysBeg72Jg", v: 6086943, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
+  { id: "ZGwLEZptsLo", v: 3518348, t: "Le Siège d'Avion Qui Coûte 15 000€ (Première Air France)" },
+  { id: "hn2mCUPy4jg", v: 2961390, t: "J'ai Testé 10 Promesses De Publicités !" },
+  { id: "8FgqQ319LfA", v: 2524247, t: "Est-Il Possible De Renta Un Billet d’Avion De 1ère Classe ?" },
+  { id: "4tHTBw8zQJs", v: 2471957, t: "J’ai Enquêté Sur 10 Lieux Ouverts 24h/24" },
+  { id: "M3GUup5V1Zw", v: 2375055, t: "J'ai Arnaqué Un Serrurier « Arnaqueur »" },
+  { id: "fTDf6WoIvqI", v: 2266743, t: "J’ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
+  { id: "7xYBHMMJDEc", v: 2255935, t: "J'ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
+  { id: "c3CdBVVSKKg", v: 2243456, t: "J'ai Testé 30 Astuces De Rat !" },
+  { id: "a43RYL_dYKo", v: 2225931, t: "J'ai Acheté 25 Objets Bannis ! (ILLÉGAL)" },
+  { id: "tUSQV3_GTXM", v: 2118061, t: "Est-Il Possible De Renta Un Hôtel All Inclusive ?" },
+  { id: "xUEBuj27GMA", v: 2106400, t: "J’ai Testé 10 Lieux Notés 1 Étoile ★☆☆☆☆" },
+  { id: "1GHVXnZpZ2U", v: 2106336, t: "J’ai Enquêté Sur 30 Objets Générés Par IA !" },
+  { id: "IQh99dnpt1I", v: 2104714, t: "Le Jeu Du « Côte À Combien » (ft FastGoodCuisine & Flamby)" },
+  { id: "xqOVEGJHQOU", v: 2072235, t: "J'ai Acheté 30 Pubs TikTok ! (ARNAQUE OU PAS ?)" },
+  { id: "bEnN3h-5mWc", v: 1968743, t: "ARNAQUE OU PAS ? (J’ai Acheté 25 Pubs TikTok)" },
+  { id: "9vSxvlybJnQ", v: 1939941, t: "J'ai Testé 15 Promesses De Publicités !" },
+  { id: "CSU471M_GNE", v: 1709219, t: "J'ai Testé 15 Astuces Illégales Pour Gagner De l'Argent !" },
+  { id: "7DKX41789M4", v: 1428106, t: "J’ai Testé 30 Expériences TikTok ! (ARNAQUE OU PAS ?)" },
+  { id: "yXlRm-ztEc4", v: 1385735, t: "J’ai Testé Les 10 Pires Hôtels De France ★☆☆☆☆" },
+  { id: "fWkllJQMLHE", v: 1308173, t: "J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)" },
+  { id: "Shf06f_3PiQ", v: 1174703, t: "24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)" },
+  { id: "iPvdpnAYSxE", v: 851564, t: "4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)" },
+  { id: "UuckQ2IZ8-E", v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" }
+];
+const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg"};
+// Autres projets réalisés (hors vidéos HugoPosé) : ajouter ici chaque nouveau projet
+const OTHER_PROJECTS = [];
+const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
+const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0);
+const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
+// Croissance estimée tant que le site n'est pas relié à l'API YouTube
+const VIEWS_PER_SEC = 2;
+const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
+const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+const YT = VIDEOS.map((x, i) => ({ t: x.t, r: 'HugoPosé · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { s: 0, t: 0, W: 1280, H: 800, c: 0, shatter: false, broken: false, focus: 0, app: null, splash: false, mx: -200, my: -200, rx: -200, ry: -200, hov: false, inside: false, ap: 5, films: [], acc: 0, lx: null, ly: null };
+    this.box = null;
+  }
+  componentDidMount() {
+    const loop = (now) => {
+      const st = this.state;
+      const t = now / 1000;
+      this.setState({ t, rx: st.rx + (st.mx - st.rx) * 0.2, ap: st.ap + ((st.hov ? 8.5 : 4.6 + Math.sin(t * 1.4) * 0.9) - st.ap) * 0.12, ry: st.ry + (st.my - st.ry) * 0.2 });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+    const auto = () => {
+      const el = this.logosEl || document.querySelector('.logosT');
+      if (el) {
+        const d = this.logoDir || 0;
+        const v = this.logoHold ? (Math.abs(d) < 0.15 ? 0 : Math.sign(d) * Math.pow((Math.abs(d) - 0.15) / 0.85, 1.4) * 9) : 0.5;
+        el.scrollLeft += v;
+        const half = el.scrollWidth / 2;
+        if (el.scrollLeft >= half) el.scrollLeft -= half;
+        if (el.scrollLeft <= 0 && v < 0) el.scrollLeft += half;
+      }
+      this.logoRaf = requestAnimationFrame(auto);
+    };
+    this.logoRaf = requestAnimationFrame(auto);
+    this.t0 = performance.now() / 1000;
+    if (this.box) this.setState({ W: this.box.clientWidth || 1280, H: this.box.clientHeight || 800 });
+  }
+  panTo(target, dur) {
+    const box = this.box || document.querySelector('.scrollT');
+    if (!box) return;
+    const from = box.scrollTop, t0 = performance.now();
+    cancelAnimationFrame(this.panRaf);
+    this.panning = true;
+    const step = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / dur));
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      box.scrollTop = from + (target - from) * e;
+      if (k < 1) { this.panRaf = requestAnimationFrame(step); } else { if (Math.abs(box.scrollTop - target) > 2) box.scrollTop = target; this.panning = false; }
+    };
+    this.panRaf = requestAnimationFrame(step);
+  }
+  componentDidUpdate() { ytSync(this); }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.panRaf);
+    cancelAnimationFrame(this.logoRaf);
+    cancelAnimationFrame(this.raf);
+    [this.t1, this.t2, this.t3].forEach((x) => clearTimeout(x));
+  }
+  renderVals() {
+    const ICONS = {
+      play: 'M8 5v14l11-7z',
+      mega: 'M3 10v4h3l7 5V5L6 10H3zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11',
+      tv: 'M3 8h18v12H3zM8 3l4 5 4-5',
+      stream: 'M3 5h18v12H3zM8 21h8M10 8.5l5 2.5-5 2.5z',
+      clap: 'M3 10h18v10H3zM3 10l2-5 16-2 1 4zM8 4.5l2 4.5M13 3.8l2 4.6',
+      user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      phone: 'M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z'
+    };
+    const APPS = [
+      { k: 'YouTube', c: '#ff3b30', ink: '#ffffff', ic: 'play', fill: 'currentColor', bg: '#2a0707', domain: true },
+      { k: 'Publicité', c: '#ffcc00', ink: '#111111', ic: 'mega', fill: 'none', bg: '#2a2204', domain: true },
+      { k: 'TV', c: '#2e68ff', ink: '#ffffff', ic: 'tv', fill: 'none', bg: '#06122e', domain: true },
+      { k: 'Plateforme', c: '#9b5cf6', ink: '#ffffff', ic: 'stream', fill: 'none', bg: '#170a2e', domain: true },
+      { k: 'Cinéma', c: '#ff7a1a', ink: '#111111', ic: 'clap', fill: 'none', bg: '#2a1304', domain: true },
+      { k: 'À propos', c: '#e8e2d8', ink: '#111111', ic: 'user', fill: 'none', bg: '#1a1916', domain: false },
+      { k: 'Contact', c: '#30d158', ink: '#ffffff', ic: 'phone', fill: 'none', bg: '#2a0505', domain: false }
+    ];
+    const items = [
+      { t: 'Yes Man', d: 'YouTube', r: 'HugoPosé' },
+      { t: 'La Guérison', d: 'Cinéma', r: 'Court métrage' },
+      { t: 'Meyes', d: 'Publicité', r: 'Monsieur le Chat' },
+      { t: 'Pod Coast', d: 'Plateforme', r: 'Podcast vidéo' },
+      { t: '[Projet]', d: 'TV', r: '[Diffuseur]' },
+      { t: '[Projet]', d: 'YouTube', r: '[Créateur]' },
+      { t: '[Projet]', d: 'Publicité', r: '[Marque]' },
+      { t: '[Projet]', d: 'Cinéma', r: '[Production]' },
+      { t: '[Projet]', d: 'Plateforme', r: '[Plateforme]' },
+      { t: '[Projet]', d: 'TV', r: '[Diffuseur]' },
+      { t: '[Projet]', d: 'YouTube', r: '[Créateur]' },
+      { t: '[Projet]', d: 'Publicité', r: '[Marque]' },
+      { t: '[Projet]', d: 'Cinéma', r: '[Production]' },
+      { t: '[Projet]', d: 'Plateforme', r: '[Plateforme]' },
+      { t: '[Projet]', d: 'TV', r: '[Diffuseur]' },
+      { t: '[Projet]', d: 'YouTube', r: '[Créateur]' }
+    ];
+    const tones = ['#8e1c2b', '#1f4e8c', '#b8860b', '#2d6a4f', '#5b2a86', '#c2451e', '#0f6b73', '#7a2e5c'];
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const ease = (v) => v * v * (3 - 2 * v);
+    const st = this.state;
+    const { s, t, W, H, c, shatter, broken } = st;
+    const speed = this.props.speed ?? 1;
+
+    const L = 4200, N = items.length;
+    const travel = s * 1.6 + t * 60 * speed;
+    const BRANDS = ['HugoPosé', '[Production]', 'Meyes', '[Marque]'];
+    const posters = items.map((it, i) => {
+      const z = ((i * L / N + travel) % L) - L + 700;
+      const ang = i * 2.399, rad = (330 + (i % 3) * 110) * Math.max(0.42, Math.min(1, W / 1280));
+      let o = 1;
+      if (z < -3000) o = Math.max(0, (z + L - 700) / 500);
+      if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
+      const b = z < 0 ? Math.min(5, -z / 700) : 0;
+      return { ...it, k: W < 760 ? 0.6 : 1, img: THUMB[VIDEOS[i % VIDEOS.length].id], t: 'HugoPosé', r: fmtM(VIDEOS[i % VIDEOS.length].v) + ' vues', x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+    });
+
+    const glassOp = clamp((s - 250) / 350);
+    const glassUp = !shatter && !broken;
+    const locked = glassOp >= 1 && glassUp;
+    const tap = (e) => {
+      if (this.state.c >= 3) return;
+      const n = this.state.c + 1;
+      let tx = W / 2, ty = H / 2;
+      if (e && e.currentTarget) { const sc = e.currentTarget.closest('.scrollT'); if (sc) this.box = sc; }
+      if (e && e.currentTarget && e.clientX != null) { const rr = e.currentTarget.getBoundingClientRect(); tx = e.clientX - rr.left; ty = e.clientY - rr.top; }
+      this.setState({ c: n, taps: (this.state.taps || []).concat([{ x: tx, y: ty }]) });
+      if (n === 3) {
+        this.panning = true;
+        this.setState({ shatter: true });
+        this.t1 = setTimeout(() => this.setState({ broken: true }, () => requestAnimationFrame(() => requestAnimationFrame(() => this.panTo(2400, 1600)))), 800);
+      }
+    };
+    const rnd = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const taps = st.taps || [];
+    const M = Math.max(W, H);
+    const web = (cx, cy, R, sd) => {
+      const n = 9, rays = [];
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const a0 = i * Math.PI * 2 / n + (rnd(sd + i) - 0.5) * 0.5;
+        const len = R * (0.55 + rnd(sd + i + 20) * 0.7);
+        const pts = [[cx, cy]];
+        for (let j = 1; j <= 6; j++) {
+          const rr = len * j / 6, aj = a0 + (rnd(sd + i * 7 + j) - 0.5) * 0.18;
+          pts.push([cx + Math.cos(aj) * rr, cy + Math.sin(aj) * rr]);
+        }
+        rays.push(pts);
+        d += 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L');
+        if (rnd(sd + i + 40) > 0.4) { const q = pts[3], b2 = a0 + (rnd(sd + i + 60) > 0.5 ? 0.6 : -0.6), l2 = len * 0.3; d += ' M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' L' + (q[0] + Math.cos(b2) * l2).toFixed(1) + ' ' + (q[1] + Math.sin(b2) * l2).toFixed(1); }
+      }
+      [1, 2, 3].forEach((ring) => {
+        for (let i = 0; i < n; i++) {
+          if (rnd(sd + ring * 31 + i) < 0.3) continue;
+          const p1 = rays[i][ring], p2 = rays[(i + 1) % n][ring];
+          if (!p1 || !p2) continue;
+          const mx = (p1[0] + p2[0]) / 2 + (cx - (p1[0] + p2[0]) / 2) * 0.12, my = (p1[1] + p2[1]) / 2 + (cy - (p1[1] + p2[1]) / 2) * 0.12;
+          d += ' M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+        }
+      });
+      return d;
+    };
+    const cracks = taps.slice(0, 2).map((tp, i) => ({ d: web(tp.x, tp.y, M * (i === 0 ? 0.22 : 0.5), i * 97 + 5), x: tp.x.toFixed(1), y: tp.y.toFixed(1), r: i === 0 ? 3 : 4.5 }));
+    const lastTap = taps[taps.length - 1] || { x: W / 2, y: H / 2 };
+    const shards = Array.from({ length: 11 }, (_, k) => {
+      const a1 = k * Math.PI * 2 / 11 + (rnd(k + 300) - 0.5) * 0.3, a2 = (k + 1) * Math.PI * 2 / 11 + (rnd(k + 301) - 0.5) * 0.3;
+      const far = M * 2, cx = lastTap.x, cy = lastTap.y, bis = (a1 + a2) / 2;
+      const pt = (a, r) => (cx + Math.cos(a) * r).toFixed(0) + 'px ' + (cy + Math.sin(a) * r).toFixed(0) + 'px';
+      return { clip: 'polygon(' + cx.toFixed(0) + 'px ' + cy.toFixed(0) + 'px, ' + pt(a1, far) + ', ' + pt(a2, far) + ')', dx: (Math.cos(bis) * W * 0.9).toFixed(0) + 'px', dy: (Math.sin(bis) * H * 0.9 + H * 0.35).toFixed(0) + 'px', r: ((rnd(k + 500) - 0.5) * 70).toFixed(0) + 'deg', ox: (cx + Math.cos(bis) * M * 0.25).toFixed(0), oy: (cy + Math.sin(bis) * M * 0.25).toFixed(0), dl: (rnd(k + 700) * 0.12).toFixed(2) };
+    });
+    const drops = Array.from({ length: 70 }, (_, k) => { const cl = Math.floor(rnd(k + 800) * 6); const cx0 = 10 + rnd(cl + 850) * 80, cy0 = 10 + rnd(cl + 870) * 80; const sz = 2 + Math.pow(rnd(k + 900), 2) * 10; return { x: (cx0 + (rnd(k + 1000) - 0.5) * 14).toFixed(2), y: (cy0 + (rnd(k + 1100) - 0.5) * 10).toFixed(2), s: sz.toFixed(1), h: (sz * (0.85 + rnd(k + 1200) * 0.3)).toFixed(1), o: (0.35 + rnd(k + 1300) * 0.5).toFixed(2) }; });
+    const fern = (x, y, a, len, depth, sd) => {
+      let d = '', px = x, py = y, aa = a;
+      const steps = 7;
+      for (let j = 1; j <= steps; j++) {
+        aa += (rnd(sd + j) - 0.5) * 0.25;
+        const nx = px + Math.cos(aa) * len / steps, ny = py + Math.sin(aa) * len / steps;
+        d += 'M' + px.toFixed(1) + ' ' + py.toFixed(1) + ' L' + nx.toFixed(1) + ' ' + ny.toFixed(1);
+        if (depth > 0 && j % 2 === 0) { [-1, 1].forEach((sg) => { d += ' ' + fern(nx, ny, aa + sg * (0.75 + rnd(sd + j * 3 + sg) * 0.25), len * 0.32 * (1 - j / steps * 0.5), depth - 1, sd * 3 + j * 11 + sg); }); }
+        px = nx; py = ny;
+      }
+      return d;
+    };
+    const fk = W + 'x' + H;
+    let ferns = this.fernKey === fk ? this.fernCache : '';
+    if (this.fernKey !== fk) for (let k = 0; k < 12; k++) {
+      const side = k % 4, u = rnd(k + 1500);
+      const x = side === 0 ? u * W : side === 1 ? W : side === 2 ? u * W : 0;
+      const y = side === 0 ? 0 : side === 1 ? u * H : side === 2 ? H : u * H;
+      const base = side === 0 ? Math.PI / 2 : side === 1 ? Math.PI : side === 2 ? -Math.PI / 2 : 0;
+      ferns += ' ' + fern(x, y, base + (rnd(k + 1600) - 0.5) * 0.9, M * (0.12 + rnd(k + 1700) * 0.14), 2, k + 1800);
+    }
+    if (this.fernKey !== fk) { this.fernKey = fk; this.fernCache = ferns; }
+
+    const statsTop = 2400;
+    const tilt = broken ? ease(clamp((s - (statsTop - H)) / H)) : 0;
+    const q = clamp((s - (statsTop - H * 0.7)) / (H * 0.6));
+    const statDefs = [
+      { n: String(PROJECT_COUNT), l: 'Projets réalisés', c: '#ffcc00', w: '78%' },
+      { n: fmtM(totalViews()), l: 'Vues cumulées', c: '#ff3b30', w: '92%' },
+      { n: '[XX]', l: 'Marques & créateurs', c: '#2e68ff', w: '64%' }
+    ];
+    const stats = statDefs.map((d, i) => {
+      const k = clamp(q * 1.6 - i * 0.3);
+      return { ...d, o: k.toFixed(2), y: Math.round((1 - k) * 40), w: k >= 1 ? d.w : '0%' };
+    });
+
+    const tvTop = statsTop + H;
+    const p = clamp((s - tvTop) / (H * 2));
+    const ep = ease(p);
+    const R = 1622 / 970;
+    const imgW = Math.min(W, H * R), imgH = imgW / R;
+    const imgL = (W - imgW) / 2, imgT = (H - imgH) / 2;
+    const scW = imgW * 0.4217, scH = imgH * 0.35052;
+    const orgX = imgW * (0.30641 + 0.4217 / 2), orgY = imgH * (0.13299 + 0.35052 / 2);
+    const S = 1 + ep * (Math.min(W / scW, (H - 150) / scH) - 1);
+    const camX = ep * (W / 2 - (imgL + orgX)), camY = ep * ((H - 150) / 2 + 8 - (imgT + orgY));
+    const scrL = imgL + camX + orgX + S * (imgW * 0.30641 - orgX), scrT = imgT + camY + orgY + S * (imgH * 0.13299 - orgY);
+    const mobFull = W < 760 && p > 0.93;
+    const tvOpen = broken && p > 0.97;
+    const domains = APPS.filter((a) => a.domain);
+    const foc = APPS[st.focus] || APPS[0];
+    const projFor = (k, n) => items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
+    const focList = foc.k === 'YouTube' ? YT.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
+    const openApp = (i) => {
+      this.setState({ focus: i, splash: true, app: null });
+      clearTimeout(this.t3);
+      this.t3 = setTimeout(() => this.setState({ splash: false, app: i }), 850);
+    };
+    const apps = APPS.map((a, i) => {
+      const on = i === st.focus;
+      return { k: a.k, d: ICONS[a.ic], fill: a.fill, tile: on ? a.c : '#1c1d22', ink: on ? a.ink : '#e8e8ea', w: 150, sc: on ? 1.08 : 1, sh: on ? '0 0 0 3px #ffffff, 0 14px 30px rgba(0,0,0,0.5)' : 'none', focus: () => { if (this.state.focus !== i) this.setState({ focus: i }); }, open: () => openApp(i) };
+    });
+    const cur = st.app != null ? APPS[st.app] : foc;
+    const curList = cur.k === 'YouTube' ? YT : (cur.domain ? projFor(cur.k, 8) : []);
+    const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => { this.panTo(tvTop + H * 2, 1400); this.t2 = setTimeout(() => openApp(i), 1450); } }));
+
+    const fonts = {
+      'Instrument Serif': { f: "'Instrument Serif', serif", st: 'normal', w: '400', sz: 'clamp(64px, 10vw, 150px)', tr: '-0.02em', cs: 'none' },
+      'Anton': { f: "'Anton', sans-serif", st: 'normal', w: '400', sz: 'clamp(64px, 11vw, 170px)', tr: '0', cs: 'uppercase' },
+      'Syne': { f: "'Syne', sans-serif", st: 'normal', w: '800', sz: 'clamp(56px, 9vw, 132px)', tr: '-0.03em', cs: 'uppercase' },
+      'Unbounded': { f: "'Unbounded', sans-serif", st: 'normal', w: '800', sz: 'clamp(48px, 8vw, 116px)', tr: '-0.02em', cs: 'none' },
+      'Playfair Display': { f: "'Playfair Display', serif", st: 'italic', w: '600', sz: 'clamp(60px, 9.5vw, 140px)', tr: '-0.02em', cs: 'none' }
+    };
+    const nf = fonts[this.props.nameFont] || fonts['Instrument Serif'];
+
+    const FEAT = [
+    ].concat(YT.slice(0, 6).map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })));
+    const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
+    const ft = FEAT[featIdx];
+    const ftApp = APPS.find((a) => a.k === ft.k) || APPS[0];
+    const views = totalViews();
+    const vs = views.toLocaleString('fr-FR').replace(/\s/g, ' ');
+    const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
+    const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
+    const qq = (st.q || '').trim().toLowerCase();
+    const pool = YT.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
+    const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
+    const lensS = st.hov ? 26 : 19;
+    const apR = st.ap || 5, rot0 = apR * 9;
+    const iv = [], bl = [];
+    for (let i = 0; i < 7; i++) {
+      const ang = (rot0 + i * 360 / 7) * Math.PI / 180;
+      const vx = Math.cos(ang) * apR, vy = Math.sin(ang) * apR;
+      iv.push(vx.toFixed(2) + ',' + vy.toFixed(2));
+      const a2 = ang + 1.15;
+      bl.push('M' + vx.toFixed(2) + ' ' + vy.toFixed(2) + 'L' + (Math.cos(a2) * 11.6).toFixed(2) + ' ' + (Math.sin(a2) * 11.6).toFixed(2));
+    }
+    const now = new Date();
+    const clock = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+    return {
+      posters, shards, stats, apps, quick,
+      onScroll: (e) => { this.box = e.currentTarget; this.setState({ s: e.currentTarget.scrollTop, W: e.currentTarget.clientWidth || 1280, H: e.currentTarget.clientHeight || 800 }); },
+      setBox: (el) => { this.box = el; },
+      onMove: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        this.setState({ mx: x, my: y, inside: true });
+      },
+      onOver: (e) => { const h = !!(e.target && e.target.closest && e.target.closest('a,button')); if (h !== this.state.hov) this.setState({ hov: h }); },
+      onLeave: () => this.setState({ inside: false }),
+      ov: locked ? 'hidden' : 'auto',
+      tiltA: (tilt * 38).toFixed(2), tiltO: (1 - tilt * 0.7).toFixed(2), tiltB: (broken ? -(1 - tilt) * 38 : 0).toFixed(2),
+      bgBlur: glassUp ? (glassOp * 22).toFixed(1) : '0',
+      bgOp: glassUp ? (1 - glassOp * 0.15).toFixed(2) : '1',
+      hintOp: (1 - clamp(s / 200)).toFixed(2),
+      showGlass: glassOp > 0 && glassUp,
+      glassOp: glassOp.toFixed(2),
+      shakeClass: c === 0 ? '' : (c % 2 ? 'shakeA' : 'shakeB'),
+      cracks: c >= 3 ? [] : cracks, drops, ferns, vbW: W, vbH: H,
+      dots: [0, 1, 2].map((i) => ({ bg: i < c ? '#06131c' : 'transparent' })),
+      tap,
+      shatter: shatter && !broken,
+      broken,
+      imgL: imgL.toFixed(1), imgT: imgT.toFixed(1), imgW: imgW.toFixed(1), imgH: imgH.toFixed(1),
+      camX: camX.toFixed(1), camY: camY.toFixed(1), camS: S.toFixed(4), orgX: orgX.toFixed(1), orgY: orgY.toFixed(1),
+      hbL: mobFull ? 0 : scrL.toFixed(1), hbT: mobFull ? 0 : scrT.toFixed(1), hbW: mobFull ? W : 1280, hbH: mobFull ? H : 636, hbK: mobFull ? 1 : (S * scW / 1280).toFixed(4),
+      sheenOp: mobFull ? 0 : (1 - ep).toFixed(2),
+      hubPE: broken && p > 0.02 ? 'auto' : 'none',
+      clock,
+      heroBg: foc.bg, heroTint: foc.c + '55',
+      focK: foc.k, focC: foc.c,
+      focTitle: foc.domain ? focList[0].t : (foc.k === 'Contact' ? 'Disponible' : 'Isaac Cohen'),
+      focClient: foc.domain ? focList[0].r : (foc.k === 'Contact' ? 'Toujours en REC' : 'Producteur exécutif'),
+      focThumbs: focList.map((g, i) => ({ t: g.t, bg: i % 2 ? '#1c1d22' : foc.c + 'aa' })),
+      showHome: st.app == null && !st.splash,
+      showApp: st.app != null && !st.splash,
+      showSplash: st.splash,
+      splashBg: cur.bg,
+      appK: cur.k, appC: cur.c, appInk: cur.ink, appD: ICONS[cur.ic], appFill: cur.fill, appTint: cur.c + '44',
+      appTitle: cur.domain ? curList[0].t : (cur.k === 'Contact' ? '[votre e-mail]' : '[À propos — à écrire]'),
+      appClient: cur.domain ? curList[0].r : (cur.k === 'Contact' ? '[téléphone]' : '[votre parcours]'),
+      appThumbs: curList.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', hasImg: !!g.img, play: () => playIt(g.t, g.r, cur.k, g.id, g.img), bg: i % 3 === 0 ? cur.c + 'bb' : (i % 3 === 1 ? '#22242a' : cur.c + '55') })),
+      home: () => this.setState({ app: null }),
+      chromeOp: (glassUp && glassOp > 0.5) || (broken && p > 0.5 && s < tvTop + H * 2.5 + 40) ? '0' : '1',
+      showQuick: broken && p > 0.5 && !mobFull && s < tvTop + H * 2.5 + 40,
+      nameFamily: nf.f, nameStyle: nf.st, nameWeight: nf.w, nameSize: nf.sz, nameTrack: nf.tr, nameCase: nf.cs,
+      irisPts: iv.join(' '), bladeD: bl.join(''),
+      hammer: glassOp > 0.3 && glassUp && st.inside, hamX: (st.mx - 8).toFixed(1), hamY: (st.my - 8).toFixed(1), hitClass: c === 0 ? '' : (c % 2 ? 'hitA' : 'hitB'),
+      lensOp: st.inside && !(glassOp > 0.3 && glassUp) ? '1' : '0',
+      logos: Array.from({ length: 20 }, (_, i) => ({ n: String((i % 10) + 1).padStart(2, '0') })),
+      setLogos: (el) => { this.logosEl = el; },
+      logoEnter: (e) => { this.logoHold = true; this.logosEl = e.currentTarget; },
+      logoMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
+      logoLeave: () => { this.logoHold = false; this.logoDir = 0; },
+      showPlay: !!st.play, plFake: !(st.play && st.play.id), plShowBig: !!(st.play && st.paused), plImg: st.play && st.play.img ? st.play.img : '', plHasImg: !!(st.play && st.play.img), plHasUrl: !!(st.play && st.play.id), plUrl: st.play && st.play.id ? 'https://www.youtube.com/watch?v=' + st.play.id : '#',
+      plT: st.play ? st.play.t : '', plR: st.play ? st.play.r : '', plK: st.play ? st.play.k : '',
+      plBg: st.play ? st.play.c + '33' : '#000', plC: st.play ? st.play.c : '#fff',
+      plProg: st.play ? (Math.min(100, ((st.paused ? st.play.pt : (st.play.pt + t - st.play.t0)) / 90) * 100)).toFixed(1) + '%' : '0%',
+      plTime: st.play ? (() => { const sec = Math.floor(st.paused ? st.play.pt : st.play.pt + t - st.play.t0); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); })() : '0:00',
+      plIcon: st.paused ? '▶' : '❚❚',
+      togglePlay: () => { const pl = this.state.play; if (!pl) return; if (this.state.paused) { this.setState({ paused: false, play: { ...pl, t0: this.state.t } }); } else { this.setState({ paused: true, play: { ...pl, pt: pl.pt + this.state.t - pl.t0 } }); } },
+      closePlay: () => this.setState({ play: null, paused: false }),
+      ftPlay: () => playIt(ft.t, ft.r, ft.k, ft.id, ft.img),
+      appPlay: () => playIt(cur.domain ? curList[0].t : cur.k, cur.domain ? curList[0].r : '', cur.k, cur.domain ? curList[0].id : null, cur.domain ? curList[0].img : ''),
+      appImg: cur.domain && curList[0] && curList[0].img ? curList[0].img : '', appHasImg: !!(cur.domain && curList[0] && curList[0].img),
+      wifiOpen: !!st.wifi, wifiBg: st.wifi ? 'rgba(255,255,255,0.2)' : 'transparent',
+      toggleWifi: () => this.setState({ wifi: !this.state.wifi, pastTry: false }),
+      tryPast: () => this.setState({ pastTry: true }),
+      pastMsg: st.pastTry ? 'Connexion impossible : on avance.' : 'Sécurisé', pastC: st.pastTry ? '#ff6b6b' : 'rgba(255,255,255,0.5)',
+      searchOpen: !!st.search, searchBg: st.search ? 'rgba(255,255,255,0.2)' : 'transparent',
+      toggleSearch: () => this.setState({ search: !this.state.search, wifi: false }),
+      q: st.q || '', onQ: (e) => this.setState({ q: e.target.value }),
+      searchTitle: (st.q || '').trim() ? 'Résultats' : 'Aperçu de mes projets phares',
+      results, noResult: results.length === 0,
+      tvHome: () => this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }),
+      goHome: () => { this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); this.panTo(0, 650); },
+      toTop: () => this.panTo(0, 650),
+      liveDigits,
+      ftT: ft.t, ftR: ft.r, ftK: ft.k, ftC: ftApp.c, ftBg: ftApp.bg, ftTint: ftApp.c + '55',
+      featThumbs: FEAT.map((f, i) => { const ap = APPS.find((a) => a.k === f.k) || APPS[0]; return { t: f.t, k: f.k, img: f.img || '', hasImg: !!f.img, bg: ap.c + '88', sh: i === featIdx ? '0 0 0 3px #ffffff' : 'none', pick: () => { if (this.state.feat !== i) this.setState({ feat: i }); }, play: () => playIt(f.t, f.r, f.k, f.id, f.img) }; }),
+      ftImg: ft.img || '', ftHasImg: !!ft.img,
+      mailto: 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Travaillons ensemble') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\n[Texte à rédiger]\n\n'),
+      lensS, lensX: (st.rx - lensS / 2).toFixed(1), lensY: (st.ry - lensS / 2).toFixed(1), lensR: Math.round(st.rx * 0.6),
+      curOp: st.inside ? '1' : '0'
+    };
+  }
+}
+
+DCLogic.mount(Component, document.getElementById('tpl'), document.getElementById('root'), { nameFont: 'Instrument Serif', speed: 1 });
 </script>
 </body>
 </html>
