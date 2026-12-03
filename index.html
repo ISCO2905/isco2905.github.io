@@ -554,7 +554,7 @@ const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
 const VIEWS_PER_SEC = 2;
 const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
-const YT = VIDEOS.map((x, i) => ({ t: x.t, r: 'HugoPosé · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
+const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: 'HugoPosé · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -769,7 +769,7 @@ class Component extends DCLogic {
     const domains = APPS.filter((a) => a.domain);
     const foc = APPS[st.focus] || APPS[0];
     const projFor = (k, n) => items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
-    const focList = foc.k === 'YouTube' ? YT.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
+    const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
       this.setState({ focus: i, splash: true, app: null });
       clearTimeout(this.t3);
@@ -780,7 +780,7 @@ class Component extends DCLogic {
       return { k: a.k, d: ICONS[a.ic], fill: a.fill, tile: on ? a.c : '#1c1d22', ink: on ? a.ink : '#e8e8ea', w: 150, sc: on ? 1.08 : 1, sh: on ? '0 0 0 3px #ffffff, 0 14px 30px rgba(0,0,0,0.5)' : 'none', focus: () => { if (this.state.focus !== i) this.setState({ focus: i }); }, open: () => openApp(i) };
     });
     const cur = st.app != null ? APPS[st.app] : foc;
-    const curList = cur.k === 'YouTube' ? YT : (cur.domain ? projFor(cur.k, 8) : []);
+    const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 8) : []);
     const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => { this.panTo(tvTop + H * 2, 1400); this.t2 = setTimeout(() => openApp(i), 1450); } }));
 
     const fonts = {
@@ -793,7 +793,7 @@ class Component extends DCLogic {
     const nf = fonts[this.props.nameFont] || fonts['Instrument Serif'];
 
     const FEAT = [
-    ].concat(YT.slice(0, 6).map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })));
+    ].concat(YTV.slice(0, 6).map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })));
     const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
     const ft = FEAT[featIdx];
     const ftApp = APPS.find((a) => a.k === ft.k) || APPS[0];
@@ -802,7 +802,7 @@ class Component extends DCLogic {
     const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
     const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
-    const pool = YT.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
+    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
     const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
     const lensS = st.hov ? 26 : 19;
     const apR = st.ap || 5, rot0 = apR * 9;
