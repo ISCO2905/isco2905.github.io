@@ -35,7 +35,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 .iceT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.06' numOctaves='4' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4 -2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23i%29'/%3E%3C/svg%3E");background-size:700px 700px}
 .marbleT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.02' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.53 0 0 0 0 0.5 0 0 0 -9 4.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E")}
 </style>
-<style>.ytMount iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
+<style>.ytMount iframe,.ytFull iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 </head>
@@ -50,7 +50,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div style="position: absolute; inset: 0; perspective: 900px; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
         <div style="position: absolute; inset: 0; transform-style: preserve-3d">
           <sc-for list="{{posters}}" as="p" hint-placeholder-count="16">
-            <a href="#" aria-label="{{p.t}}" style="position: absolute; left: 50%; top: 50%; width: 320px; height: 180px; margin: -90px 0 0 -160px; transform: translate3d({{p.x}}px, {{p.y}}px, {{p.z}}px) scale({{p.k}}); opacity: {{p.o}}; filter: blur({{p.b}}px); background: #111; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #ffffff">
+            <a href="#" onClick="{{p.play}}" aria-label="{{p.lab}}" style="position: absolute; left: 50%; top: 50%; width: 320px; height: 180px; margin: -90px 0 0 -160px; transform: translate3d({{p.x}}px, {{p.y}}px, {{p.z}}px) scale({{p.k}}); opacity: {{p.o}}; filter: blur({{p.b}}px); background: #111; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #ffffff">
               <img src="{{p.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
               <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0))"></span>
               <span style="position: absolute; left: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 4px">
@@ -177,7 +177,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
               <div style="flex: 1 1 auto; min-height: 12px"></div>
               <div style="padding-left: clamp(16px, 3.75cqw, 48px)">
                 <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: rgba(255,255,255,0.85)">Mes projets phares</div>
-                <div class="rowT" style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 12px 16px 6px 4px">
+                <div class="rowT" onMouseMove="{{rowMove}}" onMouseLeave="{{rowLeave}}" style="display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 12px 16px 6px 4px">
                   <sc-for list="{{featThumbs}}" as="th" hint-placeholder-count="5">
                     <button type="button" class="liftT" onClick="{{th.play}}" onMouseEnter="{{th.pick}}" onFocus="{{th.pick}}" aria-label="Regarder {{th.t}}" style="width: clamp(170px, 17cqw, 220px); aspect-ratio: 16 / 9; border-radius: 8px; border: 0; padding: 0; background: {{th.bg}}; position: relative; overflow: hidden; flex: none; box-shadow: {{th.sh}}; color: #ffffff; font-family: 'Inter', sans-serif; text-align: left">
                       <sc-if value="{{th.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{th.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
@@ -219,7 +219,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
                 </div>
                 <div style="flex: 1 1 auto; min-height: 12px"></div>
                 <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px">Tous les projets</div>
-                <div class="rowT" style="display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 12px 48px 4px 4px">
+                <div class="rowT" onMouseMove="{{rowMove}}" onMouseLeave="{{rowLeave}}" style="display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 12px 48px 4px 4px">
                   <sc-for list="{{appThumbs}}" as="g" hint-placeholder-count="6">
                     <button type="button" class="liftT" onClick="{{g.play}}" aria-label="Regarder {{g.t}}" style="flex: none; width: clamp(150px, 16.4cqw, 210px); border: 0; padding: 0; background: transparent; text-align: left; font-family: 'Inter', sans-serif">
                       <div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: {{g.bg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{g.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{g.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.45); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px">▶</span></div>
@@ -239,7 +239,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
               <div class="ytMount" style="position: absolute; inset: 0; z-index: 1"></div>
               <sc-if value="{{plShowBig}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{togglePlay}}" aria-label="Lire la vidéo" style="position: absolute; left: 50%; top: 50%; width: 92px; height: 64px; margin: -32px 0 0 -46px; border: 0; border-radius: 18px; background: #ff0033; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"></path></svg></button></sc-if>
               <div style="position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: clamp(14px, 3.5cqh, 24px) clamp(14px, 2.5cqw, 32px); display: flex; align-items: center; gap: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.75), rgba(0,0,0,0)); pointer-events: none">
-                <button type="button" onClick="{{closePlay}}" aria-label="Fermer la vidéo" style="pointer-events: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                <button type="button" onClick="{{closePlay}}" aria-label="Fermer la vidéo" style="pointer-events: auto; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); background: rgba(0,0,0,0.8); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.6)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"></path></svg></button><button type="button" onClick="{{tvHome}}" aria-label="Accueil de la télé" style="pointer-events: auto; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); background: rgba(0,0,0,0.8); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.6)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button>
                 <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 700">{{plT}}</div><div style="font-size: 13px; color: rgba(255,255,255,0.7)">{{plK}} · {{plR}}</div></div>
 
               </div>
@@ -329,13 +329,18 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <button type="button" onClick="{{goHome}}" aria-label="Retour à l'accueil" style="position: absolute; left: 18px; top: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button>
 <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 32px 24px 84px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: {{chromeOp}}; pointer-events: none">
   <nav style="display: flex; gap: 28px; pointer-events: auto; mix-blend-mode: difference"><a href="#">Projets</a><a href="#">À propos</a></nav>
-  <a href="#" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #0d0d0d"><span class="recT" style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span>REC · Contact</a>
+  <a href="#" onClick="{{openContact}}" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #0d0d0d"><span class="recT" style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span>REC · Contact</a>
 </header>
 
 <sc-if value="{{showQuick}}" hint-placeholder-val="{{ false }}">
   <div class="tabT" style="position: absolute; left: 50%; bottom: -96px; width: 600px; max-width: calc(100% - 24px); transform: translateX(-50%) perspective(900px) rotateX(14deg); transform-origin: 50% 100%; background: #0d0d0f; border-radius: 30px; padding: 14px; box-sizing: border-box; box-shadow: 0 -10px 50px rgba(0,0,0,0.45), inset 0 0 0 2px #2b2b2e, inset 0 0 0 3px #000">
     <div style="position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #1d2230"></div>
     <nav aria-label="Accès rapide" style="border-radius: 18px; background: #12141a; background-image: radial-gradient(circle at 20% 0%, #2a2f45 0%, rgba(18,20,26,0) 60%), radial-gradient(circle at 90% 100%, #3a2030 0%, rgba(18,20,26,0) 55%); padding: 18px 18px 110px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+      <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+        <button type="button" onClick="{{tvBack}}" aria-label="Retour en arrière" style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border-radius: 19px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.12); color: #ffffff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>Retour</button>
+        <span style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45)">Télécommande</span>
+        <button type="button" onClick="{{tvHomeGo}}" aria-label="Accueil de la télé" style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border-radius: 19px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.12); color: #ffffff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg>Accueil</button>
+      </div>
       <sc-for list="{{quick}}" as="q" hint-placeholder-count="7">
         <button type="button" onClick="{{q.open}}" aria-label="Ouvrir {{q.k}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #f2f2f2; font-family: 'Inter', sans-serif; font-size: clamp(9px, 2.4vw, 11px); font-weight: 500; min-width: 0">
           <span class="icoT" style="width: min(54px, 10vw); height: min(54px, 10vw); border-radius: 26%; background: {{q.c}}; color: {{q.ink}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,0.35)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="{{q.fill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{q.d}}"></path></svg></span>
@@ -346,7 +351,40 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 </sc-if>
 
-<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: hidden">
+<button type="button" onClick="{{toTop}}" aria-label="Remonter en haut de page" style="position: absolute; left: 18px; bottom: 18px; z-index: 60; width: 50px; height: 50px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<button type="button" onClick="{{openContact}}" aria-label="Me contacter" style="position: absolute; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 26%; border: 0; background: #30d158; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"></path></svg></button>
+
+<sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}">
+  <div class="inT" style="position: absolute; inset: 0; z-index: 80; background: #000000; font-family: 'Inter', sans-serif; color: #ffffff">
+    <img src="{{fuImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
+    <div class="ytFull" style="position: absolute; inset: 0; z-index: 1"></div>
+    <div style="position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: 16px 20px 28px; display: flex; align-items: center; gap: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0)); pointer-events: none">
+      <button type="button" onClick="{{closeFull}}" aria-label="Fermer la vidéo" style="pointer-events: auto; flex: none; width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.85); background: rgba(0,0,0,0.8); color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.6)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      <div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{fuT}}</div><div style="font-size: 13px; color: rgba(255,255,255,0.7)">{{fuR}}</div></div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{closeContact}}" style="position: absolute; inset: 0; z-index: 90; background: rgba(0,0,0,0.55); display: flex; align-items: flex-end; justify-content: flex-end; padding: 18px 18px 86px; box-sizing: border-box; font-family: 'Inter', sans-serif">
+    <div role="dialog" aria-label="Me contacter" onClick="{{stopProp}}" class="inT" style="width: min(340px, 100%); background: #111214; border: 1px solid #2a2a2e; border-radius: 20px; padding: 18px; box-sizing: border-box; color: #ffffff; box-shadow: 0 24px 60px rgba(0,0,0,0.6)">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px">
+        <span style="width: 38px; height: 38px; border-radius: 26%; background: #30d158; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"></path></svg></span>
+        <span style="flex: 1"><span style="display: block; font-weight: 700; font-size: 16px">Me contacter</span><span style="font-size: 12px; color: rgba(255,255,255,0.55)">Isaac Cohen · Producteur exécutif</span></span>
+        <button type="button" onClick="{{closeContact}}" aria-label="Fermer" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.1); color: #ffffff; font-size: 18px; line-height: 1">×</button>
+      </div>
+      <sc-for list="{{contactOpts}}" as="co" hint-placeholder-count="4">
+        <a href="{{co.href}}" onClick="{{co.click}}" target="{{co.tg}}" rel="noopener" style="display: flex; align-items: center; gap: 12px; padding: 12px; margin-top: 8px; border-radius: 12px; background: #1b1c20; color: #ffffff; opacity: {{co.op}}">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{co.c}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{co.d}}"></path></svg></span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">{{co.l}}</span><span style="display: block; font-size: 12px; color: rgba(255,255,255,0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{co.s}}</span></span>
+          <span style="color: rgba(255,255,255,0.4)">›</span>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 200; overflow: hidden">
   <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; top: 0; transform: translate({{hamX}}px, {{hamY}}px)">
       <svg class="{{hitClass}}" width="40" height="40" viewBox="0 0 40 40" style="transform-origin: 32px 34px; overflow: visible; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.35))">
@@ -500,8 +538,9 @@ function loadYT() {
   return ytApi;
 }
 function ytSync(c) {
-  const pl = c.state.play, want = pl && pl.id ? pl.id : null;
-  const m = document.querySelector('.ytMount');
+  const full = c.state.full;
+  const pl = full || c.state.play, want = pl && pl.id ? pl.id : null;
+  const m = document.querySelector(full ? '.ytFull' : '.ytMount');
   if (c._ytId === want && c._ytMount === m && (!m || m.isConnected)) return;
   if (c._yt) { try { c._yt.destroy(); } catch (e) {} c._yt = null; }
   c._ytId = want; c._ytMount = m;
@@ -517,6 +556,10 @@ function ytSync(c) {
 }
 
 const CONTACT_EMAIL = 'cohenisaac141@gmail.com';
+// Numéro au format international, ex. '+33612345678' (vide = boutons SMS / Appeler en attente)
+const CONTACT_PHONE = '';
+// Lien de prise de rendez-vous (Calendly, Google Agenda…) ; vide = demande de rendez-vous par e-mail
+const BOOKING_URL = '';
 // Vidéos HugoPosé produites par Isaac, classées par vues (relevé du 3 décembre 2026, 17 h 20)
 const VIDEOS = [
   { id: "C8ysBeg72Jg", v: 6086943, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
@@ -579,9 +622,20 @@ class Component extends DCLogic {
         if (el.scrollLeft >= half) el.scrollLeft -= half;
         if (el.scrollLeft <= 0 && v < 0) el.scrollLeft += half;
       }
+      const row = this.rowEl;
+      if (row && row.isConnected) {
+        const d = this.rowDir || 0, a = Math.abs(d);
+        if (a > 0.3) row.scrollLeft += Math.sign(d) * Math.pow((a - 0.3) / 0.7, 1.4) * 11;
+      }
       this.logoRaf = requestAnimationFrame(auto);
     };
     this.logoRaf = requestAnimationFrame(auto);
+    this.onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (this.state.contact) this.setState({ contact: false });
+      else if (this.state.full) this.closeFull();
+    };
+    window.addEventListener('keydown', this.onKey);
     this.t0 = performance.now() / 1000;
     if (this.box) this.setState({ W: this.box.clientWidth || 1280, H: this.box.clientHeight || 800 });
   }
@@ -600,10 +654,19 @@ class Component extends DCLogic {
     this.panRaf = requestAnimationFrame(step);
   }
   componentDidUpdate() { ytSync(this); }
+  openFull(x) {
+    this.setState({ full: { t: x.t, r: x.r, id: x.id, img: x.img || THUMB[x.id] || '' } });
+    try { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch (e) {}
+  }
+  closeFull() {
+    this.setState({ full: null });
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  }
   componentWillUnmount() {
     cancelAnimationFrame(this.panRaf);
     cancelAnimationFrame(this.logoRaf);
     cancelAnimationFrame(this.raf);
+    window.removeEventListener('keydown', this.onKey);
     [this.t1, this.t2, this.t3].forEach((x) => clearTimeout(x));
   }
   renderVals() {
@@ -660,7 +723,8 @@ class Component extends DCLogic {
       if (z < -3000) o = Math.max(0, (z + L - 700) / 500);
       if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
       const b = z < 0 ? Math.min(5, -z / 700) : 0;
-      return { ...it, k: W < 760 ? 0.6 : 1, img: THUMB[VIDEOS[i % VIDEOS.length].id], t: 'HugoPosé', r: fmtM(VIDEOS[i % VIDEOS.length].v) + ' vues', x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+      const vid = YTV[i % YTV.length];
+      return { ...it, lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: THUMB[VIDEOS[i % VIDEOS.length].id], t: 'HugoPosé', r: fmtM(VIDEOS[i % VIDEOS.length].v) + ' vues', x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
     const glassOp = clamp((s - 250) / 350);
@@ -781,7 +845,16 @@ class Component extends DCLogic {
     });
     const cur = st.app != null ? APPS[st.app] : foc;
     const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 8) : []);
-    const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => { this.panTo(tvTop + H * 2, 1400); this.t2 = setTimeout(() => openApp(i), 1450); } }));
+    const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: a.k === 'Contact' ? () => this.setState({ contact: true }) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
+    const resetTv = () => { clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); };
+    const tel = CONTACT_PHONE.replace(/[^+\d]/g, '');
+    const CI = { mail: 'M4 6h16v12H4zM4 7l8 6 8-6', sms: 'M4 5h16v11H9l-5 4zM8 10h8M8 13h5', call: ICONS.phone, cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3' };
+    const contactOpts = [
+      { l: 'Envoyer un e-mail', s: CONTACT_EMAIL, c: '#2e68ff', d: CI.mail, href: 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Travaillons ensemble') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\n'), ok: true },
+      { l: 'Envoyer un SMS', s: tel ? CONTACT_PHONE : 'Numéro bientôt disponible', c: '#30d158', d: CI.sms, href: tel ? 'sms:' + tel : '#', ok: !!tel },
+      { l: 'Appeler', s: tel ? CONTACT_PHONE : 'Numéro bientôt disponible', c: '#ff9f0a', d: CI.call, href: tel ? 'tel:' + tel : '#', ok: !!tel },
+      { l: 'Prendre rendez-vous', s: BOOKING_URL ? 'Choisir un créneau' : 'Proposer une date par e-mail', c: '#c13bff', d: CI.cal, href: BOOKING_URL || ('mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande de rendez-vous') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\nJe souhaiterais prendre rendez-vous.\nDisponibilités proposées :\n- \n- \n\nObjet du rendez-vous :\n\n')), tg: BOOKING_URL ? '_blank' : '', ok: true }
+    ].map((o) => ({ ...o, tg: o.tg || '', op: o.ok ? '1' : '0.45', click: (e) => { if (!o.ok) e.preventDefault(); } }));
 
     const fonts = {
       'Instrument Serif': { f: "'Instrument Serif', serif", st: 'normal', w: '400', sz: 'clamp(64px, 10vw, 150px)', tr: '-0.02em', cs: 'none' },
@@ -892,8 +965,25 @@ class Component extends DCLogic {
       q: st.q || '', onQ: (e) => this.setState({ q: e.target.value }),
       searchTitle: (st.q || '').trim() ? 'Résultats' : 'Aperçu de mes projets phares',
       results, noResult: results.length === 0,
-      tvHome: () => this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }),
-      goHome: () => { this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); this.panTo(0, 650); },
+      tvHome: resetTv,
+      tvHomeGo: () => { resetTv(); if (Math.abs(s - (tvTop + H * 2)) > 30) this.panTo(tvTop + H * 2, 900); },
+      tvBack: () => {
+        const S = this.state;
+        if (S.full) return this.closeFull();
+        if (S.play) return this.setState({ play: null, paused: false });
+        if (S.search || S.wifi) return this.setState({ search: false, wifi: false });
+        if (S.app != null || S.splash) { clearTimeout(this.t3); return this.setState({ app: null, splash: false }); }
+        this.panTo(statsTop, 900);
+      },
+      rowMove: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); this.rowEl = el; this.rowDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
+      rowLeave: () => { this.rowEl = null; this.rowDir = 0; },
+      showFull: !!st.full, fuT: st.full ? st.full.t : '', fuR: st.full ? st.full.r : '', fuImg: st.full ? st.full.img : '',
+      closeFull: () => this.closeFull(),
+      contactOpen: !!st.contact, contactOpts,
+      openContact: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ contact: true }); },
+      closeContact: () => this.setState({ contact: false }),
+      stopProp: (e) => e.stopPropagation(),
+      goHome: () => { resetTv(); this.panTo(0, 650); },
       toTop: () => this.panTo(0, 650),
       liveDigits,
       ftT: ft.t, ftR: ft.r, ftK: ft.k, ftC: ftApp.c, ftBg: ftApp.bg, ftTint: ftApp.c + '55',
