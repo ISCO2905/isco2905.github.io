@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Cohen · Isaac TV</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#070707;color:#ededed;font:15px/1.5 Inter,system-ui,sans-serif}
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,40px)}
+  .live{display:flex;align-items:center;gap:10px;background:#0b0b0c;border:1px solid #2a2a2a;border-radius:10px;padding:8px 14px;font:600 22px/1 ui-monospace,monospace}
+  .dot{width:9px;height:9px;border-radius:50%;background:#ff2d2d;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:.2}}
+  .tv{position:relative;margin:0 auto;width:min(1100px,94vw);aspect-ratio:16/9;background:#000;border:10px solid #0b0b0c;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .tv .idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#888}
+  .bar{width:min(1100px,94vw);margin:12px auto 0;display:flex;gap:12px;align-items:center}
+  .bar button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:15px;cursor:pointer}
+  .prog{flex:1;height:4px;background:#333;border-radius:2px;cursor:pointer}.prog i{display:block;height:4px;width:0;background:#ff3b30;border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding:28px clamp(16px,4vw,40px)}
+  .card{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;transition:transform .28s}
+  .card:hover{transform:translateY(-8px) scale(1.03)}
+  .card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .card b{display:block;margin-top:8px;font-size:14px}.card span{font-size:12px;color:#9a9a9a}
+</style>
+</head>
+<body>
+<header>
+  <strong>Isaac Cohen · Isaac TV</strong>
+  <div class="live"><span class="dot"></span><span id="total">—</span></div>
+</header>
+<div class="tv" id="tv"><div class="idle" id="idle">Choisissez une vidéo</div></div>
+<div class="bar"><button id="pp" aria-label="Lecture ou pause">❚❚</button><div class="prog" id="prog"><i id="fill"></i></div><span id="time">0:00 / 0:00</span></div>
+<div class="grid" id="grid"></div>
+
+<script>
+(function (global) {
+  'use strict';
+  const CONFIG = {
+    API_KEY: '',
+    REFRESH_SECONDS: 60,
+    VIDEOS: [
+      { id: 'C8ysBeg72Jg', v: 6086943, t: 'J’ai Arnaqué 10 Arnaqueurs À Paris !' },
+      { id: 'ZGwLEZptsLo', v: 3518348, t: "Le Siège d'Avion Qui Coûte 15 000€ (Première Air France)" },
+      { id: 'hn2mCUPy4jg', v: 2961390, t: "J'ai Testé 10 Promesses De Publicités !" },
+      { id: '8FgqQ319LfA', v: 2524247, t: 'Est-Il Possible De Renta Un Billet d’Avion De 1ère Classe ?' },
+      { id: '4tHTBw8zQJs', v: 2471957, t: 'J’ai Enquêté Sur 10 Lieux Ouverts 24h/24' },
+      { id: 'M3GUup5V1Zw', v: 2375055, t: "J'ai Arnaqué Un Serrurier « Arnaqueur »" },
+      { id: 'fTDf6WoIvqI', v: 2266743, t: 'J’ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)' },
+      { id: '7xYBHMMJDEc', v: 2255935, t: "J'ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
+      { id: 'c3CdBVVSKKg', v: 2243456, t: "J'ai Testé 30 Astuces De Rat !" },
+      { id: 'a43RYL_dYKo', v: 2225931, t: "J'ai Acheté 25 Objets Bannis ! (ILLÉGAL)" },
+      { id: 'tUSQV3_GTXM', v: 2118061, t: 'Est-Il Possible De Renta Un Hôtel All Inclusive ?' },
+      { id: 'xUEBuj27GMA', v: 2106400, t: 'J’ai Testé 10 Lieux Notés 1 Étoile ★☆☆☆☆' },
+      { id: '1GHVXnZpZ2U', v: 2106336, t: 'J’ai Enquêté Sur 30 Objets Générés Par IA !' },
+      { id: 'IQh99dnpt1I', v: 2104714, t: 'Le Jeu Du « Côte À Combien » (ft FastGoodCuisine & Flamby)' },
+      { id: 'xqOVEGJHQOU', v: 2072235, t: "J'ai Acheté 30 Pubs TikTok ! (ARNAQUE OU PAS ?)" },
+      { id: 'bEnN3h-5mWc', v: 1968743, t: 'ARNAQUE OU PAS ? (J’ai Acheté 25 Pubs TikTok)' },
+      { id: '9vSxvlybJnQ', v: 1939941, t: "J'ai Testé 15 Promesses De Publicités !" },
+      { id: 'CSU471M_GNE', v: 1709219, t: "J'ai Testé 15 Astuces Illégales Pour Gagner De l'Argent !" },
+      { id: '7DKX41789M4', v: 1428106, t: 'J’ai Testé 30 Expériences TikTok ! (ARNAQUE OU PAS ?)' },
+      { id: 'yXlRm-ztEc4', v: 1385735, t: 'J’ai Testé Les 10 Pires Hôtels De France ★☆☆☆☆' },
+      { id: 'fWkllJQMLHE', v: 1308173, t: 'J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)' },
+      { id: 'Shf06f_3PiQ', v: 1174703, t: '24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)' },
+      { id: 'iPvdpnAYSxE', v: 851564, t: '4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)' },
+      { id: 'UuckQ2IZ8-E', v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" }
+    ],
+    OFFLINE_AT: Date.UTC(2026, 11, 3, 16, 20),
+    OFFLINE_VIEWS_PER_SEC: 2
+  };
+  const thumb = (id, q) => `https://i.ytimg.com/vi/${id}/${q || 'maxresdefault'}.jpg`;
+  const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+  const fmtFull = (n) => Math.floor(n).toLocaleString('fr-FR');
+  const fmtTime = (s) => {
+    s = Math.max(0, Math.floor(s || 0));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0');
+  };
+  let apiPromise = null;
+  function loadIframeApi() {
+    if (global.YT && global.YT.Player) return Promise.resolve(global.YT);
+    if (apiPromise) return apiPromise;
+    apiPromise = new Promise((resolve) => {
+      const prev = global.onYouTubeIframeAPIReady;
+      global.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(global.YT); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.async = true;
+      document.head.appendChild(s);
+    });
+    return apiPromise;
+  }
+  class TvPlayer {
+    constructor(container, opts) {
+      this.container = container;
+      this.opts = opts || {};
+      this.player = null;
+      this.timer = null;
+      this.mount = document.createElement('div');
+      this.mount.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+      container.appendChild(this.mount);
+    }
+    async play(videoId, startSeconds) {
+      const YT = await loadIframeApi();
+      if (this.player && this.player.loadVideoById) {
+        this.player.loadVideoById({ videoId, startSeconds: startSeconds || 0 });
+        return;
+      }
+      await new Promise((resolve) => {
+        this.player = new YT.Player(this.mount, {
+          width: '100%',
+          height: '100%',
+          videoId,
+          host: 'https://www.youtube-nocookie.com',
+          playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, start: startSeconds || 0, origin: location.origin },
+          events: {
+            onReady: (e) => { e.target.playVideo(); resolve(); },
+            onStateChange: (e) => this._state(e.data),
+            onError: (e) => this.opts.onState && this.opts.onState('error', e.data)
+          }
+        });
+        const iframe = this.player.getIframe && this.player.getIframe();
+        if (iframe) iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      });
+    }
+    _state(code) {
+      const S = global.YT.PlayerState;
+      const name = code === S.PLAYING ? 'playing' : code === S.PAUSED ? 'paused' : code === S.ENDED ? 'ended' : code === S.BUFFERING ? 'buffering' : 'idle';
+      if (this.opts.onState) this.opts.onState(name);
+      clearInterval(this.timer);
+      if (name === 'playing') {
+        this.timer = setInterval(() => {
+          const d = this.player.getDuration() || 0, c = this.player.getCurrentTime() || 0;
+          if (this.opts.onProgress) this.opts.onProgress({ current: c, duration: d, ratio: d ? c / d : 0, label: fmtTime(c) + ' / ' + fmtTime(d) });
+        }, 250);
+      }
+      if (name === 'ended' && this.opts.onEnd) this.opts.onEnd();
+    }
+    toggle() {
+      if (!this.player) return;
+      const st = this.player.getPlayerState();
+      st === global.YT.PlayerState.PLAYING ? this.player.pauseVideo() : this.player.playVideo();
+    }
+    pause() { if (this.player) this.player.pauseVideo(); }
+    seek(ratio) { if (this.player) this.player.seekTo((this.player.getDuration() || 0) * ratio, true); }
+    stop() { clearInterval(this.timer); if (this.player) this.player.stopVideo(); }
+    destroy() { clearInterval(this.timer); if (this.player) this.player.destroy(); this.player = null; this.mount.remove(); }
+  }
+  async function fetchStats(ids, key) {
+    const out = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const chunk = ids.slice(i, i + 50).join(',');
+      const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(chunk)}&key=${encodeURIComponent(key)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('YouTube API ' + res.status);
+      const data = await res.json();
+      (data.items || []).forEach((it) => out.push({ id: it.id, t: it.snippet.title, v: Number(it.statistics.viewCount || 0), date: it.snippet.publishedAt }));
+    }
+    return out;
+  }
+  class LiveCatalog {
+    constructor(onUpdate) {
+      this.onUpdate = onUpdate || (() => {});
+      this.videos = CONFIG.VIDEOS.slice().sort((a, b) => b.v - a.v);
+      this.base = this.videos.reduce((a, x) => a + x.v, 0);
+      this.baseAt = CONFIG.OFFLINE_AT;
+      this.rate = CONFIG.OFFLINE_VIEWS_PER_SEC;
+      this.live = false;
+    }
+    async start() {
+      this.onUpdate(this.list(), this.total());
+      if (!CONFIG.API_KEY) return this;
+      const tick = async () => {
+        try {
+          const fresh = await fetchStats(CONFIG.VIDEOS.map((x) => x.id), CONFIG.API_KEY);
+          if (!fresh.length) return;
+          const sum = fresh.reduce((a, x) => a + x.v, 0), now = Date.now();
+          if (this.live && now > this.baseAt) this.rate = Math.max(0, (sum - this.base) / ((now - this.baseAt) / 1000));
+          this.base = sum; this.baseAt = now; this.live = true;
+          this.videos = fresh.sort((a, b) => b.v - a.v);
+          this.onUpdate(this.list(), this.total());
+        } catch (e) { console.warn('[youtube-tv] relevé impossible :', e.message); }
+      };
+      await tick();
+      this._iv = setInterval(tick, CONFIG.REFRESH_SECONDS * 1000);
+      return this;
+    }
+    stop() { clearInterval(this._iv); }
+    total() { return Math.floor(this.base + Math.max(0, (Date.now() - this.baseAt) / 1000) * this.rate); }
+    list() {
+      return this.videos.map((x, i) => ({ rank: i + 1, id: x.id, title: x.t, views: x.v, viewsLabel: fmtM(x.v) + ' vues', thumb: thumb(x.id), thumbSmall: thumb(x.id, 'hqdefault') }));
+    }
+  }
+  global.YouTubeTV = { CONFIG, TvPlayer, LiveCatalog, loadIframeApi, fetchStats, thumb, fmtM, fmtFull, fmtTime };
+})(window);
+</script>
+<script>
+{
+  const { TvPlayer, LiveCatalog, fmtFull } = window.YouTubeTV;
+  const tv = document.getElementById('tv');
+  const player = new TvPlayer(tv, {
+    onProgress: (p) => { document.getElementById('fill').style.width = (p.ratio * 100) + '%'; document.getElementById('time').textContent = p.label; },
+    onState: (s) => { document.getElementById('pp').textContent = s === 'playing' ? '❚❚' : '▶'; }
+  });
+  const grid = document.getElementById('grid');
+  const catalog = new LiveCatalog((list) => {
+    grid.innerHTML = '';
+    list.forEach((v) => {
+      const b = document.createElement('button');
+      b.className = 'card';
+      const img = document.createElement('img'); img.src = v.thumb; img.alt = ''; img.loading = 'lazy';
+      img.onerror = () => { img.src = v.thumbSmall; };
+      const t = document.createElement('b'); t.textContent = '#' + v.rank + ' · ' + v.title;
+      const s = document.createElement('span'); s.textContent = 'HugoPosé · ' + v.viewsLabel;
+      b.append(img, t, s);
+      b.onclick = () => { document.getElementById('idle')?.remove(); player.play(v.id); tv.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      grid.appendChild(b);
+    });
+  });
+  catalog.start();
+  setInterval(() => { document.getElementById('total').textContent = fmtFull(catalog.total()) + ' vues'; }, 100);
+  document.getElementById('pp').onclick = () => player.toggle();
+  document.getElementById('prog').onclick = (e) => { const r = e.currentTarget.getBoundingClientRect(); player.seek((e.clientX - r.left) / r.width); };
+}
+</script>
+</body>
+</html>
