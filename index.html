@@ -756,7 +756,12 @@ const LOGOS = (() => {
     { n: 'Sherpas', img: fav('sherpas.com'), mode: 'keep', h: 42 },
     { n: 'Quipment', img: fav('quipment.com'), mode: 'bg', h: 42 },
     { n: 'FFB', img: U + 'fr/c/cb/Logo-fede-francaise-batiment.png', mode: 'bg', h: 36 },
-    { n: 'RMC', img: U + 'commons/2/20/RMC_2025.svg', mode: 'keep', h: 34 }
+    { n: 'RMC', img: U + 'commons/2/20/RMC_2025.svg', mode: 'keep', h: 34 },
+    { n: 'Coca-Cola', img: S + 'cocacola.svg', mode: 'white', h: 34 },
+    { n: 'Orange', img: S + 'orange.svg', mode: 'white', h: 40 },
+    { n: 'WWF', img: fav('wwf.fr'), mode: 'bg', h: 46 },
+    { n: 'Roche', img: U + 'commons/f/f5/Hoffmann-La_Roche_logo.svg', mode: 'white', h: 34 },
+    { n: 'Piscines Ibiza', img: fav('piscines-ibiza.com'), mode: 'keep', h: 46 }
   ];
 })();
 // Détourage des logos dans le navigateur : retire le fond, recadre, et passe en blanc les logos trop sombres
@@ -863,6 +868,16 @@ const OTHER_PROJECTS = [
   { t: "Quick – French Burgers", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1036360138', img: VIMG('1958065279-b937ade8b4a84b688b8262571b122a876c4b796f71a22097060e57de23e8a4e6') },
   { t: "Quipment", b: "Quipment", r: "Quipment · 2026", d: 'Publicité', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233'), home: true },
   { t: "Skip – Edit 30 s", b: "Skip", r: "Skip · 2026", d: 'Publicité', id: 'vimeo:1197374485', img: VIMG('2163686269-ec1e639238ab0ed6469f75877eedf2010d7529dd894a18da637cfbef235ecec7') },
+  { t: "Quick – Capsule Le Comptoir", b: "Quick", r: "Quick · 2023", d: 'Publicité', id: 'vimeo:889852696', img: VIMG('2167862728-fa9a31d9745e3fa81b73206050791d90baf89233b2a69c9ab2743a4aae2cb287') },
+  { t: "Quick – Qrousty", b: "Quick", r: "Quick · 2026", d: 'Publicité', id: 'vimeo:1189776018', img: VIMG('2169284675-ebc9d20c494d57d3f8a2a7d4007278ee5591b9303f0eaeff37bd3d4c7b3d7db8') },
+  { t: "Coca-Cola", b: "Coca-Cola", r: "Coca-Cola · 2026", d: 'Publicité', id: 'vimeo:1161117123', img: VIMG('2116356327-e2681970e495cc6697d8177ae764344a839e47240b337ede97aae324bda16f2e') },
+  { t: "Roche Diabetes Care × Ugo Savouillan", b: "Roche", r: "Roche · 2023", d: 'Publicité', id: 'vimeo:812098753', img: VIMG('1684501392-b9f285a270186b09496f1dc75643ce02a96788b6c0c3cf80e2c8230b6312bce8') },
+  { t: "Orange", b: "Orange", r: "Orange · 2023", d: 'Publicité', id: 'vimeo:885297373', img: VIMG('1754767870-87f73c03c22fb68210d8f04af78e3dd61667cccde8340da7a2574b768fbe46b4') },
+  { t: "WWF × Alex Pluquet", b: "WWF", r: "WWF · 2024", d: 'Publicité', id: 'vimeo:905976406', img: VIMG('1791887919-5d8c1deb561e67e555e363840e98ff8f974246c528d089a0a5b654502e74b3a7') },
+  { t: "WWF × Alex Pluquet – 30 s", b: "WWF", r: "WWF · 2024", d: 'Publicité', id: 'vimeo:910788187', img: VIMG('1794954198-00fd1f85316fcb06e700182bf43f31a3fda1806c3bae8db26b5bb71f9975ac0f') },
+  { t: "Quick – Intro Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:946340353', img: VIMG('1852670588-a149196f881571d250109aab906b5cf966544874bec4368b045c4e9d2705c15d') },
+  { t: "Piscines Ibiza", b: "Piscines Ibiza", r: "Piscines Ibiza · 2024", d: 'Publicité', id: 'vimeo:1009908082', img: VIMG('1927175441-ced0300d118fef6066b7ca628954be9583e887fd3695fee03dd3ba337bff4cbe') },
+  { t: "Skip – Comedy Show", b: "Skip", r: "Skip · 2025", d: 'YouTube', id: 'vimeo:1101528826', img: VIMG('2037034225-b9de2fe1202d19555ee38e81ba48602572749dc52ff3115f01e450197c115bcc') },
   { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s · 2024", d: 'TV', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
   { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'TV', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
 ];
@@ -874,6 +889,7 @@ const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
 const VIEWS_PER_SEC = 2;
 const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+const YTV_X = () => OTHER_PROJECTS.filter((x) => x.d === 'YouTube');
 const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: (x.c || 'HugoPosé') + ' · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
 class Component extends DCLogic {
   constructor(props) {
@@ -1134,7 +1150,7 @@ class Component extends DCLogic {
       return { k: a.k, d: ICONS[a.ic], fill: a.fill, tile: on ? a.c : '#1c1d22', ink: on ? a.ink : '#e8e8ea', w: 150, sc: on ? 1.08 : 1, sh: on ? '0 0 0 3px #ffffff, 0 14px 30px rgba(0,0,0,0.5)' : 'none', focus: () => { if (this.state.focus !== i) this.setState({ focus: i }); }, open: () => openApp(i) };
     });
     const cur = st.app != null ? APPS[st.app] : foc;
-    const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 99) : []);
+    const curList = cur.k === 'YouTube' ? YTV.concat(YTV_X()) : (cur.domain ? projFor(cur.k, 99) : []);
     const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: !a.domain ? () => openApp(i) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
     const resetTv = () => { clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); };
     const telIntl = CONTACT_PHONE_INTL;
@@ -1198,7 +1214,7 @@ class Component extends DCLogic {
     const mOn = W < 760 && broken && p > 0.55 && !st.mDismiss;
     const mApps = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => (a.domain ? this.setState({ mApp: a.k }) : openApp(i)) }));
     const mCur = APPS.find((a) => a.k === st.mApp);
-    const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YTV : projFor(mCur.k, 99));
+    const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YTV.concat(YTV_X()) : projFor(mCur.k, 99));
     const mList = mRaw.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r || (g.id ? '' : 'Bientôt'), img: g.img || '', hasImg: !!g.img, bg: i % 2 ? '#1c1d22' : (mCur ? mCur.c + '66' : '#222'), play: () => { if (g.id) this.openFull(g); } }));
     const mwN = FEAT.length;
     const mwBase = st.mwBase || 0, mwT0 = st.mwT0 != null ? st.mwT0 : 0;
@@ -1206,7 +1222,7 @@ class Component extends DCLogic {
     const mw = FEAT.map((f) => { const ap = APPS.find((a) => a.k === f.k) || APPS[0]; return { t: f.t, k: f.k, c: ap.c, img: f.img || '', play: () => this.openFull(f) }; });
     const mwDots = FEAT.map((_, i) => ({ w: i === mwI ? 16 : 5, bg: i === mwI ? '#ffffff' : 'rgba(255,255,255,0.45)' }));
     const projSections = APPS.filter((a) => a.domain).map((a) => {
-      const raw = a.k === 'YouTube' ? YTV : OTHER_PROJECTS.filter((x) => x.d === a.k);
+      const raw = a.k === 'YouTube' ? YTV.concat(YTV_X()) : OTHER_PROJECTS.filter((x) => x.d === a.k);
       return { k: a.k, c: a.c, n: String(raw.length), list: raw.map((g) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', play: () => this.openFull(g) })) };
     }).filter((x) => x.list.length > 0);
     const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
