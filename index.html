@@ -50,7 +50,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <body>
 <div id="root"></div>
 <template id="tpl">
-<div class="curT rootT" onMouseMove="{{onMove}}" onMouseOver="{{onOver}}" onMouseLeave="{{onLeave}}" style="position: relative; overflow: hidden; background: #070707; color: #ededed; font-family: 'Geist Mono', ui-monospace, monospace">
+<div class="curT rootT" onMouseMove="{{onMove}}" onMouseOver="{{onOver}}" onMouseLeave="{{onLeave}}" onMouseDown="{{onDown}}" onMouseUp="{{onUp}}" style="position: relative; overflow: hidden; background: #070707; color: #ededed; font-family: 'Geist Mono', ui-monospace, monospace">
 <div class="scrollT" ref="{{setBox}}" onScroll="{{onScroll}}" style="height: 100%; overflow-y: {{ov}}; scrollbar-width: none">
 
   <div style="height: 2400px">
@@ -154,7 +154,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div class="rowT logosT" ref="{{setLogos}}" onMouseMove="{{logoMove}}" onMouseLeave="{{logoLeave}}" onMouseEnter="{{logoEnter}}" style="flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 18px 0; user-select: none">
         <div style="display: inline-flex; gap: 20px">
           <sc-for list="{{logos}}" as="lg" hint-placeholder-count="20">
-            <span class="lgT" title="{{lg.n}}" style="flex: none; min-width: 150px; padding: 0 8px; box-sizing: border-box; height: 72px; display: flex; align-items: center; justify-content: center"><sc-if value="{{lg.has}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: {{lg.w}}px; max-height: {{lg.h}}px; object-fit: contain; display: block; border-radius: {{lg.rad}}; filter: {{lg.fx}} drop-shadow(0 0 12px rgba(255,255,255,0.18)) drop-shadow(0 4px 10px rgba(0,0,0,0.6))"></sc-if></span>
+            <span class="lgT" role="button" tabindex="0" onClick="{{lg.open}}" title="Voir les projets {{lg.n}}" style="flex: none; cursor: pointer; min-width: 150px; padding: 0 8px; box-sizing: border-box; height: 72px; display: flex; align-items: center; justify-content: center"><sc-if value="{{lg.has}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: {{lg.w}}px; max-height: {{lg.h}}px; object-fit: contain; display: block; border-radius: {{lg.rad}}; filter: {{lg.fx}} drop-shadow(0 0 12px rgba(255,255,255,0.18)) drop-shadow(0 4px 10px rgba(0,0,0,0.6))"></sc-if></span>
           </sc-for>
         </div>
       </div>
@@ -328,7 +328,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 56px; font-size: 13px; line-height: 2; color: #b5b5b5">
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Navigation</div><a href="#" onClick="{{openProj}}">Projets</a><br><a href="#" onClick="{{openAbout}}">À propos</a><br><a href="#" onClick="{{openContact}}">Contact</a></div>
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Contact</div><a href="mailto:{{email}}">{{email}}</a><br><a href="tel:{{telIntl}}">{{telShow}}</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Paris" target="_blank" rel="noopener">Paris</a></div>
-          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Réseaux</div>[Instagram]<br>[LinkedIn]<br>[YouTube]</div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Réseaux</div><a href="https://www.instagram.com/isaac.co9/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 6px"><span style="width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(45deg, #feda75, #fa7e1e 30%, #d62976 60%, #962fbf 85%, #4f5bd5); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="#ffffff" stroke="none"></circle></svg></span>Instagram</a><br><a href="https://www.linkedin.com/in/isaac-cohen-135a95215/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 6px; background: #0a66c2; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="#ffffff"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></span>LinkedIn</a></div>
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Documents</div>[CV à télécharger]<br>[Mentions légales]</div>
         </div>
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #222; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6f6f"><span>Isaac Cohen · Producteur exécutif</span><span>© {{year}} · <span class="neonT">● Disponible</span></span></div>
@@ -367,7 +367,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <button type="button" onClick="{{openContact}}" aria-label="Me contacter" class="fabT" style="position: absolute; right: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 26%; border: 0; background: #30d158; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"></path></svg></button>
 
 <sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}">
-  <div class="inT" style="position: absolute; inset: 0; z-index: 80; background: #000000; font-family: 'Inter', sans-serif; color: #ffffff">
+  <div class="inT" style="position: absolute; inset: 0; z-index: 96; background: #000000; font-family: 'Inter', sans-serif; color: #ffffff">
     <img src="{{fuImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block">
     <div class="ytFull" style="position: absolute; inset: 0; z-index: 1"></div>
     <div style="position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: 16px 20px 28px; display: flex; align-items: center; gap: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0)); pointer-events: none">
@@ -550,6 +550,26 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 </sc-if>
 
+<sc-if value="{{brOpen}}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{brClose}}" style="position: absolute; inset: 0; z-index: 88; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; font-family: 'Inter', sans-serif">
+    <div role="dialog" aria-label="Projets {{brName}}" onClick="{{stopProp}}" class="inT" style="width: min(1040px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #0c0c0d; border: 1px solid #262629; border-radius: 22px; box-sizing: border-box; color: #ffffff; box-shadow: 0 30px 80px rgba(0,0,0,0.7)">
+      <div style="position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: linear-gradient(180deg, #0c0c0d 75%, rgba(12,12,13,0))">
+        <button type="button" onClick="{{brClose}}" aria-label="Retour" style="flex: none; height: 40px; padding: 0 14px 0 10px; border-radius: 20px; border: 1px solid #333; background: #161618; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 18l-6-6 6-6"></path></svg>Retour</button>
+        <span style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px"><sc-if value="{{brHasLogo}}" hint-placeholder-val="{{ true }}"><img src="{{brLogo}}" alt="" style="max-height: 38px; max-width: 140px; object-fit: contain; border-radius: {{brRad}}; filter: {{brFx}}"></sc-if><span style="min-width: 0"><span style="display: block; font-family: 'Anton', sans-serif; font-size: clamp(24px, 4vw, 36px); line-height: 1; text-transform: uppercase">{{brName}}</span><span style="display: block; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a8a; margin-top: 4px">{{brCount}}</span></span></span>
+        <button type="button" onClick="{{brClose}}" aria-label="Fermer" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #333; background: #161618; color: #ffffff; font-size: 20px; line-height: 1">×</button>
+      </div>
+      <div style="padding: 4px 18px 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 42vw), 1fr)); gap: 20px 14px">
+        <sc-for list="{{brList}}" as="bg" hint-placeholder-count="3">
+          <button type="button" class="liftT" onClick="{{bg.play}}" aria-label="Regarder {{bg.t}}" style="border: 0; padding: 0; background: transparent; text-align: left; color: #ffffff; font-family: 'Inter', sans-serif; min-width: 0">
+            <span style="display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #161616"><img src="{{bg.img}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 11px">▶</span></span>
+            <span style="display: block; font-size: 14px; font-weight: 600; margin-top: 8px; line-height: 1.25">{{bg.t}}</span>
+            <span style="display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px">{{bg.r}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</sc-if>
 <sc-if value="{{block}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 75"></div></sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 200; overflow: hidden">
   <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
@@ -747,6 +767,7 @@ const LOGOS = (() => {
   // mode : keep = tel quel · white = passé en blanc · bg = fond retiré automatiquement
   return [
     { n: 'HugoPosé', img: 'https://yt3.ggpht.com/z_s4d0qSImOWy6i39Hw-suNcfxVHhv1BYCJQfjtwfFjwwYqEMu5zptRsl6SnX-Kk32jITYGmEg=s176-c-k-c0x00ffffff-no-rj', mode: 'keep', h: 52, round: true },
+    { n: 'Coca-Cola', img: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg', mode: 'keep', h: 62, w: 190 },
     { n: 'Quick', img: U + 'commons/d/d6/Quick_2023_logo.webp', mode: 'keep', h: 52 },
     { n: 'Lamborghini', img: U + 'fr/b/bc/Lamborghini_2024.svg', mode: 'keep', h: 56 },
     { n: 'Bentley', img: S + 'bentley.svg', mode: 'white', h: 58, w: 170 },
@@ -764,7 +785,6 @@ const LOGOS = (() => {
     { n: 'Quipment', img: fav('quipment.com'), mode: 'bg', h: 42 },
     { n: 'FFB', img: U + 'fr/c/cb/Logo-fede-francaise-batiment.png', mode: 'bg', h: 36 },
     { n: 'RMC', img: U + 'commons/2/20/RMC_2025.svg', mode: 'keep', h: 34 },
-    { n: 'Coca-Cola', img: 'https://upload.wikimedia.org/wikipedia/commons/c/ce/Coca-Cola_logo.svg', mode: 'keep', h: 62, w: 190 },
     { n: 'Orange', img: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg', mode: 'keep', h: 46 },
     { n: 'WWF', img: fav('wwf.fr'), mode: 'bg', h: 46 },
     { n: 'Roche', img: U + 'commons/f/f5/Hoffmann-La_Roche_logo.svg', mode: 'white', h: 34 },
@@ -866,59 +886,59 @@ const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.
 // Autres projets réalisés (hors vidéos HugoPosé) : ajouter ici chaque nouveau projet
 const VIMG = (h) => 'https://i.vimeocdn.com/video/' + h + '-d_1280x720';
 const OTHER_PROJECTS = [
-  { t: "Skip", b: "Skip", r: "Skip · 2025", d: 'Publicité TV', id: 'vimeo:1084980061', img: VIMG('2169282095-bbc8590ebe6574876afa1ca6b3bc3339921f518fa82c3c4426e3192290112455'), home: true },
-  { t: "Quick – Sopra ClassiQ", b: "Quick", r: "Quick · 2025", d: 'Publicité TV', id: 'vimeo:1065514315', img: VIMG('1993038752-c5c776081e6be0778118ea9541dfdacc4a3e5b1c67ccdd7dc8903d05354527d7') },
-  { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1'), home: true },
-  { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS · 2022", d: 'Publicité TV', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75'), home: true },
-  { t: "Fitness Park – La Chance", b: "Fitness Park", r: "Fitness Park · 2024", d: 'Publicité TV', id: 'vimeo:1036021078', img: VIMG('1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a'), home: true },
-  { t: "Quick – Tony Parker Burger", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:1013127135', img: VIMG('1933287406-9942155fc42057533fa1d5d584dff44e6e9a11c79da4d24b8ad10e70a498155e'), home: true },
-  { t: "Nespresso × Wawrinka", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité TV', id: 'vimeo:1020630718', img: VIMG('2169264792-49d49103dd2909c351501901a3fa8df3c92aa20b4c9de4e3958fdb790b2bf7bf'), home: true },
-  { t: "Bentley – Bentayga Hybrid", b: "Bentley", r: "Bentley · 2024", d: 'Publicité TV', id: 'vimeo:993685420', img: VIMG('1909662501-4c06b94c0aa0ad357e2e88815681d64c5dc095aac431fe25ce842e6815c8e83a'), home: true },
-  { t: "Lamborghini", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité TV', id: 'vimeo:946356430', img: VIMG('1852669182-964d34fdbe4e4fe474ebf38717e4fa2b48bfce57a3a2efd42139ae8d697c6c70'), home: true },
-  { t: "Quick – Héros", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:948774567', img: VIMG('1856121659-9cd6da0408d9537818c7c253643b1249c1e8887bd4c08f8006b552d444f9eb5b'), home: true },
-  { t: "Quick – Making of Sopra ClassiQ", b: "Quick", r: "Quick · 2025", d: 'Publicité TV', id: 'vimeo:1072188737', img: VIMG('2001052647-6e87db37254cdabd6509f639dd907cef4fc856ea4553381ce08aa88e3edb1654') },
-  { t: "Kia – Mood Film", b: "Kia", r: "Kia · 2025", d: 'Publicité TV', id: 'vimeo:1044909975', img: VIMG('2199325188-7c35eec1525b25ab3249f3ce3a294392cc9c38816fc7494ebbc2475812f8fb95') },
-  { t: "Maeva.com – Les Vacances de Nico", b: "Maeva.com", r: "Maeva.com · 2024", d: 'Publicité TV', id: 'vimeo:1034506518', img: VIMG('1955837134-c169cc1e0d30a46d06534a51da1425b7c3446cd4145b42c55f087756dcf39efd') },
-  { t: "Lamborghini – Version longue", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité TV', id: 'vimeo:1006190153', img: VIMG('1922875950-781c601011130752fa86f3475d0daa87af5cb889744947e791b3574335ed9b73') },
-  { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley · 2024", d: 'Publicité TV', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29'), home: true },
-  { t: "Quick – TrueView Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
-  { t: "Nespresso – Films 1 & 2", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité TV', id: 'vimeo:1020135479', img: VIMG('1938647787-2c3cf70b7bb1c55ede2ab9fb468d056e330aab00179fe3e50c16de75b9c8ddea') },
-  { t: "Midas", b: "Midas", r: "Midas · 2024", d: 'Publicité TV', id: 'vimeo:941906280', img: VIMG('1938314919-77bf0f2ce6da2f9a04459267db827b56abe4899910bd31078e48f3e28367ff0a') },
-  { t: "Sherpas", b: "Sherpas", r: "Sherpas · 2024", d: 'Publicité TV', id: 'vimeo:923380051', img: VIMG('1815395392-fe29b214795a0f9591e4a0991159daa3080b315bdf43a910cec9c1a862b7a1b6') },
-  { t: "Quick – TrueView Comptoir", b: "Quick", r: "Quick · 2023", d: 'Publicité TV', id: 'vimeo:891055098', img: VIMG('2167861077-d39b1e5b3ae60b7cf7ef0a6394213bd29aa3de360e4e8c21806ea12b6ec4b90e') },
-  { t: "Quick – Dream Team", b: "Quick", r: "Quick · 2026", d: 'Publicité TV', id: 'vimeo:1233443770', img: VIMG('2209106822-708edb8a65f5c82a23672d5ff55808ee6617f93273f146676eb1f7eb12ab357d') },
-  { t: "Kiprun", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité TV', id: 'vimeo:1158413409', img: VIMG('2112433144-83b5f1352d6f59d77e15ae876b393fb54b754d05a6fda858968340e900307c4b'), home: true },
-  { t: "Kiprun – KipRide Max", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité TV', id: 'vimeo:1156490896', img: VIMG('2169280586-f124268690659cf3878bb04c853427c9e75621e03915eb55c86931d456871be4'), home: true },
-  { t: "Kiprun – KipSummit", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité TV', id: 'vimeo:1154358587', img: VIMG('2169278859-eb1421fc70759bcf03d560cbe89347d935eefee474d797ce5044ebaba1d1b917') },
-  { t: "Quick – Soprano Burgers", b: "Quick", r: "Quick · 2025", d: 'Publicité TV', id: 'vimeo:1097535629', img: VIMG('2032726194-9dfab157a06c15da3451d43db1de4f9319af5dd0cb7995a608dfc23f68c72246'), home: true },
-  { t: "Quick – French Burgers", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:1036360138', img: VIMG('1958065279-b937ade8b4a84b688b8262571b122a876c4b796f71a22097060e57de23e8a4e6') },
-  { t: "Quipment", b: "Quipment", r: "Quipment · 2026", d: 'Publicité TV', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233'), home: true },
-  { t: "Skip – Edit 30 s", b: "Skip", r: "Skip · 2026", d: 'Publicité TV', id: 'vimeo:1197374485', img: VIMG('2163686269-ec1e639238ab0ed6469f75877eedf2010d7529dd894a18da637cfbef235ecec7') },
-  { t: "Quick – Capsule Le Comptoir", b: "Quick", r: "Quick · 2023", d: 'Publicité TV', id: 'vimeo:889852696', img: VIMG('2167862728-fa9a31d9745e3fa81b73206050791d90baf89233b2a69c9ab2743a4aae2cb287') },
-  { t: "Quick – Qrousty", b: "Quick", r: "Quick · 2026", d: 'Publicité TV', id: 'vimeo:1189776018', img: VIMG('2169284675-ebc9d20c494d57d3f8a2a7d4007278ee5591b9303f0eaeff37bd3d4c7b3d7db8') },
-  { t: "Coca-Cola", b: "Coca-Cola", r: "Coca-Cola · 2026", d: 'Publicité TV', id: 'vimeo:1161117123', img: VIMG('2116356327-e2681970e495cc6697d8177ae764344a839e47240b337ede97aae324bda16f2e') },
-  { t: "Roche Diabetes Care × Ugo Savouillan", b: "Roche", r: "Roche · 2023", d: 'Publicité TV', id: 'vimeo:812098753', img: VIMG('1684501392-b9f285a270186b09496f1dc75643ce02a96788b6c0c3cf80e2c8230b6312bce8') },
-  { t: "Orange", b: "Orange", r: "Orange · 2023", d: 'Publicité TV', id: 'vimeo:885297373', img: VIMG('1754767870-87f73c03c22fb68210d8f04af78e3dd61667cccde8340da7a2574b768fbe46b4') },
-  { t: "WWF × Alex Pluquet", b: "WWF", r: "WWF · 2024", d: 'Publicité TV', id: 'vimeo:905976406', img: VIMG('1791887919-5d8c1deb561e67e555e363840e98ff8f974246c528d089a0a5b654502e74b3a7') },
-  { t: "WWF × Alex Pluquet – 30 s", b: "WWF", r: "WWF · 2024", d: 'Publicité TV', id: 'vimeo:910788187', img: VIMG('1794954198-00fd1f85316fcb06e700182bf43f31a3fda1806c3bae8db26b5bb71f9975ac0f') },
-  { t: "Quick – Intro Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité TV', id: 'vimeo:946340353', img: VIMG('1852670588-a149196f881571d250109aab906b5cf966544874bec4368b045c4e9d2705c15d') },
-  { t: "Piscines Ibiza", b: "Piscines Ibiza", r: "Piscines Ibiza · 2024", d: 'Publicité TV', id: 'vimeo:1009908082', img: VIMG('1927175441-ced0300d118fef6066b7ca628954be9583e887fd3695fee03dd3ba337bff4cbe') },
-  { t: "Conforama", b: "Conforama", r: "Conforama · 2025", d: 'Publicité TV', id: 'vimeo:1044118469', img: VIMG('1967458745-5d148b5575d4d57d52e882e50ce30c63e6e266ce162bd63457cdc0e41c54a57e') },
-  { t: "Lampe Berger – Campagne TV & digitale", b: "Lampe Berger", r: "Lampe Berger · 2018", d: 'Publicité TV', id: 'vimeo:286044678', img: VIMG('720851439-bdfa75de6fb0e4ba237218f58e4f10d0d626169e899c7d5957ad99df4624cfac') },
-  { t: "Auchan – Foie gras du Sud-Ouest", b: "Auchan", r: "Auchan · 2021", d: 'Publicité TV', id: 'vimeo:656974104', img: VIMG('1326310972-8e6b66421fb7c7a790faaf26d5b146ac1e7e7a03e21b3c3249623609df404ce8') },
-  { t: "France Assureurs – Prévention", b: "France Assureurs", r: "France Assureurs · 2026", d: 'Publicité TV', id: 'vimeo:1207693996', img: VIMG('2176827295-37b391991570adda9b3983d0403560efea50294a4b497d91b8f1e78d1909512a') },
-  { t: "Andros – Yaourt Intense", b: "Andros", r: "Andros · 2022", d: 'Publicité TV', id: 'vimeo:678290106', img: VIMG('1374630600-b1b5a2ee2661bf2894923914e28113b7b66153150fbf572e9a94c820d6252bfc') },
-  { t: "Prévention Routière – Jamais seul", b: "Prévention Routière", r: "Prévention Routière · 2018", d: 'Publicité TV', id: 'vimeo:286316277', img: VIMG('721193185-fc79037682d6e63ad74466e9abe296126c29b357e27b76ae97a068d2bbf2bdb9') },
-  { t: "Assureurs Prévention – Le smartphone au volant", b: "Assureurs Prévention", r: "Assureurs Prévention · 2018", d: 'Publicité TV', id: 'vimeo:286015445', img: VIMG('720816837-75c40782173c8639d0d9e0053832058524b464347cf349ddc7081410e0e94f04') },
-  { t: "MACSF – Contrats Madelin", b: "MACSF", r: "MACSF · 2026", d: 'Publicité TV', id: 'vimeo:1152212242', img: VIMG('2103686028-1b9be05c226aa47a4fd9353212f36cd42430106042c88b0f52edf79c6e1bc6b0') },
-  { t: "Carambar & Co", b: "Carambar & Co", r: "Carambar & Co · 2020", d: 'Publicité TV', id: 'vimeo:451495933', img: VIMG('946401545-5bb081f6f59af1443f7fd67c68ba9bceed48f4149151a2ac1f146820e3464f5f') },
-  { t: "Hennessy", b: "Hennessy", r: "Hennessy · 2020", d: 'Publicité TV', id: 'vimeo:402214845', img: VIMG('871230921-ecd16985d6bd3413b99c597d2a5f05914ff7a184f8b370e5213364028b411b8b') },
-  { t: "MMA – Vulnérables", b: "MMA", r: "MMA · 2023", d: 'Publicité TV', id: 'vimeo:877822366', img: VIMG('1743516748-2a23ffdce6ee04338580dce4d2d5b6ff29b95d8bfabd0d8f93bf8a46baa1f8f4') },
-  { t: "Carrefour Drive – Mes courses avec les enfants", b: "Carrefour", r: "Carrefour · 2018", d: 'Publicité TV', id: 'vimeo:286047098', img: VIMG('720854261-2ffdfd1a6a87f3a33c399b04783cef4cf4d9a219bff60413a7d6ee216ea18bc8') },
-  { t: "Winoa", b: "Winoa", r: "Winoa · 2022", d: 'Publicité TV', id: 'vimeo:672296027', img: VIMG('1362407807-c2a1a06d1a2340430f26f1f886cd1afc511b5d250151913507b2504afe57f104') },
-  { t: "Skip – Comedy Show", b: "Skip", r: "Skip · 2025", d: 'YouTube', id: 'vimeo:1101528826', img: VIMG('2037034225-b9de2fe1202d19555ee38e81ba48602572749dc52ff3115f01e450197c115bcc') },
-  { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s · 2024", d: 'Plateforme', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
-  { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'Plateforme', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
+  { t: "Skip", b: "Skip", r: "Skip", d: 'Publicité TV', id: 'vimeo:1084980061', img: VIMG('2169282095-bbc8590ebe6574876afa1ca6b3bc3339921f518fa82c3c4426e3192290112455'), home: true },
+  { t: "Quick – Sopra ClassiQ", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1065514315', img: VIMG('1993038752-c5c776081e6be0778118ea9541dfdacc4a3e5b1c67ccdd7dc8903d05354527d7') },
+  { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1'), home: true },
+  { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS", d: 'Publicité TV', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75'), home: true },
+  { t: "Fitness Park – La Chance", b: "Fitness Park", r: "Fitness Park", d: 'Publicité TV', id: 'vimeo:1036021078', img: VIMG('1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a'), home: true },
+  { t: "Quick – Tony Parker Burger", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1013127135', img: VIMG('1933287406-9942155fc42057533fa1d5d584dff44e6e9a11c79da4d24b8ad10e70a498155e'), home: true },
+  { t: "Nespresso × Wawrinka", b: "Nespresso", r: "Nespresso", d: 'Publicité TV', id: 'vimeo:1020630718', img: VIMG('2169264792-49d49103dd2909c351501901a3fa8df3c92aa20b4c9de4e3958fdb790b2bf7bf'), home: true },
+  { t: "Bentley – Bentayga Hybrid", b: "Bentley", r: "Bentley", d: 'Publicité TV', id: 'vimeo:993685420', img: VIMG('1909662501-4c06b94c0aa0ad357e2e88815681d64c5dc095aac431fe25ce842e6815c8e83a'), home: true },
+  { t: "Lamborghini", b: "Lamborghini", r: "Lamborghini", d: 'Publicité TV', id: 'vimeo:946356430', img: VIMG('1852669182-964d34fdbe4e4fe474ebf38717e4fa2b48bfce57a3a2efd42139ae8d697c6c70'), home: true },
+  { t: "Quick – Héros", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:948774567', img: VIMG('1856121659-9cd6da0408d9537818c7c253643b1249c1e8887bd4c08f8006b552d444f9eb5b'), home: true },
+  { t: "Quick – Making of Sopra ClassiQ", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1072188737', img: VIMG('2001052647-6e87db37254cdabd6509f639dd907cef4fc856ea4553381ce08aa88e3edb1654') },
+  { t: "Kia – Mood Film", b: "Kia", r: "Kia", d: 'Publicité TV', id: 'vimeo:1044909975', img: VIMG('2199325188-7c35eec1525b25ab3249f3ce3a294392cc9c38816fc7494ebbc2475812f8fb95') },
+  { t: "Maeva.com – Les Vacances de Nico", b: "Maeva.com", r: "Maeva.com", d: 'Publicité TV', id: 'vimeo:1034506518', img: VIMG('1955837134-c169cc1e0d30a46d06534a51da1425b7c3446cd4145b42c55f087756dcf39efd') },
+  { t: "Lamborghini – Version longue", b: "Lamborghini", r: "Lamborghini", d: 'Publicité TV', id: 'vimeo:1006190153', img: VIMG('1922875950-781c601011130752fa86f3475d0daa87af5cb889744947e791b3574335ed9b73') },
+  { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley", d: 'Publicité TV', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29'), home: true },
+  { t: "Quick – TrueView Tony Parker", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
+  { t: "Nespresso – Films 1 & 2", b: "Nespresso", r: "Nespresso", d: 'Publicité TV', id: 'vimeo:1020135479', img: VIMG('1938647787-2c3cf70b7bb1c55ede2ab9fb468d056e330aab00179fe3e50c16de75b9c8ddea') },
+  { t: "Midas", b: "Midas", r: "Midas", d: 'Publicité TV', id: 'vimeo:941906280', img: VIMG('1938314919-77bf0f2ce6da2f9a04459267db827b56abe4899910bd31078e48f3e28367ff0a') },
+  { t: "Sherpas", b: "Sherpas", r: "Sherpas", d: 'Publicité TV', id: 'vimeo:923380051', img: VIMG('1815395392-fe29b214795a0f9591e4a0991159daa3080b315bdf43a910cec9c1a862b7a1b6') },
+  { t: "Quick – TrueView Comptoir", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:891055098', img: VIMG('2167861077-d39b1e5b3ae60b7cf7ef0a6394213bd29aa3de360e4e8c21806ea12b6ec4b90e') },
+  { t: "Quick – Dream Team", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1233443770', img: VIMG('2209106822-708edb8a65f5c82a23672d5ff55808ee6617f93273f146676eb1f7eb12ab357d') },
+  { t: "Kiprun", b: "Kiprun", r: "Kiprun", d: 'Publicité TV', id: 'vimeo:1158413409', img: VIMG('2112433144-83b5f1352d6f59d77e15ae876b393fb54b754d05a6fda858968340e900307c4b'), home: true },
+  { t: "Kiprun – KipRide Max", b: "Kiprun", r: "Kiprun", d: 'Publicité TV', id: 'vimeo:1156490896', img: VIMG('2169280586-f124268690659cf3878bb04c853427c9e75621e03915eb55c86931d456871be4'), home: true },
+  { t: "Kiprun – KipSummit", b: "Kiprun", r: "Kiprun", d: 'Publicité TV', id: 'vimeo:1154358587', img: VIMG('2169278859-eb1421fc70759bcf03d560cbe89347d935eefee474d797ce5044ebaba1d1b917') },
+  { t: "Quick – Soprano Burgers", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1097535629', img: VIMG('2032726194-9dfab157a06c15da3451d43db1de4f9319af5dd0cb7995a608dfc23f68c72246'), home: true },
+  { t: "Quick – French Burgers", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1036360138', img: VIMG('1958065279-b937ade8b4a84b688b8262571b122a876c4b796f71a22097060e57de23e8a4e6') },
+  { t: "Quipment", b: "Quipment", r: "Quipment", d: 'Publicité TV', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233'), home: true },
+  { t: "Skip – Edit 30 s", b: "Skip", r: "Skip", d: 'Publicité TV', id: 'vimeo:1197374485', img: VIMG('2163686269-ec1e639238ab0ed6469f75877eedf2010d7529dd894a18da637cfbef235ecec7') },
+  { t: "Quick – Capsule Le Comptoir", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:889852696', img: VIMG('2167862728-fa9a31d9745e3fa81b73206050791d90baf89233b2a69c9ab2743a4aae2cb287') },
+  { t: "Quick – Qrousty", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1189776018', img: VIMG('2169284675-ebc9d20c494d57d3f8a2a7d4007278ee5591b9303f0eaeff37bd3d4c7b3d7db8') },
+  { t: "Coca-Cola", b: "Coca-Cola", r: "Coca-Cola", d: 'Publicité TV', id: 'vimeo:1161117123', img: VIMG('2116356327-e2681970e495cc6697d8177ae764344a839e47240b337ede97aae324bda16f2e') },
+  { t: "Roche Diabetes Care × Ugo Savouillan", b: "Roche", r: "Roche", d: 'Publicité TV', id: 'vimeo:812098753', img: VIMG('1684501392-b9f285a270186b09496f1dc75643ce02a96788b6c0c3cf80e2c8230b6312bce8') },
+  { t: "Orange", b: "Orange", r: "Orange", d: 'Publicité TV', id: 'vimeo:885297373', img: VIMG('1754767870-87f73c03c22fb68210d8f04af78e3dd61667cccde8340da7a2574b768fbe46b4') },
+  { t: "WWF × Alex Pluquet", b: "WWF", r: "WWF", d: 'Publicité TV', id: 'vimeo:905976406', img: VIMG('1791887919-5d8c1deb561e67e555e363840e98ff8f974246c528d089a0a5b654502e74b3a7') },
+  { t: "WWF × Alex Pluquet – 30 s", b: "WWF", r: "WWF", d: 'Publicité TV', id: 'vimeo:910788187', img: VIMG('1794954198-00fd1f85316fcb06e700182bf43f31a3fda1806c3bae8db26b5bb71f9975ac0f') },
+  { t: "Quick – Intro Tony Parker", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:946340353', img: VIMG('1852670588-a149196f881571d250109aab906b5cf966544874bec4368b045c4e9d2705c15d') },
+  { t: "Piscines Ibiza", b: "Piscines Ibiza", r: "Piscines Ibiza", d: 'Publicité TV', id: 'vimeo:1009908082', img: VIMG('1927175441-ced0300d118fef6066b7ca628954be9583e887fd3695fee03dd3ba337bff4cbe') },
+  { t: "Conforama", b: "Conforama", r: "Conforama", d: 'Publicité TV', id: 'vimeo:1044118469', img: VIMG('1967458745-5d148b5575d4d57d52e882e50ce30c63e6e266ce162bd63457cdc0e41c54a57e') },
+  { t: "Lampe Berger – Campagne TV & digitale", b: "Lampe Berger", r: "Lampe Berger", d: 'Publicité TV', id: 'vimeo:286044678', img: VIMG('720851439-bdfa75de6fb0e4ba237218f58e4f10d0d626169e899c7d5957ad99df4624cfac') },
+  { t: "Auchan – Foie gras du Sud-Ouest", b: "Auchan", r: "Auchan", d: 'Publicité TV', id: 'vimeo:656974104', img: VIMG('1326310972-8e6b66421fb7c7a790faaf26d5b146ac1e7e7a03e21b3c3249623609df404ce8') },
+  { t: "France Assureurs – Prévention", b: "France Assureurs", r: "France Assureurs", d: 'Publicité TV', id: 'vimeo:1207693996', img: VIMG('2176827295-37b391991570adda9b3983d0403560efea50294a4b497d91b8f1e78d1909512a') },
+  { t: "Andros – Yaourt Intense", b: "Andros", r: "Andros", d: 'Publicité TV', id: 'vimeo:678290106', img: VIMG('1374630600-b1b5a2ee2661bf2894923914e28113b7b66153150fbf572e9a94c820d6252bfc') },
+  { t: "Prévention Routière – Jamais seul", b: "Prévention Routière", r: "Prévention Routière", d: 'Publicité TV', id: 'vimeo:286316277', img: VIMG('721193185-fc79037682d6e63ad74466e9abe296126c29b357e27b76ae97a068d2bbf2bdb9') },
+  { t: "Assureurs Prévention – Le smartphone au volant", b: "Assureurs Prévention", r: "Assureurs Prévention", d: 'Publicité TV', id: 'vimeo:286015445', img: VIMG('720816837-75c40782173c8639d0d9e0053832058524b464347cf349ddc7081410e0e94f04') },
+  { t: "MACSF – Contrats Madelin", b: "MACSF", r: "MACSF", d: 'Publicité TV', id: 'vimeo:1152212242', img: VIMG('2103686028-1b9be05c226aa47a4fd9353212f36cd42430106042c88b0f52edf79c6e1bc6b0') },
+  { t: "Carambar & Co", b: "Carambar & Co", r: "Carambar & Co", d: 'Publicité TV', id: 'vimeo:451495933', img: VIMG('946401545-5bb081f6f59af1443f7fd67c68ba9bceed48f4149151a2ac1f146820e3464f5f') },
+  { t: "Hennessy", b: "Hennessy", r: "Hennessy", d: 'Publicité TV', id: 'vimeo:402214845', img: VIMG('871230921-ecd16985d6bd3413b99c597d2a5f05914ff7a184f8b370e5213364028b411b8b') },
+  { t: "MMA – Vulnérables", b: "MMA", r: "MMA", d: 'Publicité TV', id: 'vimeo:877822366', img: VIMG('1743516748-2a23ffdce6ee04338580dce4d2d5b6ff29b95d8bfabd0d8f93bf8a46baa1f8f4') },
+  { t: "Carrefour Drive – Mes courses avec les enfants", b: "Carrefour", r: "Carrefour", d: 'Publicité TV', id: 'vimeo:286047098', img: VIMG('720854261-2ffdfd1a6a87f3a33c399b04783cef4cf4d9a219bff60413a7d6ee216ea18bc8') },
+  { t: "Winoa", b: "Winoa", r: "Winoa", d: 'Publicité TV', id: 'vimeo:672296027', img: VIMG('1362407807-c2a1a06d1a2340430f26f1f886cd1afc511b5d250151913507b2504afe57f104') },
+  { t: "Skip – Comedy Show", b: "Skip", r: "Skip", d: 'YouTube', id: 'vimeo:1101528826', img: VIMG('2037034225-b9de2fe1202d19555ee38e81ba48602572749dc52ff3115f01e450197c115bcc') },
+  { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s", d: 'Plateforme', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
+  { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC", d: 'Plateforme', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
 ];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
 const BRAND_COUNT = new Set(OTHER_PROJECTS.map((x) => x.b).concat(VIDEOS.map((x) => x.c || 'HugoPosé'))).size;
@@ -929,7 +949,9 @@ const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0) + OTHER_PROJECTS.reduce((
 const VIEWS_AT = Date.UTC(2026, 11, 4, 13, 22);
 // Croissance estimée tant que le site n'est pas relié à l'API YouTube
 const VIEWS_PER_SEC = 2;
-const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
+// Point de départ du compteur : 100 millions de vues, auxquelles s'ajoutent les vues en direct
+const VIEWS_OFFSET = 100000000;
+const totalViews = () => Math.floor(VIEWS_OFFSET + VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
 const YTV_X = () => OTHER_PROJECTS.filter((x) => x.d === 'YouTube');
 // Ordre d'affichage YouTube : les 4 plus vues, puis MACIF et Skip Comedy Show en 5e et 6e position
@@ -948,7 +970,7 @@ class Component extends DCLogic {
     const loop = (now) => {
       const st = this.state;
       const t = now / 1000;
-      this.setState({ t, rx: st.rx + (st.mx - st.rx) * 0.2, ap: st.ap + ((st.hov ? 8.5 : 4.6 + Math.sin(t * 1.4) * 0.9) - st.ap) * 0.12, ry: st.ry + (st.my - st.ry) * 0.2 });
+      this.setState({ t, rx: st.rx + (st.mx - st.rx) * 0.2, ap: st.ap + ((st.press ? 0.5 : (st.hov ? 8.5 : 4.6 + Math.sin(t * 1.4) * 0.9)) - st.ap) * (st.press ? 0.45 : 0.18), ry: st.ry + (st.my - st.ry) * 0.2 });
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -974,10 +996,13 @@ class Component extends DCLogic {
       if (e.key !== 'Escape') return;
       if (this.state.book) this.setState({ book: false });
       else if (this.state.contact) this.setState({ contact: false });
+      else if (this.state.brand) this.setState({ brand: null });
       else if (this.state.page) this.setState({ page: null });
       else if (this.state.full) this.closeFull();
     };
     window.addEventListener('keydown', this.onKey);
+    this.onUpW = () => { if (this.state.press) this.setState({ press: false }); };
+    window.addEventListener('mouseup', this.onUpW);
     loadLogos((m) => this.setState({ logoSrc: m }));
     this.t0 = performance.now() / 1000;
     if (this.box) this.setState({ W: this.box.clientWidth || 1280, H: this.box.clientHeight || 800 });
@@ -1260,6 +1285,13 @@ class Component extends DCLogic {
     const skipAd = byId('1084980061');
     if (skipAd) FEAT.push({ t: skipAd.t, r: skipAd.r, k: skipAd.d, id: skipAd.id, img: skipAd.img });
     const footStart = tvTop + H * 2.5;
+    const BRAND_ALIAS = { "Maeva": ['Maeva.com'], "McDonald's": ['McDonald’s'], 'FFB': ['FFB × RMC'], 'RMC': ['FFB × RMC'] };
+    const brandList = !st.brand ? [] : (() => {
+      const keys = BRAND_ALIAS[st.brand] || [st.brand];
+      const yt = VIDEOS.filter((v) => (v.c || 'HugoPosé') === st.brand).map((v) => YTV.find((x) => x.id === v.id));
+      const other = OTHER_PROJECTS.filter((x) => keys.includes(x.b)).map((x) => ({ ...x, r: x.d }));
+      return yt.concat(sortPub(other.filter((x) => x.d === 'Publicité TV')), other.filter((x) => x.d !== 'Publicité TV'));
+    })();
     const mOn = W < 760 && broken && s > tvTop - H * 0.45 && s < footStart - 4 && !st.mDismiss;
     if (mOn && !this.mWasOn) this.mFrom = s > tvTop + H * 1.2 ? 'below' : 'above';
     this.mWasOn = mOn;
@@ -1309,7 +1341,9 @@ class Component extends DCLogic {
         this.setState({ mx: x, my: y, inside: true });
       },
       onOver: (e) => { const h = !!(e.target && e.target.closest && e.target.closest('a,button')); if (h !== this.state.hov) this.setState({ hov: h }); },
-      onLeave: () => this.setState({ inside: false }),
+      onLeave: () => this.setState({ inside: false, press: false }),
+      onDown: () => { if (!this.state.press) this.setState({ press: true }); },
+      onUp: () => { if (this.state.press) this.setState({ press: false }); },
       ov: locked || mOn ? 'hidden' : 'auto',
       tiltA: (tilt * 38).toFixed(2), tiltO: (1 - tilt * 0.7).toFixed(2), tiltB: (broken ? -(1 - tilt) * 38 : 0).toFixed(2),
       bgBlur: glassUp ? (glassOp * 22).toFixed(1) : '0',
@@ -1358,6 +1392,9 @@ class Component extends DCLogic {
       mwEnd: (e) => { const x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null; if (x == null || this.mwTx == null) return; const dx = x - this.mwTx; if (Math.abs(dx) > 40) this.setState({ mwBase: (mwI + (dx < 0 ? 1 : -1) + mwN) % mwN, mwT0: this.state.t }); },
       mBack: () => this.setState({ mApp: null }),
       mClose: () => { const box = this.box || document.querySelector('.scrollT'); this.setState({ mDismiss: true, mApp: null }, () => { if (box) { const f = box.querySelector('footer'); box.scrollTop = this.mFrom === 'below' ? tvTop - H : Math.min(f ? f.offsetTop : box.scrollHeight, box.scrollHeight - box.clientHeight); } }); },
+      brOpen: !!st.brand, brClose: () => this.setState({ brand: null }),
+      brName: st.brand || '', brList: brandList.map((g) => ({ t: g.t, r: g.r, img: g.img || '', play: () => this.openFull(g) })), brCount: brandList.length + (brandList.length > 1 ? ' projets' : ' projet'),
+      brLogo: (st.brand && st.logoSrc && st.logoSrc[st.brand]) || '', brHasLogo: !!(st.brand && st.logoSrc && st.logoSrc[st.brand]), brRad: st.brand === 'HugoPosé' ? '50%' : '0', brFx: st.brand && window.LOGO_FX && window.LOGO_FX[st.brand] === 'white' ? 'brightness(0) invert(1)' : 'none',
       bookOpen: !!st.book, closeBook: () => this.setState({ book: false }), block: !!st.block,
       bkForm: !st.bkSent, bkDone: !!st.bkSent,
       bkDoneMsg: BOOKING_ENDPOINT ? "C'est noté pour " + (st.bkSent || '') + '. Vous allez recevoir une invitation par e-mail.' : 'Votre e-mail de demande pour ' + (st.bkSent || '') + " est prêt : il ne reste qu'à l'envoyer.",
@@ -1374,7 +1411,7 @@ class Component extends DCLogic {
       irisPts: iv.join(' '), bladeD: bl.join(''),
       hammer: glassOp > 0.3 && glassUp && st.inside, hamX: (st.mx - 8).toFixed(1), hamY: (st.my - 8).toFixed(1), hitClass: c === 0 ? '' : (c % 2 ? 'hitA' : 'hitB'),
       lensOp: st.inside && !(glassOp > 0.3 && glassUp) ? '1' : '0',
-      logos: LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n]).concat(LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n])).map((l) => ({ n: l.n, img: (st.logoSrc && st.logoSrc[l.n]) || '', has: !!(st.logoSrc && st.logoSrc[l.n]), h: l.h || 40, w: l.w || 120, rad: l.round ? '50%' : '0', fx: window.LOGO_FX && window.LOGO_FX[l.n] === 'white' ? 'brightness(0) invert(1)' : '' })),
+      logos: LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n]).concat(LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n])).map((l) => ({ n: l.n, img: (st.logoSrc && st.logoSrc[l.n]) || '', has: !!(st.logoSrc && st.logoSrc[l.n]), h: l.h || 40, w: l.w || 120, rad: l.round ? '50%' : '0', open: () => this.setState({ brand: l.n }), fx: window.LOGO_FX && window.LOGO_FX[l.n] === 'white' ? 'brightness(0) invert(1)' : '' })),
       setLogos: (el) => { this.logosEl = el; },
       logoEnter: (e) => { if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; this.logoHold = true; this.logosEl = e.currentTarget; },
       logoMove: (e) => { if (!this.logoHold) return; const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
