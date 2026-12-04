@@ -149,7 +149,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div class="rowT logosT" ref="{{setLogos}}" onMouseMove="{{logoMove}}" onMouseLeave="{{logoLeave}}" onMouseEnter="{{logoEnter}}" style="flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 18px 0; user-select: none">
         <div style="display: inline-flex; gap: 20px">
           <sc-for list="{{logos}}" as="lg" hint-placeholder-count="20">
-            <span class="lgT" title="{{lg.n}}" style="flex: none; width: 150px; height: 64px; border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden"><sc-if value="{{lg.img}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: 108px; max-height: {{lg.h}}px; object-fit: contain; display: block"></sc-if><sc-if value="{{lg.txt}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: #111111">{{lg.n}}</span></sc-if></span>
+            <span class="lgT" title="{{lg.n}}" style="flex: none; width: 150px; height: 72px; display: flex; align-items: center; justify-content: center"><sc-if value="{{lg.has}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: 120px; max-height: {{lg.h}}px; object-fit: contain; display: block; border-radius: {{lg.rad}}; filter: drop-shadow(0 0 12px rgba(255,255,255,0.18)) drop-shadow(0 4px 10px rgba(0,0,0,0.6))"></sc-if></span>
           </sc-for>
         </div>
       </div>
@@ -735,14 +735,74 @@ const CV_URL = '';
 // Adresse du script Google (Apps Script) qui inscrit les rendez-vous dans l'agenda ; vide = demande envoyée par e-mail
 const BOOKING_ENDPOINT = '';
 const LOGOS = (() => {
-  const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/', S = 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/', G = 'https://www.google.com/s2/favicons?sz=256&domain=';
+  const U = 'https://upload.wikimedia.org/wikipedia/', S = 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/', A = 'https://unavatar.io/';
+  const fav = (d) => A + d + '?fallback=false';
+  // mode : keep = tel quel · white = passé en blanc · bg = fond retiré automatiquement
   return [
-    { n: 'HugoPosé', txt: true }, { n: 'Quick', img: C + 'Quick%202023%20logo.webp?width=200', h: 46 }, { n: 'Lamborghini', img: S + 'lamborghini.svg', h: 44 }, { n: 'Bentley', img: S + 'bentley.svg', h: 40 },
-    { n: "McDonald's", img: S + 'mcdonalds.svg', h: 40 }, { n: 'Nespresso', img: C + 'Nespresso%20logo%20(wordmark).svg?width=300', h: 22 }, { n: 'Kia', img: S + 'kia.svg', h: 38 }, { n: 'Kiprun', img: G + 'kiprun.com', h: 42 },
-    { n: 'Skip', img: G + 'skip.fr', h: 42 }, { n: 'IKKS', img: G + 'ikks.com', h: 44 }, { n: 'Fitness Park', img: G + 'fitnesspark.fr', h: 42 }, { n: 'Midas', img: C + 'Midas%20Logo%20Wordmark.jpg?width=300', h: 40 },
-    { n: 'Maeva', img: C + 'Logo%20MAEVA%20web.jpg?width=300', h: 48 }, { n: 'Sherpas', img: C + 'Les%20Sherpas.png?width=300', h: 40 }, { n: 'Quipment', img: G + 'quipment.com', h: 42 }, { n: 'FFB', img: G + 'ffbatiment.fr', h: 42 }, { n: 'RMC', img: C + 'RMC%202025.svg?width=200', h: 34 }
+    { n: 'HugoPosé', img: 'https://yt3.ggpht.com/z_s4d0qSImOWy6i39Hw-suNcfxVHhv1BYCJQfjtwfFjwwYqEMu5zptRsl6SnX-Kk32jITYGmEg=s176-c-k-c0x00ffffff-no-rj', mode: 'keep', h: 52, round: true },
+    { n: 'Quick', img: U + 'commons/d/d6/Quick_2023_logo.webp', mode: 'keep', h: 52 },
+    { n: 'Lamborghini', img: U + 'fr/b/bc/Lamborghini_2024.svg', mode: 'keep', h: 56 },
+    { n: 'Bentley', img: S + 'bentley.svg', mode: 'white', h: 34 },
+    { n: "McDonald's", img: U + "commons/3/36/McDonald%27s_Golden_Arches.svg", mode: 'keep', h: 46 },
+    { n: 'Nespresso', img: U + 'commons/2/2c/Nespresso_logo_%28wordmark%29.svg', mode: 'white', h: 22 },
+    { n: 'Kia', img: S + 'kia.svg', mode: 'white', h: 26 },
+    { n: 'Kiprun', img: fav('kiprun.com'), mode: 'bg', h: 30 },
+    { n: 'MACIF', img: U + 'fr/2/2a/Logo_Macif.svg', mode: 'keep', h: 50 },
+    { n: 'Skip', img: fav('skip.fr'), mode: 'keep', h: 46 },
+    { n: 'IKKS', img: fav('ikks.com'), mode: 'bg', h: 22 },
+    { n: 'Fitness Park', img: fav('fitnesspark.fr'), mode: 'bg', h: 40 },
+    { n: 'Midas', img: U + 'commons/6/66/Midas_Logo.png', mode: 'keep', h: 42 },
+    { n: 'Maeva', img: fav('maeva.com'), mode: 'bg', h: 44 },
+    { n: 'Sherpas', img: fav('sherpas.com'), mode: 'keep', h: 42 },
+    { n: 'Quipment', img: fav('quipment.com'), mode: 'bg', h: 42 },
+    { n: 'FFB', img: U + 'fr/c/cb/Logo-fede-francaise-batiment.png', mode: 'bg', h: 36 },
+    { n: 'RMC', img: U + 'commons/2/20/RMC_2025.svg', mode: 'keep', h: 34 }
   ];
 })();
+// Détourage des logos dans le navigateur : retire le fond, recadre, et passe en blanc les logos trop sombres
+function cutLogo(img, mode) {
+  const w = img.naturalWidth || 256, h = img.naturalHeight || 256, k = Math.min(1, 400 / Math.max(w, h));
+  const W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H), p = d.data, px = (i, j) => (j * W + i) * 4;
+  if (mode === 'bg') {
+    const cnt = {};
+    const add = (i, j) => { const o = px(i, j); if (p[o + 3] < 200) return 0; const key = (p[o] >> 4) + ',' + (p[o + 1] >> 4) + ',' + (p[o + 2] >> 4); cnt[key] = (cnt[key] || 0) + 1; return 1; };
+    let found = 0;
+    for (let i = 0; i < W; i++) { found += add(i, 0); found += add(i, H - 1); }
+    for (let j = 0; j < H; j++) { found += add(0, j); found += add(W - 1, j); }
+    if (found < W) { for (let r = 0; r < Math.min(W, H) / 2; r++) { if (add(r, r) | add(W - 1 - r, r) | add(r, H - 1 - r) | add(W - 1 - r, H - 1 - r)) { for (let q = 0; q < 3; q++) { add(r + q, r + q); add(W - 1 - r - q, r + q); } break; } } }
+    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+    if (top) {
+      const [R, G, B] = top[0].split(',').map((v) => v * 16 + 8);
+      for (let o = 0; o < p.length; o += 4) { const dd = Math.abs(p[o] - R) + Math.abs(p[o + 1] - G) + Math.abs(p[o + 2] - B); if (dd < 70) p[o + 3] = 0; else if (dd < 130) p[o + 3] = Math.min(p[o + 3], Math.round((dd - 70) / 60 * 255)); }
+    }
+  }
+  let lum = 0, n = 0;
+  for (let o = 0; o < p.length; o += 4) { if (p[o + 3] > 128) { lum += 0.3 * p[o] + 0.59 * p[o + 1] + 0.11 * p[o + 2]; n++; } }
+  lum = n ? lum / n : 255;
+  if (mode === 'white' || (mode === 'bg' && lum < 70)) { for (let o = 0; o < p.length; o += 4) { p[o] = p[o + 1] = p[o + 2] = 255; } }
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { if (p[px(i, j) + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
+  x.putImageData(d, 0, 0);
+  if (x1 < 0) return c.toDataURL('image/png');
+  const o2 = document.createElement('canvas'); o2.width = x1 - x0 + 1; o2.height = y1 - y0 + 1;
+  o2.getContext('2d').drawImage(c, x0, y0, o2.width, o2.height, 0, 0, o2.width, o2.height);
+  return o2.toDataURL('image/png');
+}
+function loadLogos(done) {
+  const out = {};
+  let left = LOGOS.length;
+  LOGOS.forEach((l) => {
+    const fin = (v) => { out[l.n] = v; if (--left === 0) done(out); };
+    if (l.round) { fin(l.img); return; }
+    const i = new Image(); i.crossOrigin = 'anonymous';
+    i.onload = () => { try { fin(l.mode === 'keep' && l.round ? l.img : cutLogo(i, l.mode)); } catch (e) { fin(l.mode === 'keep' ? l.img : ''); } };
+    i.onerror = () => fin(l.mode === 'keep' ? l.img : '');
+    i.src = l.img;
+  });
+}
 // Vidéos HugoPosé produites par Isaac, classées par vues (relevé du 3 décembre 2026, 17 h 20)
 const VIDEOS = [
   { id: "C8ysBeg72Jg", v: 6086943, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
@@ -768,9 +828,10 @@ const VIDEOS = [
   { id: "fWkllJQMLHE", v: 1308173, t: "J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)" },
   { id: "Shf06f_3PiQ", v: 1174703, t: "24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)" },
   { id: "iPvdpnAYSxE", v: 851564, t: "4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)" },
-  { id: "UuckQ2IZ8-E", v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" }
+  { id: "UuckQ2IZ8-E", v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" },
+  { id: "xkaUHVpokMA", v: 706794, t: "Reprenez le contrôle – avec Fabien Olicard", c: "MACIF" }
 ];
-const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg"};
+const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg", "xkaUHVpokMA": "https://i.ytimg.com/vi/xkaUHVpokMA/maxresdefault.jpg"};
 // Autres projets réalisés (hors vidéos HugoPosé) : ajouter ici chaque nouveau projet
 const VIMG = (h) => 'https://i.vimeocdn.com/video/' + h + '-d_1280x720';
 const OTHER_PROJECTS = [
@@ -806,14 +867,14 @@ const OTHER_PROJECTS = [
   { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'TV', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
 ];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
-const BRAND_COUNT = 1 + new Set(OTHER_PROJECTS.map((x) => x.b)).size;
+const BRAND_COUNT = new Set(OTHER_PROJECTS.map((x) => x.b).concat(VIDEOS.map((x) => x.c || 'HugoPosé'))).size;
 const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0);
 const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
 // Croissance estimée tant que le site n'est pas relié à l'API YouTube
 const VIEWS_PER_SEC = 2;
 const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
-const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: 'HugoPosé · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
+const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: (x.c || 'HugoPosé') + ' · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -854,6 +915,7 @@ class Component extends DCLogic {
       else if (this.state.full) this.closeFull();
     };
     window.addEventListener('keydown', this.onKey);
+    loadLogos((m) => this.setState({ logoSrc: m }));
     this.t0 = performance.now() / 1000;
     if (this.box) this.setState({ W: this.box.clientWidth || 1280, H: this.box.clientHeight || 800 });
   }
@@ -937,7 +999,7 @@ class Component extends DCLogic {
     const HOMEP = OTHER_PROJECTS.filter((x) => x.home);
     const posterSrc = [];
     for (let i = 0, a = 0, y = 0; i < 24; i++) {
-      if (i % 3 === 2 || a >= HOMEP.length) { const v = YTV[y]; posterSrc.push({ t: 'HugoPosé', r: fmtM(VIDEOS[y].v) + ' vues', v }); y++; }
+      if (i % 3 === 2 || a >= HOMEP.length) { const v = YTV[y]; posterSrc.push({ t: VIDEOS[y].c || 'HugoPosé', r: fmtM(VIDEOS[y].v) + ' vues', v }); y++; }
       else { const v = HOMEP[a++]; posterSrc.push({ t: v.b, r: v.d, v }); }
     }
     const L = 3400, N = posterSrc.length;
@@ -1245,7 +1307,7 @@ class Component extends DCLogic {
       irisPts: iv.join(' '), bladeD: bl.join(''),
       hammer: glassOp > 0.3 && glassUp && st.inside, hamX: (st.mx - 8).toFixed(1), hamY: (st.my - 8).toFixed(1), hitClass: c === 0 ? '' : (c % 2 ? 'hitA' : 'hitB'),
       lensOp: st.inside && !(glassOp > 0.3 && glassUp) ? '1' : '0',
-      logos: LOGOS.concat(LOGOS).map((l) => ({ n: l.n, img: l.img || '', txt: !!l.txt, h: l.h || 40 })),
+      logos: LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n]).concat(LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n])).map((l) => ({ n: l.n, img: (st.logoSrc && st.logoSrc[l.n]) || '', has: !!(st.logoSrc && st.logoSrc[l.n]), h: l.h || 40, rad: l.round ? '50%' : '0' })),
       setLogos: (el) => { this.logosEl = el; },
       logoEnter: (e) => { this.logoHold = true; this.logosEl = e.currentTarget; },
       logoMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
