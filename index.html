@@ -12,6 +12,9 @@ body{margin:0;background:#070707}
 a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 .curT,.curT *{cursor:none!important}
 @keyframes recT{50%{opacity:.2}}
+@keyframes neonT{0%,100%{opacity:1;text-shadow:0 0 6px #39ff6a,0 0 16px #39ff6a}50%{opacity:.45;text-shadow:0 0 2px #39ff6a}}.neonT{color:#5dff86;animation:neonT 1.6s ease-in-out infinite}
+.lgT img{transition:transform .25s}.lgT:hover img{transform:scale(1.08)}
+.pgT input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #2e2f35;background:#1b1c20;color:#fff;font:15px 'Inter',sans-serif;outline:none}.pgT input:focus{border-color:#c13bff}
 @keyframes hintT{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @keyframes shakeA{20%{transform:translate(-7px,2px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 @keyframes shakeB{20%{transform:translate(7px,-2px)}40%{transform:translate(-6px,3px)}60%{transform:translate(3px,-1px)}80%{transform:translate(-2px,0)}}
@@ -146,7 +149,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div class="rowT logosT" ref="{{setLogos}}" onMouseMove="{{logoMove}}" onMouseLeave="{{logoLeave}}" onMouseEnter="{{logoEnter}}" style="flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 18px 0; user-select: none">
         <div style="display: inline-flex; gap: 20px">
           <sc-for list="{{logos}}" as="lg" hint-placeholder-count="20">
-            <span style="flex: none; width: 150px; height: 56px; border: 1px dashed #3a3a3a; display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: 0.14em; color: #8a8a8a">[ LOGO {{lg.n}} ]</span>
+            <span class="lgT" title="{{lg.n}}" style="flex: none; width: 150px; height: 64px; border-radius: 10px; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden"><sc-if value="{{lg.img}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: 108px; max-height: {{lg.h}}px; object-fit: contain; display: block"></sc-if><sc-if value="{{lg.txt}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: #111111">{{lg.n}}</span></sc-if></span>
           </sc-for>
         </div>
       </div>
@@ -318,12 +321,12 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div style="max-width: 1280px; margin: 0 auto">
         <a href="{{mailto}}" style="display: inline-flex; align-items: center; gap: 16px; font-family: 'Anton', sans-serif; font-size: clamp(44px, 7vw, 96px); line-height: 1; text-transform: uppercase; color: #ffffff">Travaillons ensemble <span style="color: #ff2d2d">↗</span></a>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 56px; font-size: 13px; line-height: 2; color: #b5b5b5">
-          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Navigation</div>[Projets]<br>[À propos]<br>[Contact]</div>
-          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Contact</div>[e-mail]<br>[téléphone]<br>[ville]</div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Navigation</div><a href="#" onClick="{{openProj}}">Projets</a><br><a href="#" onClick="{{openAbout}}">À propos</a><br><a href="#" onClick="{{openContact}}">Contact</a></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Contact</div><a href="mailto:{{email}}">{{email}}</a><br><a href="tel:{{telIntl}}">{{telShow}}</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Paris" target="_blank" rel="noopener">Paris</a></div>
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Réseaux</div>[Instagram]<br>[LinkedIn]<br>[YouTube]</div>
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Documents</div>[CV à télécharger]<br>[Mentions légales]</div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #222; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6f6f"><span>Isaac Cohen · Producteur exécutif</span><span>© 2026 · [à compléter]</span></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #222; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6f6f"><span>Isaac Cohen · Producteur exécutif</span><span>© {{year}} · <span class="neonT">● Disponible</span></span></div>
         <div style="display: flex; justify-content: center; margin-top: 40px"><button type="button" onClick="{{toTop}}" aria-label="Remonter en haut de page" style="width: 56px; height: 56px; border-radius: 50%; border: 1px solid #3a3a3a; background: #141414; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button></div>
       </div>
     </footer>
@@ -332,7 +335,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 
 <button type="button" onClick="{{goHome}}" aria-label="Retour à l'accueil" style="position: absolute; left: 18px; top: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button>
 <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 32px 24px 84px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: {{chromeOp}}; pointer-events: none">
-  <nav style="display: flex; gap: 28px; pointer-events: auto; mix-blend-mode: difference"><a href="#">Projets</a><a href="#">À propos</a></nav>
+  <nav style="display: flex; gap: 28px; pointer-events: auto; mix-blend-mode: difference"><a href="#" onClick="{{openProj}}">Projets</a><a href="#" onClick="{{openAbout}}">À propos</a></nav>
   <a href="#" onClick="{{openContact}}" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #0d0d0d"><span class="recT" style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span>REC · Contact</a>
 </header>
 
@@ -388,6 +391,160 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 </sc-if>
 
+<sc-if value="{{mOn}}" hint-placeholder-val="{{ false }}">
+  <div class="inT" style="position: absolute; inset: 0; z-index: 65; overflow: hidden; background: #050608; font-family: 'Inter', sans-serif; color: #ffffff">
+    <div style="position: absolute; inset: -20%; background: radial-gradient(circle at 22% 18%, #3a2a66 0%, rgba(0,0,0,0) 42%), radial-gradient(circle at 85% 42%, #6b1f2e 0%, rgba(0,0,0,0) 42%), radial-gradient(circle at 35% 88%, #0f4c5c 0%, rgba(0,0,0,0) 48%); filter: blur(8px)"></div>
+    <div style="position: relative; z-index: 3; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; box-sizing: border-box">
+      <span style="font-weight: 700; font-size: 16px; width: 60px">{{clock}}</span>
+      <span style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7)">Isaac Cohen</span>
+      <span style="width: 60px; display: flex; justify-content: flex-end"><button type="button" onClick="{{mClose}}" aria-label="Quitter l'écran" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.6); color: #ffffff; font-size: 22px; line-height: 1; display: flex; align-items: center; justify-content: center">×</button></span>
+    </div>
+    <sc-if value="{{mHome}}" hint-placeholder-val="{{ true }}">
+      <div style="position: relative; z-index: 2; height: calc(100% - 58px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 6px 18px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+        <div onTouchStart="{{mwStart}}" onTouchEnd="{{mwEnd}}" style="position: relative; flex: none; width: 100%; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; background: #111111; box-shadow: 0 16px 40px rgba(0,0,0,0.55)">
+          <div style="position: absolute; inset: 0; display: flex; transform: translateX({{mwX}}); transition: transform .55s cubic-bezier(.2,.7,.2,1)">
+            <sc-for list="{{mw}}" as="w" hint-placeholder-count="3">
+              <button type="button" onClick="{{w.play}}" aria-label="Regarder {{w.t}}" style="flex: none; width: 100%; height: 100%; position: relative; border: 0; padding: 0; background: #111111; color: #ffffff; text-align: left; font-family: 'Inter', sans-serif">
+                <img src="{{w.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+                <span style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 60%)"></span>
+                <span style="position: absolute; right: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 12px">▶</span>
+                <span style="position: absolute; left: 16px; right: 16px; bottom: 16px"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{w.c}}">{{w.k}}</span><span style="display: block; font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.05; margin-top: 4px">{{w.t}}</span></span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="position: absolute; left: 16px; top: 16px; display: flex; gap: 4px; pointer-events: none">
+            <sc-for list="{{mwDots}}" as="dt" hint-placeholder-count="5"><span style="width: {{dt.w}}px; height: 5px; border-radius: 3px; background: {{dt.bg}}; transition: width .3s"></span></sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 8px">
+          <sc-for list="{{mApps}}" as="ma" hint-placeholder-count="6">
+            <button type="button" onClick="{{ma.open}}" aria-label="Ouvrir {{ma.k}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; min-width: 0">
+              <span class="icoT" style="width: 62px; height: 62px; border-radius: 16px; background: {{ma.c}}; color: {{ma.ink}}; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0,0,0,0.4)"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="{{ma.fill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ma.d}}"></path></svg></span>
+              {{ma.k}}
+            </button>
+          </sc-for>
+        </div>
+        <div style="margin-top: auto; text-align: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.5)">Touchez une app · × pour quitter</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{mAppOn}}" hint-placeholder-val="{{ false }}">
+      <div class="inT" style="position: relative; z-index: 2; height: calc(100% - 58px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 4px 16px 40px; box-sizing: border-box">
+        <button type="button" onClick="{{mBack}}" style="border: 0; background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 14px 8px 10px; border-radius: 18px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 18l-6-6 6-6"></path></svg>Accueil</button>
+        <div style="display: flex; align-items: center; gap: 12px; margin: 18px 0 18px">
+          <span style="width: 46px; height: 46px; border-radius: 12px; background: {{mAppC}}; color: {{mAppInk}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="{{mAppFill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{mAppD}}"></path></svg></span>
+          <span><span style="display: block; font-size: 26px; font-weight: 800; line-height: 1">{{mAppK}}</span><span style="display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px">{{mAppN}} projets</span></span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px">
+          <sc-for list="{{mList}}" as="mg" hint-placeholder-count="4">
+            <button type="button" onClick="{{mg.play}}" aria-label="Regarder {{mg.t}}" style="border: 0; padding: 0; background: transparent; text-align: left; color: #ffffff; font-family: 'Inter', sans-serif; min-width: 0">
+              <span style="display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: {{mg.bg}}"><sc-if value="{{mg.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{mg.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><span style="position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 10px">▶</span></span>
+              <span style="display: block; font-size: 13px; font-weight: 600; margin-top: 7px; line-height: 1.25">{{mg.t}}</span>
+              <span style="display: block; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px">{{mg.r}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{pgProj}}" hint-placeholder-val="{{ false }}">
+  <div class="inT" style="position: absolute; inset: 0; z-index: 85; background: #070707; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; font-family: 'Inter', sans-serif; color: #ffffff">
+    <div style="position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 4vw, 48px); background: linear-gradient(180deg, #070707 65%, rgba(7,7,7,0))">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a">Projets · {{projTotal}}</span>
+      <button type="button" onClick="{{closePage}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3a3a3a; background: #141414; color: #ffffff; font-size: 22px; line-height: 1">×</button>
+    </div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 90px">
+      <sc-for list="{{projSections}}" as="sec" hint-placeholder-count="3">
+        <section style="margin-top: 34px">
+          <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #222; padding-bottom: 12px; margin-bottom: 18px"><h2 style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(38px, 6vw, 76px); line-height: 1; text-transform: uppercase; color: {{sec.c}}">{{sec.k}}</h2><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #8a8a8a">{{sec.n}} projets</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 42vw), 1fr)); gap: 22px 14px">
+            <sc-for list="{{sec.list}}" as="pg" hint-placeholder-count="4">
+              <button type="button" class="liftT" onClick="{{pg.play}}" aria-label="Regarder {{pg.t}}" style="border: 0; padding: 0; background: transparent; text-align: left; color: #ffffff; font-family: 'Inter', sans-serif; min-width: 0">
+                <span style="display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #161616"><img src="{{pg.img}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 11px">▶</span></span>
+                <span style="display: block; font-size: 14px; font-weight: 600; margin-top: 8px; line-height: 1.25">{{pg.t}}</span>
+                <span style="display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px">{{pg.r}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{pgAbout}}" hint-placeholder-val="{{ false }}">
+  <div class="inT" style="position: absolute; inset: 0; z-index: 85; background: #070707; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; font-family: 'Inter', sans-serif; color: #ffffff">
+    <div style="position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 4vw, 48px); background: linear-gradient(180deg, #070707 65%, rgba(7,7,7,0))">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a">À propos</span>
+      <button type="button" onClick="{{closePage}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3a3a3a; background: #141414; color: #ffffff; font-size: 22px; line-height: 1">×</button>
+    </div>
+    <div style="max-width: 1180px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 6vw, 80px); align-items: start">
+      <div>
+        <div style="font-family: 'Instrument Serif', serif; font-size: clamp(64px, 10vw, 140px); line-height: 0.88">Isaac<br>Cohen</div>
+        <div style="margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase"><span class="recT" style="width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d"></span>Producteur exécutif · Paris</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px">
+          <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #ffcc00; line-height: 1">{{abProj}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Projets</div></div>
+          <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #ff3b30; line-height: 1">{{abViews}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Vues</div></div>
+          <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #2e68ff; line-height: 1">{{abBrands}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Marques</div></div>
+        </div>
+      </div>
+      <div style="font-size: clamp(16px, 1.5vw, 18px); line-height: 1.7; color: #d6d6d6">
+        <p style="margin: 0 0 18px">Je suis producteur exécutif, basé à Paris. Je pilote des projets audiovisuels de l'idée jusqu'à la diffusion : budget, équipes, tournage et post-production.</p>
+        <p style="margin: 0 0 18px">J'ai produit les vidéos YouTube de HugoPosé, qui cumulent plus de 50 millions de vues, et des films publicitaires pour des marques comme Quick, Lamborghini, Bentley, Nespresso, Kiprun ou McDonald's.</p>
+        <p style="margin: 0 0 30px">Ce que j'apporte : transformer une idée en images, dans les délais et dans le budget, avec la bonne équipe.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="{{cvHref}}" onClick="{{cvClick}}" target="{{cvTg}}" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; border: 1.5px solid #c13bff; color: #e7b8ff; background: rgba(176, 38, 255, 0.12); font-weight: 600; font-size: 15px; opacity: {{cvOp}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg>{{cvLabel}}</a>
+          <a href="#" onClick="{{openContact}}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; background: #ff2d2d; color: #ffffff; font-weight: 600; font-size: 15px">Me contacter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{bookOpen}}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{closeBook}}" style="position: absolute; inset: 0; z-index: 92; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box; font-family: 'Inter', sans-serif">
+    <div role="dialog" aria-label="Prendre rendez-vous" onClick="{{stopProp}}" class="inT pgT" style="width: min(470px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: #111214; border: 1px solid #2a2a2e; border-radius: 20px; padding: 20px; box-sizing: border-box; color: #ffffff; box-shadow: 0 24px 60px rgba(0,0,0,0.6)">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px">
+        <span style="width: 40px; height: 40px; border-radius: 26%; background: #c13bff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3"></path></svg></span>
+        <span style="flex: 1"><span style="display: block; font-weight: 700; font-size: 17px">Prendre rendez-vous</span><span style="font-size: 12px; color: rgba(255,255,255,0.55)">30 min · téléphone ou visio</span></span>
+        <button type="button" onClick="{{closeBook}}" aria-label="Fermer" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.1); color: #ffffff; font-size: 18px; line-height: 1">×</button>
+      </div>
+      <sc-if value="{{bkForm}}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 10px">1 · Le jour</div>
+        <div class="rowT" style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px">
+          <sc-for list="{{bkDays}}" as="bd" hint-placeholder-count="6">
+            <button type="button" onClick="{{bd.pick}}" style="flex: none; width: 58px; padding: 9px 0; border-radius: 12px; border: 1px solid {{bd.bd}}; background: {{bd.bg}}; color: #ffffff; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 10px; text-transform: uppercase; color: rgba(255,255,255,0.7)">{{bd.w}}</span><span style="font-size: 18px; font-weight: 700">{{bd.n}}</span><span style="font-size: 10px; color: rgba(255,255,255,0.7)">{{bd.m}}</span></button>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin: 18px 0 10px">2 · L'horaire</div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{bkSlots}}" as="sl" hint-placeholder-count="8">
+            <button type="button" onClick="{{sl.pick}}" style="padding: 10px 0; border-radius: 10px; border: 1px solid {{sl.bd}}; background: {{sl.bg}}; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; opacity: {{sl.op}}; text-decoration: {{sl.dec}}">{{sl.h}}</button>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin: 18px 0 10px">3 · Vos coordonnées</div>
+        <div style="display: grid; gap: 8px">
+          <input type="text" value="{{bkName}}" onChange="{{onBkName}}" placeholder="Nom et prénom" aria-label="Nom et prénom" autocomplete="name">
+          <input type="email" value="{{bkMail}}" onChange="{{onBkMail}}" placeholder="E-mail" aria-label="E-mail" autocomplete="email">
+          <input type="tel" value="{{bkTel}}" onChange="{{onBkTel}}" placeholder="Téléphone (facultatif)" aria-label="Téléphone" autocomplete="tel">
+          <input type="text" value="{{bkMsg}}" onChange="{{onBkMsg}}" placeholder="Objet du rendez-vous" aria-label="Objet du rendez-vous">
+        </div>
+        <div style="min-height: 18px; margin-top: 10px; font-size: 13px; color: #ff6b6b">{{bkErr}}</div>
+        <button type="button" onClick="{{bkSubmit}}" style="width: 100%; margin-top: 6px; padding: 14px; border-radius: 12px; border: 0; background: #c13bff; color: #ffffff; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700">{{bkBtn}}</button>
+        <div style="margin-top: 10px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.5)">{{bkNote}}</div>
+      </sc-if>
+      <sc-if value="{{bkDone}}" hint-placeholder-val="{{ false }}">
+        <div style="text-align: center; padding: 20px 6px 8px">
+          <div style="width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: #30d158; display: flex; align-items: center; justify-content: center; font-size: 26px">✓</div>
+          <div style="font-size: 16px; line-height: 1.5">{{bkDoneMsg}}</div>
+          <button type="button" onClick="{{closeBook}}" style="margin-top: 18px; padding: 12px 22px; border-radius: 10px; border: 0; background: rgba(255,255,255,0.12); color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 600">Fermer</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 200; overflow: hidden">
   <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; top: 0; transform: translate({{hamX}}px, {{hamY}}px)">
@@ -425,7 +582,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 (function (global) {
   'use strict';
   const h = React.createElement;
-  const EVENTS = { onclick: 'onClick', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onmousemove: 'onMouseMove', onmouseover: 'onMouseOver', onmousedown: 'onMouseDown', onmouseup: 'onMouseUp', onscroll: 'onScroll', onchange: 'onChange', onfocus: 'onFocus', onblur: 'onBlur', oninput: 'onInput', onkeydown: 'onKeyDown', ontouchstart: 'onTouchStart' };
+  const EVENTS = { onclick: 'onClick', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onmousemove: 'onMouseMove', onmouseover: 'onMouseOver', onmousedown: 'onMouseDown', onmouseup: 'onMouseUp', onscroll: 'onScroll', onchange: 'onChange', onfocus: 'onFocus', onblur: 'onBlur', oninput: 'onInput', onkeydown: 'onKeyDown', ontouchstart: 'onTouchStart', ontouchend: 'onTouchEnd', ontouchmove: 'onTouchMove' };
   const RENAME = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', crossorigin: 'crossOrigin', srcset: 'srcSet' };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const ONE = /^\{\{\s*([^}]+?)\s*\}\}$/;
@@ -568,9 +725,24 @@ function ytSync(c) {
 
 const CONTACT_EMAIL = 'cohenisaac141@gmail.com';
 // Numéro au format international, ex. '+33612345678' (vide = boutons SMS / Appeler en attente)
-const CONTACT_PHONE = '';
+const CONTACT_PHONE = '06 59 76 44 01';
+const CONTACT_PHONE_INTL = '+33659764401';
+// Message pré-rédigé pour SMS et WhatsApp (à personnaliser)
+const CONTACT_MSG = "Bonjour Isaac, j'ai découvert votre portfolio et j'aimerais échanger avec vous au sujet d'un projet.";
+// Lien du lecteur de CV (PDF) : à compléter
+const CV_URL = '';
 // Lien de prise de rendez-vous (Calendly, Google Agenda…) ; vide = demande de rendez-vous par e-mail
-const BOOKING_URL = '';
+// Adresse du script Google (Apps Script) qui inscrit les rendez-vous dans l'agenda ; vide = demande envoyée par e-mail
+const BOOKING_ENDPOINT = '';
+const LOGOS = (() => {
+  const C = 'https://commons.wikimedia.org/wiki/Special:FilePath/', S = 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/', G = 'https://www.google.com/s2/favicons?sz=256&domain=';
+  return [
+    { n: 'HugoPosé', txt: true }, { n: 'Quick', img: C + 'Quick%202023%20logo.webp?width=200', h: 46 }, { n: 'Lamborghini', img: S + 'lamborghini.svg', h: 44 }, { n: 'Bentley', img: S + 'bentley.svg', h: 40 },
+    { n: "McDonald's", img: S + 'mcdonalds.svg', h: 40 }, { n: 'Nespresso', img: C + 'Nespresso%20logo%20(wordmark).svg?width=300', h: 22 }, { n: 'Kia', img: S + 'kia.svg', h: 38 }, { n: 'Kiprun', img: G + 'kiprun.com', h: 42 },
+    { n: 'Skip', img: G + 'skip.fr', h: 42 }, { n: 'IKKS', img: G + 'ikks.com', h: 44 }, { n: 'Fitness Park', img: G + 'fitnesspark.fr', h: 42 }, { n: 'Midas', img: C + 'Midas%20Logo%20Wordmark.jpg?width=300', h: 40 },
+    { n: 'Maeva', img: C + 'Logo%20MAEVA%20web.jpg?width=300', h: 48 }, { n: 'Sherpas', img: C + 'Les%20Sherpas.png?width=300', h: 40 }, { n: 'Quipment', img: G + 'quipment.com', h: 42 }, { n: 'FFB', img: G + 'ffbatiment.fr', h: 42 }, { n: 'RMC', img: C + 'RMC%202025.svg?width=200', h: 34 }
+  ];
+})();
 // Vidéos HugoPosé produites par Isaac, classées par vues (relevé du 3 décembre 2026, 17 h 20)
 const VIDEOS = [
   { id: "C8ysBeg72Jg", v: 6086943, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
@@ -676,7 +848,9 @@ class Component extends DCLogic {
     this.logoRaf = requestAnimationFrame(auto);
     this.onKey = (e) => {
       if (e.key !== 'Escape') return;
-      if (this.state.contact) this.setState({ contact: false });
+      if (this.state.book) this.setState({ book: false });
+      else if (this.state.contact) this.setState({ contact: false });
+      else if (this.state.page) this.setState({ page: null });
       else if (this.state.full) this.closeFull();
     };
     window.addEventListener('keydown', this.onKey);
@@ -701,6 +875,10 @@ class Component extends DCLogic {
   openFull(x) {
     this.setState({ full: { t: x.t, r: x.r, id: x.id, img: x.img || THUMB[x.id] || '' } });
     try { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch (e) {}
+  }
+  openBook() {
+    this.setState({ contact: false, book: true, bkSent: false, bkErr: '' });
+    if (BOOKING_ENDPOINT && !this.busyLoaded) { this.busyLoaded = true; fetch(BOOKING_ENDPOINT + '?busy=1').then((r) => r.json()).then((j) => { if (j && j.busy) this.setState({ bkBusy: j.busy }); }).catch(() => {}); }
   }
   closeFull() {
     this.setState({ full: null });
@@ -883,6 +1061,8 @@ class Component extends DCLogic {
     const projFor = (k, n) => OTHER_PROJECTS.some((it) => it.d === k) ? OTHER_PROJECTS.filter((it) => it.d === k) : items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
     const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
+      if (APPS[i].k === 'À propos') return this.setState({ page: 'about', contact: false });
+      if (APPS[i].k === 'Contact') return this.setState({ contact: true });
       this.setState({ focus: i, splash: true, app: null });
       clearTimeout(this.t3);
       this.t3 = setTimeout(() => this.setState({ splash: false, app: i }), 850);
@@ -893,16 +1073,47 @@ class Component extends DCLogic {
     });
     const cur = st.app != null ? APPS[st.app] : foc;
     const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 99) : []);
-    const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: a.k === 'Contact' ? () => this.setState({ contact: true }) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
+    const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: !a.domain ? () => openApp(i) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
     const resetTv = () => { clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); };
-    const tel = CONTACT_PHONE.replace(/[^+\d]/g, '');
-    const CI = { mail: 'M4 6h16v12H4zM4 7l8 6 8-6', sms: 'M4 5h16v11H9l-5 4zM8 10h8M8 13h5', call: ICONS.phone, cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3' };
+    const telIntl = CONTACT_PHONE_INTL;
+    const CI = { mail: 'M4 6h16v12H4zM4 7l8 6 8-6', sms: 'M4 5h16v11H9l-5 4zM8 10h8M8 13h5', call: ICONS.phone, cal: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3', wa: 'M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z' };
+    const msgEnc = encodeURIComponent(CONTACT_MSG);
     const contactOpts = [
-      { l: 'Envoyer un e-mail', s: CONTACT_EMAIL, c: '#2e68ff', d: CI.mail, href: 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Travaillons ensemble') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\n'), ok: true },
-      { l: 'Envoyer un SMS', s: tel ? CONTACT_PHONE : 'Numéro bientôt disponible', c: '#30d158', d: CI.sms, href: tel ? 'sms:' + tel : '#', ok: !!tel },
-      { l: 'Appeler', s: tel ? CONTACT_PHONE : 'Numéro bientôt disponible', c: '#ff9f0a', d: CI.call, href: tel ? 'tel:' + tel : '#', ok: !!tel },
-      { l: 'Prendre rendez-vous', s: BOOKING_URL ? 'Choisir un créneau' : 'Proposer une date par e-mail', c: '#c13bff', d: CI.cal, href: BOOKING_URL || ('mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande de rendez-vous') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\nJe souhaiterais prendre rendez-vous.\nDisponibilités proposées :\n- \n- \n\nObjet du rendez-vous :\n\n')), tg: BOOKING_URL ? '_blank' : '', ok: true }
-    ].map((o) => ({ ...o, tg: o.tg || '', op: o.ok ? '1' : '0.45', click: (e) => { if (!o.ok) e.preventDefault(); } }));
+      { l: 'Appeler', s: CONTACT_PHONE, c: '#ff9f0a', d: CI.call, href: 'tel:' + telIntl },
+      { l: 'Envoyer un SMS', s: 'Message pré-rédigé', c: '#30d158', d: CI.sms, href: 'sms:' + telIntl + '?&body=' + msgEnc },
+      { l: 'WhatsApp', s: 'Message pré-rédigé', c: '#25d366', d: CI.wa, href: 'https://wa.me/' + telIntl.replace('+', '') + '?text=' + msgEnc, tg: '_blank' },
+      { l: 'Envoyer un e-mail', s: CONTACT_EMAIL, c: '#2e68ff', d: CI.mail, href: 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Travaillons ensemble') + '&body=' + encodeURIComponent('Bonjour Isaac,\n\n' + CONTACT_MSG + '\n\n') },
+      { l: 'Prendre rendez-vous', s: 'Choisir un créneau dans mon agenda', c: '#c13bff', d: CI.cal, href: '#', act: () => this.openBook() }
+    ].map((o) => ({ ...o, tg: o.tg || '', op: '1', click: (e) => { if (o.act) { e.preventDefault(); o.act(); } } }));
+    const DOW = ['Dim.', 'Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.'], MON = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    const bkDaysRaw = [];
+    { const d0 = new Date(); d0.setHours(0, 0, 0, 0); for (let k = 1; bkDaysRaw.length < 10 && k < 20; k++) { const d = new Date(d0); d.setDate(d0.getDate() + k); if (d.getDay() !== 0 && d.getDay() !== 6) bkDaysRaw.push(d); } }
+    const bkDayI = st.bkDay != null ? st.bkDay : 0;
+    const bkDate = bkDaysRaw[bkDayI];
+    const busy = st.bkBusy || [];
+    const SLOT_MIN = 30;
+    const bkSlotsRaw = []; for (let m = 10 * 60; m <= 17 * 60 + 30; m += 30) bkSlotsRaw.push(m);
+    const slotStart = (m) => { const d = new Date(bkDate); d.setHours(Math.floor(m / 60), m % 60, 0, 0); return d; };
+    const isBusy = (m) => { const a = slotStart(m).getTime(), b = a + SLOT_MIN * 60000; return busy.some((x) => a < x[1] && b > x[0]); };
+    const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const submitBook = () => {
+      const S = this.state;
+      if (S.bkSlot == null) return this.setState({ bkErr: 'Choisissez un horaire.' });
+      if (!(S.bkName || '').trim() || !/^\S+@\S+\.\S+$/.test((S.bkMail || '').trim())) return this.setState({ bkErr: 'Indiquez votre nom et un e-mail valide.' });
+      const start = slotStart(S.bkSlot), end = new Date(start.getTime() + SLOT_MIN * 60000);
+      const label = DOW[start.getDay()] + ' ' + start.getDate() + ' ' + MON[start.getMonth()] + ' à ' + hhmm(S.bkSlot);
+      const payload = { name: S.bkName.trim(), email: S.bkMail.trim(), phone: (S.bkTel || '').trim(), subject: (S.bkMsg || '').trim(), start: start.toISOString(), end: end.toISOString() };
+      if (BOOKING_ENDPOINT) {
+        this.setState({ bkSending: true, bkErr: '' });
+        fetch(BOOKING_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) }).then((r) => r.json())
+          .then((j) => { if (j && j.ok) this.setState({ bkSending: false, bkSent: label }); else this.setState({ bkSending: false, bkErr: (j && j.error) || "Ce créneau n'est plus disponible." }); })
+          .catch(() => this.setState({ bkSending: false, bkErr: 'Envoi impossible, réessayez ou écrivez-moi par e-mail.' }));
+      } else {
+        const body = 'Bonjour Isaac,\n\nJe souhaite prendre rendez-vous le ' + label + ' (30 min).\n\nNom : ' + payload.name + '\nE-mail : ' + payload.email + (payload.phone ? '\nTéléphone : ' + payload.phone : '') + (payload.subject ? '\nObjet : ' + payload.subject : '') + '\n';
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Rendez-vous · ' + label) + '&body=' + encodeURIComponent(body);
+        this.setState({ bkSent: label });
+      }
+    };
 
     const fonts = {
       'Instrument Serif': { f: "'Instrument Serif', serif", st: 'normal', w: '400', sz: 'clamp(64px, 10vw, 150px)', tr: '-0.02em', cs: 'none' },
@@ -913,12 +1124,29 @@ class Component extends DCLogic {
     };
     const nf = fonts[this.props.nameFont] || fonts['Instrument Serif'];
 
+    const byId = (id) => OTHER_PROJECTS.find((x) => x.id === 'vimeo:' + id);
+    const FEAT_ADS = ['1013127135', '1097535629', '946356430', '993685420', '1036021078', '677664278', '1020630718', '1024739931'].map(byId).filter(Boolean);
     const FEAT = [];
-    for (let i = 0; i < 6; i++) {
-      const ad = HOMEP[i], yt = YTV[i];
-      if (ad) FEAT.push({ t: ad.t, r: ad.r, k: ad.d, id: ad.id, img: ad.img });
-      FEAT.push({ t: yt.t, r: yt.r, k: 'YouTube', id: yt.id, img: yt.img });
-    }
+    FEAT_ADS.forEach((ad, i) => {
+      FEAT.push({ t: ad.t, r: ad.r, k: ad.d, id: ad.id, img: ad.img });
+      const yt = YTV[i]; FEAT.push({ t: yt.t, r: yt.r, k: 'YouTube', id: yt.id, img: yt.img });
+    });
+    const skipAd = byId('1084980061');
+    if (skipAd) FEAT.push({ t: skipAd.t, r: skipAd.r, k: skipAd.d, id: skipAd.id, img: skipAd.img });
+    const mOn = W < 760 && broken && p > 0.55 && !st.mDismiss;
+    const mApps = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => (a.domain ? this.setState({ mApp: a.k }) : openApp(i)) }));
+    const mCur = APPS.find((a) => a.k === st.mApp);
+    const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YTV : projFor(mCur.k, 99));
+    const mList = mRaw.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r || (g.id ? '' : 'Bientôt'), img: g.img || '', hasImg: !!g.img, bg: i % 2 ? '#1c1d22' : (mCur ? mCur.c + '66' : '#222'), play: () => { if (g.id) this.openFull(g); } }));
+    const mwN = FEAT.length;
+    const mwBase = st.mwBase || 0, mwT0 = st.mwT0 != null ? st.mwT0 : 0;
+    const mwI = (((mwBase + Math.floor(Math.max(0, t - mwT0) / 4.5)) % mwN) + mwN) % mwN;
+    const mw = FEAT.map((f) => { const ap = APPS.find((a) => a.k === f.k) || APPS[0]; return { t: f.t, k: f.k, c: ap.c, img: f.img || '', play: () => this.openFull(f) }; });
+    const mwDots = FEAT.map((_, i) => ({ w: i === mwI ? 16 : 5, bg: i === mwI ? '#ffffff' : 'rgba(255,255,255,0.45)' }));
+    const projSections = APPS.filter((a) => a.domain).map((a) => {
+      const raw = a.k === 'YouTube' ? YTV : OTHER_PROJECTS.filter((x) => x.d === a.k);
+      return { k: a.k, c: a.c, n: String(raw.length), list: raw.map((g) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', play: () => this.openFull(g) })) };
+    }).filter((x) => x.list.length > 0);
     const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
     const ft = FEAT[featIdx];
     const ftApp = APPS.find((a) => a.k === ft.k) || APPS[0];
@@ -944,7 +1172,7 @@ class Component extends DCLogic {
 
     return {
       posters, shards, stats, apps, quick,
-      onScroll: (e) => { this.box = e.currentTarget; this.setState({ s: e.currentTarget.scrollTop, W: e.currentTarget.clientWidth || 1280, H: e.currentTarget.clientHeight || 800 }); },
+      onScroll: (e) => { const el = e.currentTarget; this.box = el; const up = { s: el.scrollTop, W: el.clientWidth || 1280, H: el.clientHeight || 800 }; if (this.state.mDismiss && el.scrollTop < 2400 + (el.clientHeight || 800)) up.mDismiss = false; this.setState(up); },
       setBox: (el) => { this.box = el; },
       onMove: (e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -953,7 +1181,7 @@ class Component extends DCLogic {
       },
       onOver: (e) => { const h = !!(e.target && e.target.closest && e.target.closest('a,button')); if (h !== this.state.hov) this.setState({ hov: h }); },
       onLeave: () => this.setState({ inside: false }),
-      ov: locked ? 'hidden' : 'auto',
+      ov: locked || mOn ? 'hidden' : 'auto',
       tiltA: (tilt * 38).toFixed(2), tiltO: (1 - tilt * 0.7).toFixed(2), tiltB: (broken ? -(1 - tilt) * 38 : 0).toFixed(2),
       bgBlur: glassUp ? (glassOp * 22).toFixed(1) : '0',
       bgOp: glassUp ? (1 - glassOp * 0.15).toFixed(2) : '1',
@@ -987,13 +1215,37 @@ class Component extends DCLogic {
       appThumbs: curList.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', hasImg: !!g.img, play: () => playIt(g.t, g.r, cur.k, g.id, g.img), bg: i % 3 === 0 ? cur.c + 'bb' : (i % 3 === 1 ? '#22242a' : cur.c + '55') })),
       home: () => this.setState({ app: null }),
       appCount: curList.length,
+      email: CONTACT_EMAIL, telIntl: CONTACT_PHONE_INTL, telShow: CONTACT_PHONE, year: String(new Date().getFullYear()),
+      openProj: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ page: 'projets', contact: false }); },
+      openAbout: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ page: 'about', contact: false }); },
+      closePage: () => this.setState({ page: null }),
+      pgProj: st.page === 'projets', pgAbout: st.page === 'about',
+      projSections, projTotal: String(PROJECT_COUNT),
+      abViews: fmtM(totalViews()), abProj: String(PROJECT_COUNT), abBrands: String(BRAND_COUNT),
+      cvHref: CV_URL || '#', cvOp: CV_URL ? '1' : '0.5', cvLabel: CV_URL ? 'Voir mon CV' : 'CV bientôt disponible', cvTg: CV_URL ? '_blank' : '', cvClick: (e) => { if (!CV_URL) e.preventDefault(); },
+      mOn, mHome: mOn && !mCur, mAppOn: mOn && !!mCur, mApps, mList, mAppK: mCur ? mCur.k : '', mAppC: mCur ? mCur.c : '#ffffff', mAppInk: mCur ? mCur.ink : '#000000', mAppD: mCur ? ICONS[mCur.ic] : '', mAppFill: mCur ? mCur.fill : 'none', mAppN: String(mRaw.length),
+      mw, mwDots, mwX: '-' + (mwI * 100) + '%',
+      mwStart: (e) => { this.mwTx = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
+      mwEnd: (e) => { const x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null; if (x == null || this.mwTx == null) return; const dx = x - this.mwTx; if (Math.abs(dx) > 40) this.setState({ mwBase: (mwI + (dx < 0 ? 1 : -1) + mwN) % mwN, mwT0: this.state.t }); },
+      mBack: () => this.setState({ mApp: null }),
+      mClose: () => this.setState({ mDismiss: true, mApp: null }),
+      bookOpen: !!st.book, closeBook: () => this.setState({ book: false }),
+      bkForm: !st.bkSent, bkDone: !!st.bkSent,
+      bkDoneMsg: BOOKING_ENDPOINT ? "C'est noté pour " + (st.bkSent || '') + '. Vous allez recevoir une invitation par e-mail.' : 'Votre e-mail de demande pour ' + (st.bkSent || '') + " est prêt : il ne reste qu'à l'envoyer.",
+      bkDays: bkDaysRaw.map((d, i) => ({ w: DOW[d.getDay()], n: String(d.getDate()), m: MON[d.getMonth()], bg: i === bkDayI ? '#c13bff' : '#1b1c20', bd: i === bkDayI ? '#c13bff' : '#2e2f35', pick: () => this.setState({ bkDay: i, bkSlot: null, bkErr: '' }) })),
+      bkSlots: bkSlotsRaw.map((m) => { const off = isBusy(m); const on = st.bkSlot === m; return { h: hhmm(m), op: off ? '0.3' : '1', bg: on ? '#c13bff' : '#1b1c20', bd: on ? '#c13bff' : '#2e2f35', dec: off ? 'line-through' : 'none', pick: () => { if (!off) this.setState({ bkSlot: m, bkErr: '' }); } }; }),
+      bkName: st.bkName || '', bkMail: st.bkMail || '', bkTel: st.bkTel || '', bkMsg: st.bkMsg || '',
+      onBkName: (e) => this.setState({ bkName: e.target.value }), onBkMail: (e) => this.setState({ bkMail: e.target.value }), onBkTel: (e) => this.setState({ bkTel: e.target.value }), onBkMsg: (e) => this.setState({ bkMsg: e.target.value }),
+      bkSubmit: submitBook, bkBtn: st.bkSending ? 'Envoi…' : 'Confirmer le rendez-vous', bkErr: st.bkErr || '',
+      bkNote: BOOKING_ENDPOINT ? 'Le rendez-vous est ajouté directement à mon agenda.' : "Votre demande m'est envoyée par e-mail.",
+
       chromeOp: (glassUp && glassOp > 0.5) || (broken && p > 0.5 && s < tvTop + H * 2.5 + 40) ? '0' : '1',
-      showQuick: broken && p > 0.5 && !mobFull && s < tvTop + H * 2.5 + 40,
+      showQuick: W >= 760 && broken && p > 0.5 && !mobFull && s < tvTop + H * 2.5 + 40,
       nameFamily: nf.f, nameStyle: nf.st, nameWeight: nf.w, nameSize: nf.sz, nameTrack: nf.tr, nameCase: nf.cs,
       irisPts: iv.join(' '), bladeD: bl.join(''),
       hammer: glassOp > 0.3 && glassUp && st.inside, hamX: (st.mx - 8).toFixed(1), hamY: (st.my - 8).toFixed(1), hitClass: c === 0 ? '' : (c % 2 ? 'hitA' : 'hitB'),
       lensOp: st.inside && !(glassOp > 0.3 && glassUp) ? '1' : '0',
-      logos: Array.from({ length: 20 }, (_, i) => ({ n: String((i % 10) + 1).padStart(2, '0') })),
+      logos: LOGOS.concat(LOGOS).map((l) => ({ n: l.n, img: l.img || '', txt: !!l.txt, h: l.h || 40 })),
       setLogos: (el) => { this.logosEl = el; },
       logoEnter: (e) => { this.logoHold = true; this.logosEl = e.currentTarget; },
       logoMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
