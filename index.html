@@ -596,10 +596,41 @@ const VIDEOS = [
 ];
 const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg"};
 // Autres projets réalisés (hors vidéos HugoPosé) : ajouter ici chaque nouveau projet
+const VIMG = (h) => 'https://i.vimeocdn.com/video/' + h + '-d_1280x720';
 const OTHER_PROJECTS = [
-  { t: 'Fitness Park – La Chance', r: 'Fitness Park · Raise UP Films · 2024', d: 'Publicité', id: 'vimeo:1036021078', img: 'https://i.vimeocdn.com/video/1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a-d_1280x720' }
+  { t: "Skip", b: "Skip", r: "Skip · 2025", d: 'Publicité', id: 'vimeo:1084980061', img: VIMG('2169282095-bbc8590ebe6574876afa1ca6b3bc3339921f518fa82c3c4426e3192290112455'), home: true },
+  { t: "Quick – Sopra ClassiQ", b: "Quick", r: "Quick · 2025", d: 'Publicité', id: 'vimeo:1065514315', img: VIMG('1993038752-c5c776081e6be0778118ea9541dfdacc4a3e5b1c67ccdd7dc8903d05354527d7') },
+  { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1') },
+  { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS · 2022", d: 'Publicité', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75') },
+  { t: "Fitness Park – La Chance", b: "Fitness Park", r: "Fitness Park · 2024", d: 'Publicité', id: 'vimeo:1036021078', img: VIMG('1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a'), home: true },
+  { t: "Quick – Tony Parker Burger", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1013127135', img: VIMG('1933287406-9942155fc42057533fa1d5d584dff44e6e9a11c79da4d24b8ad10e70a498155e'), home: true },
+  { t: "Nespresso × Wawrinka", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité', id: 'vimeo:1020630718', img: VIMG('2169264792-49d49103dd2909c351501901a3fa8df3c92aa20b4c9de4e3958fdb790b2bf7bf'), home: true },
+  { t: "Bentley – Bentayga Hybrid", b: "Bentley", r: "Bentley · 2024", d: 'Publicité', id: 'vimeo:993685420', img: VIMG('1909662501-4c06b94c0aa0ad357e2e88815681d64c5dc095aac431fe25ce842e6815c8e83a'), home: true },
+  { t: "Lamborghini", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité', id: 'vimeo:946356430', img: VIMG('1852669182-964d34fdbe4e4fe474ebf38717e4fa2b48bfce57a3a2efd42139ae8d697c6c70'), home: true },
+  { t: "Quick – Héros", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:948774567', img: VIMG('1856121659-9cd6da0408d9537818c7c253643b1249c1e8887bd4c08f8006b552d444f9eb5b'), home: true },
+  { t: "Quick – Making of Sopra ClassiQ", b: "Quick", r: "Quick · 2025", d: 'Publicité', id: 'vimeo:1072188737', img: VIMG('2001052647-6e87db37254cdabd6509f639dd907cef4fc856ea4553381ce08aa88e3edb1654') },
+  { t: "Kia – Mood Film", b: "Kia", r: "Kia · 2025", d: 'Publicité', id: 'vimeo:1044909975', img: VIMG('2199325188-7c35eec1525b25ab3249f3ce3a294392cc9c38816fc7494ebbc2475812f8fb95') },
+  { t: "Maeva.com – Les Vacances de Nico", b: "Maeva.com", r: "Maeva.com · 2024", d: 'Publicité', id: 'vimeo:1034506518', img: VIMG('1955837134-c169cc1e0d30a46d06534a51da1425b7c3446cd4145b42c55f087756dcf39efd') },
+  { t: "Lamborghini – Version longue", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité', id: 'vimeo:1006190153', img: VIMG('1922875950-781c601011130752fa86f3475d0daa87af5cb889744947e791b3574335ed9b73') },
+  { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley · 2024", d: 'Publicité', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29') },
+  { t: "Quick – TrueView", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
+  { t: "Nespresso – Films 1 & 2", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité', id: 'vimeo:1020135479', img: VIMG('1938647787-2c3cf70b7bb1c55ede2ab9fb468d056e330aab00179fe3e50c16de75b9c8ddea') },
+  { t: "Midas", b: "Midas", r: "Midas · 2024", d: 'Publicité', id: 'vimeo:941906280', img: VIMG('1938314919-77bf0f2ce6da2f9a04459267db827b56abe4899910bd31078e48f3e28367ff0a') },
+  { t: "Sherpas", b: "Sherpas", r: "Sherpas · 2024", d: 'Publicité', id: 'vimeo:923380051', img: VIMG('1815395392-fe29b214795a0f9591e4a0991159daa3080b315bdf43a910cec9c1a862b7a1b6') },
+  { t: "Quick – TrueView Comptoir", b: "Quick", r: "Quick · 2023", d: 'Publicité', id: 'vimeo:891055098', img: VIMG('2167861077-d39b1e5b3ae60b7cf7ef0a6394213bd29aa3de360e4e8c21806ea12b6ec4b90e') },
+  { t: "Quick – Dream Team", b: "Quick", r: "Quick · 2026", d: 'Publicité', id: 'vimeo:1233443770', img: VIMG('2209106822-708edb8a65f5c82a23672d5ff55808ee6617f93273f146676eb1f7eb12ab357d') },
+  { t: "Kiprun", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1158413409', img: VIMG('2112433144-83b5f1352d6f59d77e15ae876b393fb54b754d05a6fda858968340e900307c4b'), home: true },
+  { t: "Kiprun – KipRide Max", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1156490896', img: VIMG('2169280586-f124268690659cf3878bb04c853427c9e75621e03915eb55c86931d456871be4') },
+  { t: "Kiprun – KipSummit", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1154358587', img: VIMG('2169278859-eb1421fc70759bcf03d560cbe89347d935eefee474d797ce5044ebaba1d1b917') },
+  { t: "Quick – Soprano Burgers", b: "Quick", r: "Quick · 2025", d: 'Publicité', id: 'vimeo:1097535629', img: VIMG('2032726194-9dfab157a06c15da3451d43db1de4f9319af5dd0cb7995a608dfc23f68c72246'), home: true },
+  { t: "Quick – French Burgers", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1036360138', img: VIMG('1958065279-b937ade8b4a84b688b8262571b122a876c4b796f71a22097060e57de23e8a4e6') },
+  { t: "Quipment", b: "Quipment", r: "Quipment · 2026", d: 'Publicité', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233') },
+  { t: "Skip – Edit 30 s", b: "Skip", r: "Skip · 2026", d: 'Publicité', id: 'vimeo:1197374485', img: VIMG('2163686269-ec1e639238ab0ed6469f75877eedf2010d7529dd894a18da637cfbef235ecec7') },
+  { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s · 2024", d: 'Plateforme', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
+  { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'Plateforme', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
 ];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
+const BRAND_COUNT = 1 + new Set(OTHER_PROJECTS.map((x) => x.b)).size;
 const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0);
 const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
 // Croissance estimée tant que le site n'est pas relié à l'API YouTube
@@ -725,6 +756,12 @@ class Component extends DCLogic {
     const L = 4200, N = items.length;
     const travel = s * 1.6 + t * 60 * speed;
     const BRANDS = ['HugoPosé', '[Production]', 'Meyes', '[Marque]'];
+    const HOMEP = OTHER_PROJECTS.filter((x) => x.home);
+    const posterSrc = [];
+    for (let i = 0, a = 0, y = 0; i < N; i++) {
+      if (i % 5 === 2 || i % 5 === 4 || a >= HOMEP.length) { const v = YTV[y++ % YTV.length]; posterSrc.push({ t: 'HugoPosé', r: fmtM(VIDEOS[(y - 1) % VIDEOS.length].v) + ' vues', v }); }
+      else { const v = HOMEP[a++]; posterSrc.push({ t: v.b, r: v.d, v }); }
+    }
     const posters = items.map((it, i) => {
       const z = ((i * L / N + travel) % L) - L + 700;
       const ang = i * 2.399, rad = (330 + (i % 3) * 110) * Math.max(0.42, Math.min(1, W / 1280));
@@ -732,8 +769,8 @@ class Component extends DCLogic {
       if (z < -3000) o = Math.max(0, (z + L - 700) / 500);
       if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
       const b = z < 0 ? Math.min(5, -z / 700) : 0;
-      const vid = YTV[i % YTV.length];
-      return { ...it, lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: THUMB[VIDEOS[i % VIDEOS.length].id], t: 'HugoPosé', r: fmtM(VIDEOS[i % VIDEOS.length].v) + ' vues', x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+      const ps = posterSrc[i], vid = ps.v;
+      return { ...it, lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
     const glassOp = clamp((s - 250) / 350);
@@ -819,7 +856,7 @@ class Component extends DCLogic {
     const statDefs = [
       { n: String(PROJECT_COUNT), l: 'Projets réalisés', c: '#ffcc00', w: '78%' },
       { n: fmtM(totalViews()), l: 'Vues cumulées', c: '#ff3b30', w: '92%' },
-      { n: '[XX]', l: 'Marques & créateurs', c: '#2e68ff', w: '64%' }
+      { n: String(BRAND_COUNT), l: 'Marques & créateurs', c: '#2e68ff', w: '64%' }
     ];
     const stats = statDefs.map((d, i) => {
       const k = clamp(q * 1.6 - i * 0.3);
@@ -841,7 +878,7 @@ class Component extends DCLogic {
     const tvOpen = broken && p > 0.97;
     const domains = APPS.filter((a) => a.domain);
     const foc = APPS[st.focus] || APPS[0];
-    const projFor = (k, n) => OTHER_PROJECTS.filter((it) => it.d === k).concat(items.filter((it) => it.d === k)).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
+    const projFor = (k, n) => OTHER_PROJECTS.some((it) => it.d === k) ? OTHER_PROJECTS.filter((it) => it.d === k) : items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
     const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
       this.setState({ focus: i, splash: true, app: null });
@@ -853,7 +890,7 @@ class Component extends DCLogic {
       return { k: a.k, d: ICONS[a.ic], fill: a.fill, tile: on ? a.c : '#1c1d22', ink: on ? a.ink : '#e8e8ea', w: 150, sc: on ? 1.08 : 1, sh: on ? '0 0 0 3px #ffffff, 0 14px 30px rgba(0,0,0,0.5)' : 'none', focus: () => { if (this.state.focus !== i) this.setState({ focus: i }); }, open: () => openApp(i) };
     });
     const cur = st.app != null ? APPS[st.app] : foc;
-    const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 8) : []);
+    const curList = cur.k === 'YouTube' ? YTV : (cur.domain ? projFor(cur.k, 99) : []);
     const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: a.k === 'Contact' ? () => this.setState({ contact: true }) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
     const resetTv = () => { clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); };
     const tel = CONTACT_PHONE.replace(/[^+\d]/g, '');
@@ -884,7 +921,7 @@ class Component extends DCLogic {
     const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
     const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
-    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
+    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && !OTHER_PROJECTS.some((o) => o.d === it.d) && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
     const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
     const lensS = st.hov ? 26 : 19;
     const apR = st.ap || 5, rot0 = apR * 9;
