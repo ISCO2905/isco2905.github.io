@@ -546,6 +546,13 @@ function ytSync(c) {
   c._ytId = want; c._ytMount = m;
   if (!want || !m) return;
   m.innerHTML = '';
+  if (want.startsWith('vimeo:')) {
+    const f = document.createElement('iframe');
+    f.src = 'https://player.vimeo.com/video/' + want.slice(6) + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+    m.appendChild(f); c._yt = { destroy: () => { m.innerHTML = ''; } };
+    return;
+  }
   const d = document.createElement('div'); m.appendChild(d);
   loadYT().then((YT) => {
     if (c._ytId !== want || c._ytMount !== m) return;
@@ -589,7 +596,9 @@ const VIDEOS = [
 ];
 const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg"};
 // Autres projets réalisés (hors vidéos HugoPosé) : ajouter ici chaque nouveau projet
-const OTHER_PROJECTS = [];
+const OTHER_PROJECTS = [
+  { t: 'Fitness Park – La Chance', r: 'Fitness Park · Raise UP Films · 2024', d: 'Publicité', id: 'vimeo:1036021078', img: 'https://i.vimeocdn.com/video/1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a-d_1280x720' }
+];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
 const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0);
 const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
@@ -832,7 +841,7 @@ class Component extends DCLogic {
     const tvOpen = broken && p > 0.97;
     const domains = APPS.filter((a) => a.domain);
     const foc = APPS[st.focus] || APPS[0];
-    const projFor = (k, n) => items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
+    const projFor = (k, n) => OTHER_PROJECTS.filter((it) => it.d === k).concat(items.filter((it) => it.d === k)).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
     const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
       this.setState({ focus: i, splash: true, app: null });
@@ -875,7 +884,7 @@ class Component extends DCLogic {
     const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
     const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
-    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
+    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
     const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
     const lensS = st.hov ? 26 : 19;
     const apR = st.ap || 5, rot0 = apR * 9;
