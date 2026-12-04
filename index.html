@@ -16,7 +16,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 .rootT{height:var(--vh)}
 .fabT{bottom:18px}
 @media (max-width:760px){.fabT{bottom:calc(26px + env(safe-area-inset-bottom))}.logosT>div{gap:6px!important}.lgT{width:96px!important;height:56px!important}.lgT img{max-width:82px!important;max-height:38px!important}}
-.violetT{color:#e9c9ff;text-shadow:0 0 6px rgba(193,59,255,.75),0 0 18px rgba(193,59,255,.45),0 0 36px rgba(193,59,255,.25)}
+.violetT{color:#efe3ff;text-shadow:0 0 4px rgba(193,59,255,.45),0 0 14px rgba(193,59,255,.22)}
 @keyframes neonT{0%,100%{opacity:1;text-shadow:0 0 6px #39ff6a,0 0 16px #39ff6a}50%{opacity:.45;text-shadow:0 0 2px #39ff6a}}.neonT{color:#5dff86;animation:neonT 1.6s ease-in-out infinite}
 .lgT img{transition:transform .25s}.lgT:hover img{transform:scale(1.08)}
 .pgT input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #2e2f35;background:#1b1c20;color:#fff;font:15px 'Inter',sans-serif;outline:none}.pgT input:focus{border-color:#c13bff}
@@ -1332,7 +1332,7 @@ class Component extends DCLogic {
       mwStart: (e) => { this.mwTx = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
       mwEnd: (e) => { const x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null; if (x == null || this.mwTx == null) return; const dx = x - this.mwTx; if (Math.abs(dx) > 40) this.setState({ mwBase: (mwI + (dx < 0 ? 1 : -1) + mwN) % mwN, mwT0: this.state.t }); },
       mBack: () => this.setState({ mApp: null }),
-      mClose: () => { const box = this.box || document.querySelector('.scrollT'); this.setState({ mDismiss: true, mApp: null }, () => { if (box) box.scrollTop = this.mFrom === 'below' ? tvTop - H : box.scrollHeight - box.clientHeight; }); },
+      mClose: () => { const box = this.box || document.querySelector('.scrollT'); this.setState({ mDismiss: true, mApp: null }, () => { if (box) { const f = box.querySelector('footer'); box.scrollTop = this.mFrom === 'below' ? tvTop - H : Math.min(f ? f.offsetTop : box.scrollHeight, box.scrollHeight - box.clientHeight); } }); },
       bookOpen: !!st.book, closeBook: () => this.setState({ book: false }), block: !!st.block,
       bkForm: !st.bkSent, bkDone: !!st.bkSent,
       bkDoneMsg: BOOKING_ENDPOINT ? "C'est noté pour " + (st.bkSent || '') + '. Vous allez recevoir une invitation par e-mail.' : 'Votre e-mail de demande pour ' + (st.bkSent || '') + " est prêt : il ne reste qu'à l'envoyer.",
