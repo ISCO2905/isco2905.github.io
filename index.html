@@ -27,6 +27,12 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 @keyframes crackT{from{stroke-dashoffset:7000}to{stroke-dashoffset:0}}
 @keyframes splashT{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.05)}}
 @keyframes inT{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes grainA{0%{background-position:0 0}20%{background-position:-60px 30px}40%{background-position:40px -50px}60%{background-position:-30px -20px}80%{background-position:50px 40px}100%{background-position:0 0}}
+.grainT{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay;animation:grainA .9s steps(5) infinite}
+@keyframes posterIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}.filmPosterT{animation:posterIn 1.4s cubic-bezier(.2,.7,.2,1) both}
+.stillT img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}.stillT:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.avpT{columns:3;column-gap:clamp(8px,1.4vw,16px)}@media (max-width:760px){.avpT{columns:2}}
+.filmT::-webkit-scrollbar{display:none}
 .recT{animation:recT 1s steps(1) infinite}.hintT{animation:hintT 1.8s ease-in-out infinite}
 .shakeA{animation:shakeA .35s ease-out}.shakeB{animation:shakeB .35s ease-out}
 .shardT{animation:shardT 1s cubic-bezier(.3,.1,.6,1) forwards}
@@ -58,7 +64,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div style="position: absolute; inset: 0; perspective: 900px; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
         <div style="position: absolute; inset: 0; transform-style: preserve-3d">
           <sc-for list="{{posters}}" as="p" hint-placeholder-count="16">
-            <a href="#" onClick="{{p.play}}" aria-label="{{p.lab}}" style="position: absolute; left: 50%; top: 50%; width: 320px; height: 180px; margin: -90px 0 0 -160px; transform: translate3d({{p.x}}px, {{p.y}}px, {{p.z}}px) scale({{p.k}}); opacity: {{p.o}}; filter: blur({{p.b}}px); background: #111; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #ffffff">
+            <a href="#" onClick="{{p.play}}" aria-label="{{p.lab}}" style="position: absolute; left: 50%; top: 50%; width: {{p.pw}}px; height: {{p.ph}}px; margin: {{p.mt}}px 0 0 {{p.ml}}px; transform: translate3d({{p.x}}px, {{p.y}}px, {{p.z}}px) scale({{p.k}}); opacity: {{p.o}}; filter: blur({{p.b}}px); background: #111; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #ffffff">
               <img src="{{p.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
               <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(0deg, rgba(0,0,0,0.85), rgba(0,0,0,0))"></span>
               <span style="position: absolute; left: 14px; bottom: 12px; display: flex; flex-direction: column; gap: 4px">
@@ -570,6 +576,91 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
     </div>
   </div>
 </sc-if>
+<sc-if value="{{filmOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="inT filmT" ref="{{setFilmBox}}" style="position: absolute; inset: 0; z-index: 87; background: #0b0906; color: #efe6d2; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; font-family: 'Inter', sans-serif">
+    <div class="grainT" aria-hidden="true" style="position: fixed; inset: 0; pointer-events: none; z-index: 5"></div>
+    <div style="position: sticky; top: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 4vw, 48px); background: linear-gradient(180deg, rgba(11,9,6,0.92) 55%, rgba(11,9,6,0))">
+      <button type="button" onClick="{{closePage}}" aria-label="Retour" style="height: 40px; padding: 0 16px 0 12px; border-radius: 20px; border: 1px solid rgba(239,230,210,0.25); background: rgba(11,9,6,0.6); color: #efe6d2; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 18l-6-6 6-6"></path></svg>Retour</button>
+      <span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(239,230,210,0.6)">Cinéma · Court métrage</span>
+      <button type="button" onClick="{{closePage}}" aria-label="Fermer" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(239,230,210,0.25); background: rgba(11,9,6,0.6); color: #efe6d2; font-size: 20px; line-height: 1">×</button>
+    </div>
+
+    <section style="position: relative; margin-top: -72px; min-height: var(--vh); display: flex; align-items: center; overflow: hidden">
+      <img src="lg-s01.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; filter: blur(2px) saturate(0.8)">
+      <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(11,9,6,0.2) 0%, rgba(11,9,6,0.85) 70%), linear-gradient(0deg, #0b0906 0%, rgba(11,9,6,0) 30%)"></div>
+      <div style="position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 56px) 64px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 6vw, 88px); align-items: center">
+        <div class="filmPosterT" style="justify-self: center; width: min(420px, 78vw)">
+          <img src="lg-affiche.jpg" alt="Affiche du film La Guérison" style="display: block; width: 100%; height: auto; box-shadow: 0 40px 90px rgba(0,0,0,0.75), 0 0 0 1px rgba(239,230,210,0.08)">
+        </div>
+        <div>
+          <div style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(239,230,210,0.6)">Carrara Films présente</div>
+          <h1 style="margin: 14px 0 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(64px, 10vw, 150px); line-height: 0.9; letter-spacing: 0.02em; color: #f2d633; text-shadow: 0 0 40px rgba(242,214,51,0.18)">LA<br>GUÉRISON</h1>
+          <p style="margin: 22px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3; color: #efe6d2">Écrit et réalisé par Aurélien Carrara</p>
+          <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(239,230,210,0.72)">Avec Tamar Baruch et Aurélien Carrara<br>Produit par Isaac Cohen et Aurélien Carrara</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
+            <button type="button" onClick="{{filmPlay}}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border: 0; border-radius: 2px; background: #f2d633; color: #0b0906; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em">▶ Bande-annonce</button>
+            <button type="button" onClick="{{filmToStills}}" style="height: 48px; padding: 0 22px; border-radius: 2px; border: 1px solid rgba(239,230,210,0.35); background: transparent; color: #efe6d2; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600">Les images du film</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="filmTrailer" style="max-width: 1240px; margin: 0 auto; padding: clamp(40px, 8vh, 90px) clamp(16px, 4vw, 48px)">
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #f2d633">01</span><h2 style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.04em; text-transform: uppercase">Bande-annonce</h2></div>
+      <div style="position: relative; background: #000000; padding: clamp(10px, 2.4vw, 28px) 0; box-shadow: 0 30px 80px rgba(0,0,0,0.6)">
+        <video id="filmVideo" src="lg-bande-annonce.mp4" poster="lg-s02.jpg" controls="{{ true }}" playsinline="{{ true }}" preload="metadata" style="display: block; width: 100%; aspect-ratio: 16 / 9; background: #000000"></video>
+      </div>
+    </section>
+
+    <section id="filmStills" style="max-width: 1240px; margin: 0 auto; padding: clamp(30px, 6vh, 70px) clamp(16px, 4vw, 48px)">
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 22px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #f2d633">02</span><h2 style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.04em; text-transform: uppercase">Images du film</h2></div>
+      <div style="display: grid; gap: clamp(8px, 1.4vw, 16px)">
+        <sc-for list="{{filmRows}}" as="fr" hint-placeholder-count="3">
+          <div style="display: grid; grid-template-columns: {{fr.cols}}; gap: clamp(8px, 1.4vw, 16px)">
+            <sc-for list="{{fr.items}}" as="fi" hint-placeholder-count="2">
+              <button type="button" onClick="{{fi.open}}" aria-label="Agrandir l'image" class="stillT" style="position: relative; display: block; border: 0; padding: 0; background: #000000; overflow: hidden; aspect-ratio: {{fi.ar}}">
+                <img src="{{fi.src}}" alt="Image du film La Guérison" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width: 1240px; margin: 0 auto; padding: clamp(30px, 6vh, 70px) clamp(16px, 4vw, 48px)">
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #f2d633">03</span><h2 style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.04em; text-transform: uppercase">Avant-première</h2></div>
+      <p style="margin: 0 0 22px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; color: rgba(239,230,210,0.7)">La projection, l'équipe, la salle.</p>
+      <div class="avpT">
+        <sc-for list="{{filmAvp}}" as="fa" hint-placeholder-count="3">
+          <button type="button" onClick="{{fa.open}}" aria-label="Agrandir la photo" class="stillT" style="display: block; width: 100%; border: 0; padding: 0; margin: 0 0 clamp(8px, 1.4vw, 16px); background: #000000; overflow: hidden; break-inside: avoid">
+            <img src="{{fa.src}}" alt="Avant-première de La Guérison" loading="lazy" style="display: block; width: 100%; height: auto">
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width: 1240px; margin: 0 auto; padding: clamp(30px, 6vh, 70px) clamp(16px, 4vw, 48px) 110px">
+      <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #f2d633">04</span><h2 style="margin: 0; font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 48px); letter-spacing: 0.04em; text-transform: uppercase">Fiche technique</h2></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 22px 40px; border-top: 1px solid rgba(239,230,210,0.15); padding-top: 26px">
+        <sc-for list="{{filmCredits}}" as="fc" hint-placeholder-count="4">
+          <div><div style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(239,230,210,0.5)">{{fc.k}}</div><div style="margin-top: 6px; font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.2">{{fc.v}}</div></div>
+        </sc-for>
+      </div>
+      <div style="margin-top: 56px; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(239,230,210,0.45)">© Carrara Films</div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{lbClose}}" style="position: absolute; inset: 0; z-index: 97; background: rgba(5,4,3,0.96); display: flex; align-items: center; justify-content: center">
+    <img src="{{lbSrc}}" alt="" onClick="{{stopProp}}" class="inT" style="max-width: 94%; max-height: 86%; object-fit: contain; box-shadow: 0 30px 90px rgba(0,0,0,0.8)">
+    <button type="button" onClick="{{lbPrev}}" aria-label="Image précédente" style="position: absolute; left: clamp(8px, 2vw, 28px); top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(239,230,210,0.3); background: rgba(11,9,6,0.7); color: #efe6d2; font-size: 22px">‹</button>
+    <button type="button" onClick="{{lbNext}}" aria-label="Image suivante" style="position: absolute; right: clamp(8px, 2vw, 28px); top: 50%; margin-top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(239,230,210,0.3); background: rgba(11,9,6,0.7); color: #efe6d2; font-size: 22px">›</button>
+    <button type="button" onClick="{{lbClose}}" aria-label="Fermer" style="position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(239,230,210,0.3); background: rgba(11,9,6,0.7); color: #efe6d2; font-size: 22px; line-height: 1">×</button>
+    <span style="position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: rgba(239,230,210,0.55)">{{lbPos}}</span>
+  </div>
+</sc-if>
+
 <sc-if value="{{block}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 75"></div></sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 200; overflow: hidden">
   <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
@@ -609,7 +700,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   'use strict';
   const h = React.createElement;
   const EVENTS = { onclick: 'onClick', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onmousemove: 'onMouseMove', onmouseover: 'onMouseOver', onmousedown: 'onMouseDown', onmouseup: 'onMouseUp', onscroll: 'onScroll', onchange: 'onChange', onfocus: 'onFocus', onblur: 'onBlur', oninput: 'onInput', onkeydown: 'onKeyDown', ontouchstart: 'onTouchStart', ontouchend: 'onTouchEnd', ontouchmove: 'onTouchMove' };
-  const RENAME = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', crossorigin: 'crossOrigin', srcset: 'srcSet' };
+  const RENAME = { playsinline: 'playsInline', class: 'className', for: 'htmlFor', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', crossorigin: 'crossOrigin', srcset: 'srcSet' };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const ONE = /^\{\{\s*([^}]+?)\s*\}\}$/;
 
@@ -936,6 +1027,7 @@ const OTHER_PROJECTS = [
   { t: "MMA – Vulnérables", b: "MMA", r: "MMA", d: 'Publicité TV', id: 'vimeo:877822366', img: VIMG('1743516748-2a23ffdce6ee04338580dce4d2d5b6ff29b95d8bfabd0d8f93bf8a46baa1f8f4') },
   { t: "Carrefour Drive – Mes courses avec les enfants", b: "Carrefour", r: "Carrefour", d: 'Publicité TV', id: 'vimeo:286047098', img: VIMG('720854261-2ffdfd1a6a87f3a33c399b04783cef4cf4d9a219bff60413a7d6ee216ea18bc8') },
   { t: "Winoa", b: "Winoa", r: "Winoa", d: 'Publicité TV', id: 'vimeo:672296027', img: VIMG('1362407807-c2a1a06d1a2340430f26f1f886cd1afc511b5d250151913507b2504afe57f104') },
+  { t: "La Guérison", b: "Carrara Films", r: "Court métrage", d: 'Cinéma', id: 'film:la-guerison', img: 'lg-s01.jpg' },
   { t: "Skip – Comedy Show", b: "Skip", r: "Skip", d: 'YouTube', id: 'vimeo:1101528826', img: VIMG('2037034225-b9de2fe1202d19555ee38e81ba48602572749dc52ff3115f01e450197c115bcc') },
   { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s", d: 'Plateforme', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
   { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC", d: 'Plateforme', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
@@ -953,6 +1045,9 @@ const VIEWS_PER_SEC = 2;
 const VIEWS_OFFSET = 100000000;
 const totalViews = () => Math.floor(VIEWS_OFFSET + VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+const FILM_ITEM = { t: 'La Guérison', r: 'Court métrage', id: 'film:la-guerison', img: 'lg-s01.jpg' };
+const FILM_STILLS = Array.from({ length: 14 }, (_, i) => 'lg-s' + String(i + 1).padStart(2, '0') + '.jpg');
+const FILM_AVP = Array.from({ length: 6 }, (_, i) => 'lg-a' + String(i + 1).padStart(2, '0') + '.jpg');
 const YTV_X = () => OTHER_PROJECTS.filter((x) => x.d === 'YouTube');
 // Ordre d'affichage YouTube : les 4 plus vues, puis MACIF et Skip Comedy Show en 5e et 6e position
 const YT_LIST = () => { const base = YTV.filter((x) => x.id !== 'xkaUHVpokMA').map((x) => ({ ...x, rank: null })); const mac = YTV.filter((x) => x.id === 'xkaUHVpokMA').map((x) => ({ ...x, rank: null })); return base.slice(0, 4).concat(mac, YTV_X(), base.slice(4)); };
@@ -996,6 +1091,7 @@ class Component extends DCLogic {
       if (e.key !== 'Escape') return;
       if (this.state.book) this.setState({ book: false });
       else if (this.state.contact) this.setState({ contact: false });
+      else if (this.state.lb != null) this.setState({ lb: null });
       else if (this.state.brand) this.setState({ brand: null });
       else if (this.state.page) this.setState({ page: null });
       else if (this.state.full) this.closeFull();
@@ -1021,8 +1117,26 @@ class Component extends DCLogic {
     };
     this.panRaf = requestAnimationFrame(step);
   }
-  componentDidUpdate() { ytSync(this); }
+  componentDidUpdate() {
+    ytSync(this);
+    if (this.filmJump && this.filmBox) {
+      const j = this.filmJump; this.filmJump = null;
+      const box = this.filmBox;
+      requestAnimationFrame(() => {
+        if (j === 'trailer') {
+          const sec = box.querySelector('#filmTrailer'); const v = box.querySelector('#filmVideo');
+          if (sec) box.scrollTo({ top: sec.offsetTop - 70, behavior: 'smooth' });
+          if (v) { try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
+        } else box.scrollTop = 0;
+      });
+    }
+  }
+  openFilm(toTrailer) {
+    this.filmJump = toTrailer ? 'trailer' : 'top';
+    this.setState({ page: 'film', full: null, brand: null, contact: false, lb: null });
+  }
   openFull(x) {
+    if (x && x.id && String(x.id).startsWith('film:')) return this.openFilm(true);
     this.setState({ full: { t: x.t, r: x.r, id: x.id, img: x.img || THUMB[x.id] || '' } });
     try { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); } catch (e) {}
   }
@@ -1086,7 +1200,8 @@ class Component extends DCLogic {
 
     const HOMEP = OTHER_PROJECTS.filter((x) => x.home || x.id === 'vimeo:976612748').sort((a, b) => (b.id === 'vimeo:976612748') - (a.id === 'vimeo:976612748'));
     const posterSrc = [];
-    for (let i = 0, a = 0, y = 0; i < 24; i++) {
+    posterSrc.push({ t: '', r: '', v: FILM_ITEM, film: true });
+    for (let i = 1, a = 0, y = 0; i < 24; i++) {
       if (i % 3 === 2 || a >= HOMEP.length) { const v = YTV[y]; posterSrc.push({ t: VIDEOS[y].c || 'HugoPosé', r: fmtM(VIDEOS[y].v) + ' vues', v }); y++; }
       else { const v = HOMEP[a++]; posterSrc.push({ t: v.b, r: v.d, v }); }
     }
@@ -1100,7 +1215,8 @@ class Component extends DCLogic {
       if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
       const b = z < 0 ? Math.min(5, -z / 700) : 0;
       const ps = ps0, vid = ps.v;
-      return { lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+      const pw = ps.film ? 200 : 320, ph = ps.film ? 283 : 180;
+      return { pw, ph, mt: -ph / 2, ml: -pw / 2, lab: ps.film ? 'Voir le film La Guérison' : 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); if (ps.film) this.openFilm(true); else this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: ps.film ? 'lg-affiche.jpg' : vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
     const glassOp = clamp((s - 250) / 350);
@@ -1212,6 +1328,7 @@ class Component extends DCLogic {
     const projFor = (k, n) => OTHER_PROJECTS.some((it) => it.d === k) ? (k === 'Publicité TV' ? sortPub(OTHER_PROJECTS.filter((it) => it.d === k)) : OTHER_PROJECTS.filter((it) => it.d === k)) : items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
     const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
+      if (APPS[i].k === 'Cinéma') return this.openFilm(false);
       if (APPS[i].k === 'À propos') return this.setState({ page: 'about', contact: false });
       if (APPS[i].k === 'Contact') return this.setState({ contact: true });
       this.setState({ focus: i, splash: true, app: null });
@@ -1295,7 +1412,7 @@ class Component extends DCLogic {
     const mOn = W < 760 && broken && s > tvTop - H * 0.45 && s < footStart - 4 && !st.mDismiss;
     if (mOn && !this.mWasOn) this.mFrom = s > tvTop + H * 1.2 ? 'below' : 'above';
     this.mWasOn = mOn;
-    const mApps = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => (a.domain ? this.setState({ mApp: a.k }) : openApp(i)) }));
+    const mApps = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => (a.k === 'Cinéma' ? this.openFilm(false) : a.domain ? this.setState({ mApp: a.k }) : openApp(i)) }));
     const mCur = APPS.find((a) => a.k === st.mApp);
     const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YT_LIST() : projFor(mCur.k, 99));
     const mList = mRaw.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r || (g.id ? '' : 'Bientôt'), img: g.img || '', hasImg: !!g.img, bg: i % 2 ? '#1c1d22' : (mCur ? mCur.c + '66' : '#222'), play: () => { if (g.id) this.openFull(g); } }));
@@ -1317,7 +1434,7 @@ class Component extends DCLogic {
     const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
     const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && APPS.some((a) => a.k === it.d) && !OTHER_PROJECTS.some((o) => o.d === it.d) && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
-    const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
+    const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); if (String(x.id || '').startsWith('film:')) return this.openFilm(true); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
     const lensS = st.hov ? 26 : 19;
     const apR = st.ap || 5, rot0 = apR * 9;
     const iv = [], bl = [];
@@ -1395,6 +1512,16 @@ class Component extends DCLogic {
       brOpen: !!st.brand, brClose: () => this.setState({ brand: null }),
       brName: st.brand || '', brList: brandList.map((g) => ({ t: g.t, r: g.r, img: g.img || '', play: () => this.openFull(g) })), brCount: brandList.length + (brandList.length > 1 ? ' projets' : ' projet'),
       brLogo: (st.brand && st.logoSrc && st.logoSrc[st.brand]) || '', brHasLogo: !!(st.brand && st.logoSrc && st.logoSrc[st.brand]), brRad: st.brand === 'HugoPosé' ? '50%' : '0', brFx: st.brand && window.LOGO_FX && window.LOGO_FX[st.brand] === 'white' ? 'brightness(0) invert(1)' : 'none',
+      filmOpen: st.page === 'film', setFilmBox: (el) => { this.filmBox = el; },
+      filmPlay: () => { this.filmJump = 'trailer'; this.forceUpdate(); },
+      filmToStills: () => { const b = this.filmBox; const sec = b && b.querySelector('#filmStills'); if (sec) b.scrollTo({ top: sec.offsetTop - 70, behavior: 'smooth' }); },
+      filmRows: (() => { const pat = ['one', 'two', 'one', 'two', 'one', 'two', 'one', 'two', 'two']; const rows = []; let k = 0; for (const p of pat) { const n = p === 'one' ? 1 : 2; const items = FILM_STILLS.slice(k, k + n).map((src, j) => ({ src, ar: n === 1 ? '2.39 / 1' : '16 / 9', open: ((idx) => () => this.setState({ lb: idx }))(k + j) })); k += n; if (items.length) rows.push({ cols: n === 1 ? '1fr' : '1fr 1fr', items }); } return rows; })(),
+      filmAvp: FILM_AVP.map((src, i) => ({ src, open: () => this.setState({ lb: FILM_STILLS.length + i }) })),
+      filmCredits: [{ k: 'Réalisation et scénario', v: 'Aurélien Carrara' }, { k: 'Avec', v: 'Tamar Baruch, Aurélien Carrara' }, { k: 'Production', v: 'Isaac Cohen, Aurélien Carrara' }, { k: 'Image', v: 'Emmanuelle Gary' }, { k: 'Son', v: 'Raphaël Gemahling' }, { k: 'Décors', v: 'Jade Rivière' }, { k: 'Montage', v: 'Lenny Moland' }, { k: 'Étalonnage', v: 'Antoine Biguet' }, { k: 'Lumière', v: 'Erwan Guillet' }, { k: 'Musique originale', v: 'Isaac Cohen, Aurélien Carrara' }],
+      lbOpen: st.lb != null, lbSrc: st.lb != null ? FILM_STILLS.concat(FILM_AVP)[st.lb] : '', lbPos: st.lb != null ? (st.lb + 1) + ' / ' + (FILM_STILLS.length + FILM_AVP.length) : '',
+      lbClose: () => this.setState({ lb: null }),
+      lbPrev: (e) => { e.stopPropagation(); const n = FILM_STILLS.length + FILM_AVP.length; this.setState({ lb: (this.state.lb - 1 + n) % n }); },
+      lbNext: (e) => { e.stopPropagation(); const n = FILM_STILLS.length + FILM_AVP.length; this.setState({ lb: (this.state.lb + 1) % n }); },
       bookOpen: !!st.book, closeBook: () => this.setState({ book: false }), block: !!st.block,
       bkForm: !st.bkSent, bkDone: !!st.bkSent,
       bkDoneMsg: BOOKING_ENDPOINT ? "C'est noté pour " + (st.bkSent || '') + '. Vous allez recevoir une invitation par e-mail.' : 'Votre e-mail de demande pour ' + (st.bkSent || '') + " est prêt : il ne reste qu'à l'envoyer.",
