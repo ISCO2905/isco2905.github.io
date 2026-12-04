@@ -1219,8 +1219,8 @@ class Component extends DCLogic {
       if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
       const b = z < 0 ? Math.min(5, -z / 700) : 0;
       const ps = ps0, vid = ps.v;
-      const pw = ps.film ? 200 : 320, ph = ps.film ? 283 : 180;
-      return { pw, ph, mt: -ph / 2, ml: -pw / 2, lab: ps.film ? 'Voir le film La Guérison' : 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); if (ps.film) this.openFilm(true); else this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: ps.film ? 'lg-affiche.jpg' : vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+      const pw = ps.film ? 230 : 320, ph = ps.film ? 325 : 180;
+      return { pw, ph, mt: -ph / 2, ml: -pw / 2, lab: ps.film ? 'Voir le film La Guérison' : 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); if (ps.film) this.openFilm(true); else this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: ps.film ? 'lg-affiche.jpg' : vid.img, t: ps.t, r: ps.r, x: ps.film ? Math.round(W * (W < 760 ? 0.22 : 0.3)) : Math.round(Math.cos(ang) * rad), y: ps.film ? Math.round(-H * 0.04) : Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
     const glassOp = clamp((s - 820) / 380);
