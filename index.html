@@ -169,9 +169,9 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
           <sc-if value="{{showHome}}" hint-placeholder-val="{{ true }}">
             <div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: clamp(64px, 14cqh, 92px); box-sizing: border-box">
               <div style="padding: 0 clamp(16px, 3.75cqw, 48px); max-width: 640px">
-                <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{ftC}}">Projet phare · {{ftK}}</div>
-                <div style="font-family: 'Instrument Serif', serif; font-size: clamp(36px, 4.7cqw, 60px); line-height: 0.95; margin: 10px 0">{{ftT}}</div>
-                <div style="font-size: clamp(13px, 1.25cqw, 16px); color: rgba(255,255,255,0.7); margin-bottom: 16px">{{ftR}} · [Année] · [Votre rôle] · [XX] M vues</div>
+                <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{ftC}}">Accueil</div>
+                <div style="font-family: 'Instrument Serif', serif; font-size: clamp(22px, 3cqw, 38px); line-height: 1; margin: 8px 0">{{ftT}}</div>
+                <div style="font-size: clamp(13px, 1.25cqw, 16px); color: rgba(255,255,255,0.7); margin-bottom: 16px">{{ftR}}</div>
                 <div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ftPlay}}" style="border: 0; padding: 10px 20px; border-radius: 6px; background: #ffffff; color: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px">▶ Regarder</button><a href="#" style="padding: 10px 20px; border-radius: 6px; background: rgba(255,255,255,0.14); color: #ffffff; font-weight: 600; font-size: 14px">Fiche projet</a></div>
               </div>
               <div style="flex: 1 1 auto; min-height: 12px"></div>
@@ -200,28 +200,32 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
           </sc-if>
 
           <sc-if value="{{showApp}}" hint-placeholder-val="{{ false }}">
-            <div class="inT" style="position: absolute; inset: 0; background: #08090b">
-              <div style="position: absolute; right: 0; top: 0; width: 70%; height: 62%; background: {{appTint}}; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); overflow: hidden">[ BANDE-ANNONCE ]<sc-if value="{{appHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{appImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></div>
-              <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #08090b 0%, rgba(8,9,11,0.9) 30%, rgba(8,9,11,0) 60%), linear-gradient(0deg, #08090b 38%, rgba(8,9,11,0) 66%)"></div>
-              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; padding: clamp(64px, 13cqh, 84px) 0 clamp(16px, 3.5cqh, 24px) clamp(16px, 3.75cqw, 48px); box-sizing: border-box">
+            <div class="inT rowT" style="position: absolute; inset: 0; background: #08090b; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none">
+              <div style="position: relative; height: 72cqh; min-height: 240px; overflow: hidden">
+                <div style="position: absolute; right: 0; top: 0; width: 70%; height: 100%; background: {{appTint}}; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: rgba(255,255,255,0.55); overflow: hidden">[ BANDE-ANNONCE ]<sc-if value="{{appHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{appImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></div>
+                <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #08090b 0%, rgba(8,9,11,0.9) 30%, rgba(8,9,11,0) 60%), linear-gradient(0deg, #08090b 3%, rgba(8,9,11,0) 40%)"></div>
+                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(56px, 12cqh, 80px) 16px 28px clamp(16px, 3.75cqw, 48px); box-sizing: border-box">
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px">
                   <button type="button" onClick="{{home}}" aria-label="Retour à l'accueil" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.3); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg></button>
                   <span style="width: 36px; height: 36px; border-radius: 10px; background: {{appC}}; display: flex; align-items: center; justify-content: center; color: {{appInk}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{appFill}}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{appD}}"></path></svg></span>
                   <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: {{appC}}">{{appK}}</span>
                 </div>
-                <div style="max-width: 600px; padding-right: 16px">
-                  <div style="font-family: 'Instrument Serif', serif; font-size: clamp(34px, 4.7cqw, 60px); line-height: 0.95; margin-bottom: 10px">{{appTitle}}</div>
-                  <div style="font-size: clamp(13px, 1.25cqw, 16px); color: rgba(255,255,255,0.7); margin-bottom: 18px">{{appClient}} · [Année] · [Votre rôle] · [XX] vues</div>
+                <div style="max-width: 520px">
+                  <div style="font-family: 'Instrument Serif', serif; font-size: clamp(22px, 3cqw, 38px); line-height: 1; margin-bottom: 8px">{{appTitle}}</div>
+                  <div style="font-size: clamp(12px, 1.15cqw, 15px); color: rgba(255,255,255,0.7); margin-bottom: 16px">{{appClient}}</div>
                   <div style="display: flex; flex-wrap: wrap; gap: 10px">
                     <button type="button" onClick="{{appPlay}}" style="border: 0; padding: 12px 24px; border-radius: 8px; background: #ffffff; color: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px">▶ Regarder</button>
                     <a href="#" style="padding: 12px 24px; border-radius: 8px; background: rgba(255,255,255,0.14); color: #ffffff; font-weight: 600; font-size: 15px">Fiche projet</a>
                   </div>
                 </div>
-                <div style="flex: 1 1 auto; min-height: 12px"></div>
-                <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px">Tous les projets</div>
-                <div class="rowT" onMouseMove="{{rowMove}}" onMouseLeave="{{rowLeave}}" style="display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 12px 48px 4px 4px">
+                </div>
+                <div class="hintT" style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.65)">Tous les projets ↓</div>
+              </div>
+              <div style="padding: 6px clamp(16px, 3.75cqw, 48px) 48px">
+                <div style="font-size: 15px; font-weight: 600; margin-bottom: 14px">Tous les projets · {{appCount}}</div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 17cqw, 220px), 1fr)); gap: 18px 14px">
                   <sc-for list="{{appThumbs}}" as="g" hint-placeholder-count="6">
-                    <button type="button" class="liftT" onClick="{{g.play}}" aria-label="Regarder {{g.t}}" style="flex: none; width: clamp(150px, 16.4cqw, 210px); border: 0; padding: 0; background: transparent; text-align: left; font-family: 'Inter', sans-serif">
+                    <button type="button" class="liftT" onClick="{{g.play}}" aria-label="Regarder {{g.t}}" style="width: 100%; border: 0; padding: 0; background: transparent; text-align: left; font-family: 'Inter', sans-serif">
                       <div style="position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: {{g.bg}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{g.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{g.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if><span style="position: relative; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.45); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 14px">▶</span></div>
                       <div style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #ffffff">{{g.t}}</div>
                       <div style="font-size: 12px; color: rgba(255,255,255,0.6)">{{g.r}}</div>
@@ -275,7 +279,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
           </sc-if>
 
           <div style="position: absolute; left: 0; right: 0; top: 0; z-index: 20; padding: clamp(12px, 4cqh, 26px) clamp(14px, 3.75cqw, 48px); display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: rgba(255,255,255,0.88); pointer-events: none">
-            <div style="display: flex; align-items: center; gap: 10px; pointer-events: auto"><button type="button" onClick="{{tvHome}}" aria-label="Accueil de la télé" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button><span style="width: 32px; height: 32px; border-radius: 50%; background: #c2a36b; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">IC</span><span>Isaac Cohen</span></div>
+            <div style="display: flex; align-items: center; gap: 10px; pointer-events: auto"><button type="button" onClick="{{tvHome}}" aria-label="Accueil de la télé" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.14); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button><sc-if value="{{showHome}}" hint-placeholder-val="{{ true }}"><span style="width: 32px; height: 32px; border-radius: 50%; background: #c2a36b; color: #111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">IC</span><span>Isaac Cohen</span></sc-if></div>
             <div style="position: relative; display: flex; align-items: center; gap: 8px; pointer-events: auto">
               <button type="button" onClick="{{toggleWifi}}" aria-label="Wi-Fi" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{wifiBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"></path><circle cx="12" cy="20" r="1"></circle></svg></button>
               <button type="button" onClick="{{toggleSearch}}" aria-label="Rechercher" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{searchBg}}; color: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></button>
@@ -335,7 +339,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <sc-if value="{{showQuick}}" hint-placeholder-val="{{ false }}">
   <div class="tabT" style="position: absolute; left: 50%; bottom: -96px; width: 600px; max-width: calc(100% - 24px); transform: translateX(-50%) perspective(900px) rotateX(14deg); transform-origin: 50% 100%; background: #0d0d0f; border-radius: 30px; padding: 14px; box-sizing: border-box; box-shadow: 0 -10px 50px rgba(0,0,0,0.45), inset 0 0 0 2px #2b2b2e, inset 0 0 0 3px #000">
     <div style="position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #1d2230"></div>
-    <nav aria-label="Accès rapide" style="border-radius: 18px; background: #12141a; background-image: radial-gradient(circle at 20% 0%, #2a2f45 0%, rgba(18,20,26,0) 60%), radial-gradient(circle at 90% 100%, #3a2030 0%, rgba(18,20,26,0) 55%); padding: 18px 18px 110px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+    <nav aria-label="Accès rapide" style="border-radius: 18px; background: #12141a; background-image: radial-gradient(circle at 20% 0%, #2a2f45 0%, rgba(18,20,26,0) 60%), radial-gradient(circle at 90% 100%, #3a2030 0%, rgba(18,20,26,0) 55%); padding: 18px 18px 110px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
       <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
         <button type="button" onClick="{{tvBack}}" aria-label="Retour en arrière" style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border-radius: 19px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.12); color: #ffffff; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>Retour</button>
         <span style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45)">Télécommande</span>
@@ -600,8 +604,8 @@ const VIMG = (h) => 'https://i.vimeocdn.com/video/' + h + '-d_1280x720';
 const OTHER_PROJECTS = [
   { t: "Skip", b: "Skip", r: "Skip · 2025", d: 'Publicité', id: 'vimeo:1084980061', img: VIMG('2169282095-bbc8590ebe6574876afa1ca6b3bc3339921f518fa82c3c4426e3192290112455'), home: true },
   { t: "Quick – Sopra ClassiQ", b: "Quick", r: "Quick · 2025", d: 'Publicité', id: 'vimeo:1065514315', img: VIMG('1993038752-c5c776081e6be0778118ea9541dfdacc4a3e5b1c67ccdd7dc8903d05354527d7') },
-  { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1') },
-  { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS · 2022", d: 'Publicité', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75') },
+  { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1'), home: true },
+  { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS · 2022", d: 'Publicité', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75'), home: true },
   { t: "Fitness Park – La Chance", b: "Fitness Park", r: "Fitness Park · 2024", d: 'Publicité', id: 'vimeo:1036021078', img: VIMG('1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a'), home: true },
   { t: "Quick – Tony Parker Burger", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1013127135', img: VIMG('1933287406-9942155fc42057533fa1d5d584dff44e6e9a11c79da4d24b8ad10e70a498155e'), home: true },
   { t: "Nespresso × Wawrinka", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité', id: 'vimeo:1020630718', img: VIMG('2169264792-49d49103dd2909c351501901a3fa8df3c92aa20b4c9de4e3958fdb790b2bf7bf'), home: true },
@@ -612,7 +616,7 @@ const OTHER_PROJECTS = [
   { t: "Kia – Mood Film", b: "Kia", r: "Kia · 2025", d: 'Publicité', id: 'vimeo:1044909975', img: VIMG('2199325188-7c35eec1525b25ab3249f3ce3a294392cc9c38816fc7494ebbc2475812f8fb95') },
   { t: "Maeva.com – Les Vacances de Nico", b: "Maeva.com", r: "Maeva.com · 2024", d: 'Publicité', id: 'vimeo:1034506518', img: VIMG('1955837134-c169cc1e0d30a46d06534a51da1425b7c3446cd4145b42c55f087756dcf39efd') },
   { t: "Lamborghini – Version longue", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité', id: 'vimeo:1006190153', img: VIMG('1922875950-781c601011130752fa86f3475d0daa87af5cb889744947e791b3574335ed9b73') },
-  { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley · 2024", d: 'Publicité', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29') },
+  { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley · 2024", d: 'Publicité', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29'), home: true },
   { t: "Quick – TrueView", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
   { t: "Nespresso – Films 1 & 2", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité', id: 'vimeo:1020135479', img: VIMG('1938647787-2c3cf70b7bb1c55ede2ab9fb468d056e330aab00179fe3e50c16de75b9c8ddea') },
   { t: "Midas", b: "Midas", r: "Midas · 2024", d: 'Publicité', id: 'vimeo:941906280', img: VIMG('1938314919-77bf0f2ce6da2f9a04459267db827b56abe4899910bd31078e48f3e28367ff0a') },
@@ -620,14 +624,14 @@ const OTHER_PROJECTS = [
   { t: "Quick – TrueView Comptoir", b: "Quick", r: "Quick · 2023", d: 'Publicité', id: 'vimeo:891055098', img: VIMG('2167861077-d39b1e5b3ae60b7cf7ef0a6394213bd29aa3de360e4e8c21806ea12b6ec4b90e') },
   { t: "Quick – Dream Team", b: "Quick", r: "Quick · 2026", d: 'Publicité', id: 'vimeo:1233443770', img: VIMG('2209106822-708edb8a65f5c82a23672d5ff55808ee6617f93273f146676eb1f7eb12ab357d') },
   { t: "Kiprun", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1158413409', img: VIMG('2112433144-83b5f1352d6f59d77e15ae876b393fb54b754d05a6fda858968340e900307c4b'), home: true },
-  { t: "Kiprun – KipRide Max", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1156490896', img: VIMG('2169280586-f124268690659cf3878bb04c853427c9e75621e03915eb55c86931d456871be4') },
+  { t: "Kiprun – KipRide Max", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1156490896', img: VIMG('2169280586-f124268690659cf3878bb04c853427c9e75621e03915eb55c86931d456871be4'), home: true },
   { t: "Kiprun – KipSummit", b: "Kiprun", r: "Kiprun · 2026", d: 'Publicité', id: 'vimeo:1154358587', img: VIMG('2169278859-eb1421fc70759bcf03d560cbe89347d935eefee474d797ce5044ebaba1d1b917') },
   { t: "Quick – Soprano Burgers", b: "Quick", r: "Quick · 2025", d: 'Publicité', id: 'vimeo:1097535629', img: VIMG('2032726194-9dfab157a06c15da3451d43db1de4f9319af5dd0cb7995a608dfc23f68c72246'), home: true },
   { t: "Quick – French Burgers", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:1036360138', img: VIMG('1958065279-b937ade8b4a84b688b8262571b122a876c4b796f71a22097060e57de23e8a4e6') },
-  { t: "Quipment", b: "Quipment", r: "Quipment · 2026", d: 'Publicité', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233') },
+  { t: "Quipment", b: "Quipment", r: "Quipment · 2026", d: 'Publicité', id: 'vimeo:1205447716', img: VIMG('2174027551-30dc6e46a323f6d6b776ec650ba128ced2830c61334c4900745e869c4a3cd233'), home: true },
   { t: "Skip – Edit 30 s", b: "Skip", r: "Skip · 2026", d: 'Publicité', id: 'vimeo:1197374485', img: VIMG('2163686269-ec1e639238ab0ed6469f75877eedf2010d7529dd894a18da637cfbef235ecec7') },
-  { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s · 2024", d: 'Plateforme', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
-  { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'Plateforme', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
+  { t: "McDonald’s – Ce jour où j’ai pris à emporter", b: "McDonald’s", r: "McDonald’s · 2024", d: 'TV', id: 'vimeo:910821161', img: VIMG('1795004918-051b23f8f7351f95e83f98c4004caf00113a71f0d4724506b615b7fed4ebb0e3'), home: true },
+  { t: "FFB × RMC – Bâtir son rêve", b: "FFB × RMC", r: "FFB × RMC · 2025", d: 'TV', id: 'vimeo:1063197371', img: VIMG('2169289055-ccf65b158df20a16dfd056d31764be9f9031bf565aae993681038acf3a097f55') }
 ];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
 const BRAND_COUNT = 1 + new Set(OTHER_PROJECTS.map((x) => x.b)).size;
@@ -723,7 +727,6 @@ class Component extends DCLogic {
       { k: 'YouTube', c: '#ff3b30', ink: '#ffffff', ic: 'play', fill: 'currentColor', bg: '#2a0707', domain: true },
       { k: 'Publicité', c: '#ffcc00', ink: '#111111', ic: 'mega', fill: 'none', bg: '#2a2204', domain: true },
       { k: 'TV', c: '#2e68ff', ink: '#ffffff', ic: 'tv', fill: 'none', bg: '#06122e', domain: true },
-      { k: 'Plateforme', c: '#9b5cf6', ink: '#ffffff', ic: 'stream', fill: 'none', bg: '#170a2e', domain: true },
       { k: 'Cinéma', c: '#ff7a1a', ink: '#111111', ic: 'clap', fill: 'none', bg: '#2a1304', domain: true },
       { k: 'À propos', c: '#e8e2d8', ink: '#111111', ic: 'user', fill: 'none', bg: '#1a1916', domain: false },
       { k: 'Contact', c: '#30d158', ink: '#ffffff', ic: 'phone', fill: 'none', bg: '#2a0505', domain: false }
@@ -753,24 +756,23 @@ class Component extends DCLogic {
     const { s, t, W, H, c, shatter, broken } = st;
     const speed = this.props.speed ?? 1;
 
-    const L = 4200, N = items.length;
-    const travel = s * 1.6 + t * 60 * speed;
-    const BRANDS = ['HugoPosé', '[Production]', 'Meyes', '[Marque]'];
     const HOMEP = OTHER_PROJECTS.filter((x) => x.home);
     const posterSrc = [];
-    for (let i = 0, a = 0, y = 0; i < N; i++) {
-      if (i % 5 === 2 || i % 5 === 4 || a >= HOMEP.length) { const v = YTV[y++ % YTV.length]; posterSrc.push({ t: 'HugoPosé', r: fmtM(VIDEOS[(y - 1) % VIDEOS.length].v) + ' vues', v }); }
+    for (let i = 0, a = 0, y = 0; i < 24; i++) {
+      if (i % 3 === 2 || a >= HOMEP.length) { const v = YTV[y]; posterSrc.push({ t: 'HugoPosé', r: fmtM(VIDEOS[y].v) + ' vues', v }); y++; }
       else { const v = HOMEP[a++]; posterSrc.push({ t: v.b, r: v.d, v }); }
     }
-    const posters = items.map((it, i) => {
+    const L = 3400, N = posterSrc.length;
+    const travel = s * 1.6 + t * 60 * speed;
+    const posters = posterSrc.map((ps0, i) => {
       const z = ((i * L / N + travel) % L) - L + 700;
-      const ang = i * 2.399, rad = (330 + (i % 3) * 110) * Math.max(0.42, Math.min(1, W / 1280));
+      const ang = i * 2.399, rad = (290 + (i % 3) * 95) * Math.max(0.42, Math.min(1, W / 1280));
       let o = 1;
       if (z < -3000) o = Math.max(0, (z + L - 700) / 500);
       if (z > 350) o = Math.max(0, 1 - (z - 350) / 300);
       const b = z < 0 ? Math.min(5, -z / 700) : 0;
-      const ps = posterSrc[i], vid = ps.v;
-      return { ...it, lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
+      const ps = ps0, vid = ps.v;
+      return { lab: 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
     const glassOp = clamp((s - 250) / 350);
@@ -911,8 +913,12 @@ class Component extends DCLogic {
     };
     const nf = fonts[this.props.nameFont] || fonts['Instrument Serif'];
 
-    const FEAT = [
-    ].concat(YTV.slice(0, 6).map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })));
+    const FEAT = [];
+    for (let i = 0; i < 6; i++) {
+      const ad = HOMEP[i], yt = YTV[i];
+      if (ad) FEAT.push({ t: ad.t, r: ad.r, k: ad.d, id: ad.id, img: ad.img });
+      FEAT.push({ t: yt.t, r: yt.r, k: 'YouTube', id: yt.id, img: yt.img });
+    }
     const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
     const ft = FEAT[featIdx];
     const ftApp = APPS.find((a) => a.k === ft.k) || APPS[0];
@@ -921,7 +927,7 @@ class Component extends DCLogic {
     const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
     const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
-    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && !OTHER_PROJECTS.some((o) => o.d === it.d) && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
+    const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && APPS.some((a) => a.k === it.d) && !OTHER_PROJECTS.some((o) => o.d === it.d) && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
     const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
     const lensS = st.hov ? 26 : 19;
     const apR = st.ap || 5, rot0 = apR * 9;
@@ -980,6 +986,7 @@ class Component extends DCLogic {
       appClient: cur.domain ? curList[0].r : (cur.k === 'Contact' ? '[téléphone]' : '[votre parcours]'),
       appThumbs: curList.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', hasImg: !!g.img, play: () => playIt(g.t, g.r, cur.k, g.id, g.img), bg: i % 3 === 0 ? cur.c + 'bb' : (i % 3 === 1 ? '#22242a' : cur.c + '55') })),
       home: () => this.setState({ app: null }),
+      appCount: curList.length,
       chromeOp: (glassUp && glassOp > 0.5) || (broken && p > 0.5 && s < tvTop + H * 2.5 + 40) ? '0' : '1',
       showQuick: broken && p > 0.5 && !mobFull && s < tvTop + H * 2.5 + 40,
       nameFamily: nf.f, nameStyle: nf.st, nameWeight: nf.w, nameSize: nf.sz, nameTrack: nf.tr, nameCase: nf.cs,
