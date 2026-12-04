@@ -41,6 +41,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <style>.ytMount iframe,.ytFull iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="logos.js"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -736,7 +737,7 @@ const CV_URL = '';
 const BOOKING_ENDPOINT = '';
 const LOGOS = (() => {
   const U = 'https://upload.wikimedia.org/wikipedia/', S = 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/', A = 'https://unavatar.io/';
-  const fav = (d) => A + d + '?fallback=false';
+  const fav = (d) => 'https://favicone.com/' + d + '?s=256';
   // mode : keep = tel quel · white = passé en blanc · bg = fond retiré automatiquement
   return [
     { n: 'HugoPosé', img: 'https://yt3.ggpht.com/z_s4d0qSImOWy6i39Hw-suNcfxVHhv1BYCJQfjtwfFjwwYqEMu5zptRsl6SnX-Kk32jITYGmEg=s176-c-k-c0x00ffffff-no-rj', mode: 'keep', h: 52, round: true },
@@ -798,6 +799,7 @@ function cutLogo(img, mode) {
 }
 function loadLogos(done) {
   const out = {};
+  if (window.LOGO_DATA) { LOGOS.forEach((l) => { out[l.n] = window.LOGO_DATA[l.n] || ''; }); done(out); return; }
   let left = LOGOS.length;
   LOGOS.forEach((l) => {
     const fin = (v) => { out[l.n] = v; if (--left === 0) done(out); };
