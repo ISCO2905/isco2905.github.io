@@ -149,7 +149,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px)">
         <sc-for list="{{stats}}" as="st" hint-placeholder-count="3">
           <div style="opacity: {{st.o}}; transform: translateY({{st.y}}px)">
-            <div style="font-family: 'Anton', sans-serif; font-size: clamp(34px, 9vw, 128px); line-height: 1; color: {{st.c}}">{{st.n}}</div>
+            <div style="font-family: 'Anton', sans-serif; font-size: clamp(26px, 6.4vw, 104px); line-height: 1; white-space: nowrap; color: {{st.c}}">{{st.n}}</div>
             <div style="height: 4px; background: #1c1c1c; margin: 16px 0 12px"><div style="height: 4px; width: {{st.w}}; background: {{st.c}}"></div></div>
             <div style="font-size: clamp(9px, 1.6vw, 12px); letter-spacing: 0.14em; text-transform: uppercase">{{st.l}}</div>
           </div>
@@ -496,7 +496,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
         <div style="margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase"><span class="recT" style="width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d"></span>Producteur exécutif · Paris</div>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px">
           <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #ffcc00; line-height: 1">{{abProj}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Projets</div></div>
-          <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #ff3b30; line-height: 1">{{abViews}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Vues</div></div>
+          <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #ff3b30; line-height: 1; white-space: nowrap">{{abViews}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Vues</div></div>
           <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #2e68ff; line-height: 1">{{abBrands}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Marques</div></div>
         </div>
       </div>
@@ -1205,6 +1205,10 @@ class Component extends DCLogic {
       if (i % 3 === 2 || a >= HOMEP.length) { const v = YTV[y]; posterSrc.push({ t: VIDEOS[y].c || 'HugoPosé', r: fmtM(VIDEOS[y].v) + ' vues', v }); y++; }
       else { const v = HOMEP[a++]; posterSrc.push({ t: v.b, r: v.d, v }); }
     }
+    { const fi = 0, qi = posterSrc.findIndex((p) => p.v && p.v.b === 'Quipment'), slot = 12;
+      const film = posterSrc[fi], atSlot = posterSrc[slot];
+      if (qi > 0 && qi !== slot) { posterSrc[fi] = posterSrc[qi]; posterSrc[qi] = atSlot; posterSrc[slot] = film; }
+      else { posterSrc[fi] = atSlot; posterSrc[slot] = film; } }
     const L = 3400, N = posterSrc.length;
     const travel = s * 1.6 + t * 60 * speed;
     const posters = posterSrc.map((ps0, i) => {
@@ -1219,7 +1223,7 @@ class Component extends DCLogic {
       return { pw, ph, mt: -ph / 2, ml: -pw / 2, lab: ps.film ? 'Voir le film La Guérison' : 'Regarder ' + vid.t, play: (e) => { if (e) e.preventDefault(); if (ps.film) this.openFilm(true); else this.openFull(vid); }, k: W < 760 ? 0.6 : 1, img: ps.film ? 'lg-affiche.jpg' : vid.img, t: ps.t, r: ps.r, x: Math.round(Math.cos(ang) * rad), y: Math.round(Math.sin(ang) * rad * 0.55), z: Math.round(z), o: o.toFixed(2), b: b.toFixed(1), bg: tones[i % tones.length] };
     });
 
-    const glassOp = clamp((s - 250) / 350);
+    const glassOp = clamp((s - 820) / 380);
     const glassUp = !shatter && !broken;
     const locked = glassOp >= 1 && glassUp;
     const tap = (e) => {
@@ -1399,6 +1403,8 @@ class Component extends DCLogic {
       FEAT.push({ t: ad.t, r: ad.r, k: ad.d, id: ad.id, img: ad.img });
       const yt = YTV[i]; FEAT.push({ t: yt.t, r: yt.r, k: 'YouTube', id: yt.id, img: yt.img });
     });
+    const filmF = OTHER_PROJECTS.find((x) => x.id === 'film:la-guerison');
+    if (filmF) FEAT.splice(2, 0, { t: filmF.t + ' – Bande-annonce', r: filmF.b + ' · ' + filmF.r, k: 'Cinéma', id: filmF.id, img: filmF.img });
     const skipAd = byId('1084980061');
     if (skipAd) FEAT.push({ t: skipAd.t, r: skipAd.r, k: skipAd.d, id: skipAd.id, img: skipAd.img });
     const footStart = tvTop + H * 2.5;
@@ -1431,7 +1437,7 @@ class Component extends DCLogic {
     const views = totalViews();
     const vs = views.toLocaleString('fr-FR').replace(/\s/g, ' ');
     const liveDigits = vs.split('').map((ch) => ch === ' ' ? { c: '', w: 8, bg: 'transparent' } : { c: ch, w: 30, bg: '#1c1c1f' });
-    const playIt = (tt, rr, kk, id, im) => { const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
+    const playIt = (tt, rr, kk, id, im) => { if (id && String(id).startsWith('film:')) { this.openFilm(true); return; } const ap = APPS.find((a) => a.k === kk) || APPS[0]; this.setState({ play: { t: tt, r: rr, k: kk, c: ap.c, t0: this.state.t, pt: 0, id: id || null, img: im || (id && THUMB[id]) || '' }, paused: !id }); };
     const qq = (st.q || '').trim().toLowerCase();
     const pool = YTV.map((x) => ({ t: x.t, r: x.r, k: 'YouTube', id: x.id, img: x.img })).concat(OTHER_PROJECTS.map((x) => ({ t: x.t, r: x.r, k: x.d, id: x.id, img: x.img }))).concat(items.filter((it) => it.d !== 'YouTube' && APPS.some((a) => a.k === it.d) && !OTHER_PROJECTS.some((o) => o.d === it.d) && !FEAT.some((f) => f.t === it.t)).map((it) => ({ t: it.t, r: it.r, k: it.d })));
     const results = (qq ? pool.filter((x) => (x.t + ' ' + x.r + ' ' + x.k).toLowerCase().includes(qq)) : FEAT).slice(0, 10).map((x) => { const ap = APPS.find((a) => a.k === x.k) || APPS[0]; return { t: x.t, r: x.r, k: x.k, img: x.img || '', hasImg: !!x.img, bg: ap.c + 'aa', play: () => { this.setState({ search: false }); if (String(x.id || '').startsWith('film:')) return this.openFilm(true); playIt(x.t, x.r, x.k, x.id, x.img); } }; });
