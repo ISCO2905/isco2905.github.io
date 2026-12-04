@@ -12,6 +12,11 @@ body{margin:0;background:#070707}
 a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 .curT,.curT *{cursor:none!important}
 @keyframes recT{50%{opacity:.2}}
+:root{--vh:100vh}@supports (height:100dvh){:root{--vh:100dvh}}
+.rootT{height:var(--vh)}
+.fabT{bottom:18px}
+@media (max-width:760px){.fabT{bottom:calc(26px + env(safe-area-inset-bottom))}.logosT>div{gap:6px!important}.lgT{width:96px!important;height:56px!important}.lgT img{max-width:82px!important;max-height:38px!important}}
+.violetT{color:#e9c9ff;text-shadow:0 0 6px rgba(193,59,255,.75),0 0 18px rgba(193,59,255,.45),0 0 36px rgba(193,59,255,.25)}
 @keyframes neonT{0%,100%{opacity:1;text-shadow:0 0 6px #39ff6a,0 0 16px #39ff6a}50%{opacity:.45;text-shadow:0 0 2px #39ff6a}}.neonT{color:#5dff86;animation:neonT 1.6s ease-in-out infinite}
 .lgT img{transition:transform .25s}.lgT:hover img{transform:scale(1.08)}
 .pgT input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #2e2f35;background:#1b1c20;color:#fff;font:15px 'Inter',sans-serif;outline:none}.pgT input:focus{border-color:#c13bff}
@@ -41,16 +46,15 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 <style>.ytMount iframe,.ytFull iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="logos.js"></script>
 </head>
 <body>
 <div id="root"></div>
 <template id="tpl">
-<div class="curT" onMouseMove="{{onMove}}" onMouseOver="{{onOver}}" onMouseLeave="{{onLeave}}" style="position: relative; height: 100vh; overflow: hidden; background: #070707; color: #ededed; font-family: 'Geist Mono', ui-monospace, monospace">
+<div class="curT rootT" onMouseMove="{{onMove}}" onMouseOver="{{onOver}}" onMouseLeave="{{onLeave}}" style="position: relative; overflow: hidden; background: #070707; color: #ededed; font-family: 'Geist Mono', ui-monospace, monospace">
 <div class="scrollT" ref="{{setBox}}" onScroll="{{onScroll}}" style="height: 100%; overflow-y: {{ov}}; scrollbar-width: none">
 
   <div style="height: 2400px">
-    <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; transform: perspective(1100px) rotateX({{tiltA}}deg); transform-origin: 50% 100%; opacity: {{tiltO}}">
+    <div style="position: sticky; top: 0; height: var(--vh); overflow: hidden; transform: perspective(1100px) rotateX({{tiltA}}deg); transform-origin: 50% 100%; opacity: {{tiltO}}">
       <div style="position: absolute; inset: 0; perspective: 900px; filter: blur({{bgBlur}}px); opacity: {{bgOp}}">
         <div style="position: absolute; inset: 0; transform-style: preserve-3d">
           <sc-for list="{{posters}}" as="p" hint-placeholder-count="16">
@@ -134,7 +138,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 
   <sc-if value="{{broken}}" hint-placeholder-val="{{ false }}">
-    <section style="transform: perspective(1100px) rotateX({{tiltB}}deg); transform-origin: 50% 0%; height: 100vh; overflow: hidden; box-sizing: border-box; padding: clamp(72px, 12vh, 96px) clamp(16px, 4vw, 40px) clamp(40px, 8vh, 120px); display: flex; flex-direction: column; justify-content: center; max-width: 1280px; margin: 0 auto">
+    <section style="transform: perspective(1100px) rotateX({{tiltB}}deg); transform-origin: 50% 0%; height: var(--vh); overflow: hidden; box-sizing: border-box; padding: clamp(72px, 12vh, 96px) clamp(16px, 4vw, 40px) clamp(40px, 8vh, 120px); display: flex; flex-direction: column; justify-content: center; max-width: 1280px; margin: 0 auto">
       <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9a9a; margin-bottom: 40px">Au compteur</div>
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px)">
         <sc-for list="{{stats}}" as="st" hint-placeholder-count="3">
@@ -150,15 +154,15 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <div class="rowT logosT" ref="{{setLogos}}" onMouseMove="{{logoMove}}" onMouseLeave="{{logoLeave}}" onMouseEnter="{{logoEnter}}" style="flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 18px 0; user-select: none">
         <div style="display: inline-flex; gap: 20px">
           <sc-for list="{{logos}}" as="lg" hint-placeholder-count="20">
-            <span class="lgT" title="{{lg.n}}" style="flex: none; width: 150px; height: 72px; display: flex; align-items: center; justify-content: center"><sc-if value="{{lg.has}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: 120px; max-height: {{lg.h}}px; object-fit: contain; display: block; border-radius: {{lg.rad}}; filter: drop-shadow(0 0 12px rgba(255,255,255,0.18)) drop-shadow(0 4px 10px rgba(0,0,0,0.6))"></sc-if></span>
+            <span class="lgT" title="{{lg.n}}" style="flex: none; width: 150px; height: 72px; display: flex; align-items: center; justify-content: center"><sc-if value="{{lg.has}}" hint-placeholder-val="{{ true }}"><img src="{{lg.img}}" alt="{{lg.n}}" style="max-width: 120px; max-height: {{lg.h}}px; object-fit: contain; display: block; border-radius: {{lg.rad}}; filter: {{lg.fx}} drop-shadow(0 0 12px rgba(255,255,255,0.18)) drop-shadow(0 4px 10px rgba(0,0,0,0.6))"></sc-if></span>
           </sc-for>
         </div>
       </div>
       </div>
     </section>
 
-    <div style="height: 350vh">
-      <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; background: #ebeae7">
+    <div style="height: calc(var(--vh) * 3.5)">
+      <div style="position: sticky; top: 0; height: var(--vh); overflow: hidden; background: #ebeae7">
         <div style="position: absolute; left: {{imgL}}px; top: {{imgT}}px; width: {{imgW}}px; height: {{imgH}}px; transform: translate({{camX}}px, {{camY}}px) scale({{camS}}); transform-origin: {{orgX}}px {{orgY}}px">
           <img src="salon.webp" alt="Salon blanc minimaliste avec un grand écran mural et des trophées" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
           <div style="position: absolute; left: 30.641%; top: 13.299%; width: 42.170%; height: 35.052%; background: #050608"></div>
@@ -320,7 +324,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 
     <footer style="background: #0a0a0a; border-top: 1px solid #222; padding: 72px 40px 40px">
       <div style="max-width: 1280px; margin: 0 auto">
-        <a href="{{mailto}}" style="display: inline-flex; align-items: center; gap: 16px; font-family: 'Anton', sans-serif; font-size: clamp(44px, 7vw, 96px); line-height: 1; text-transform: uppercase; color: #ffffff">Travaillons ensemble <span style="color: #ff2d2d">↗</span></a>
+        <a href="{{mailto}}" style="display: inline-flex; align-items: center; gap: 16px; font-family: 'Anton', sans-serif; font-size: clamp(44px, 7vw, 96px); line-height: 1; text-transform: uppercase" class="violetT">Travaillons ensemble</a>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 56px; font-size: 13px; line-height: 2; color: #b5b5b5">
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Navigation</div><a href="#" onClick="{{openProj}}">Projets</a><br><a href="#" onClick="{{openAbout}}">À propos</a><br><a href="#" onClick="{{openContact}}">Contact</a></div>
           <div><div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6f6f6f; margin-bottom: 8px">Contact</div><a href="mailto:{{email}}">{{email}}</a><br><a href="tel:{{telIntl}}">{{telShow}}</a><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Paris" target="_blank" rel="noopener">Paris</a></div>
@@ -359,8 +363,8 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 </sc-if>
 
-<button type="button" onClick="{{toTop}}" aria-label="Remonter en haut de page" style="position: absolute; left: 18px; bottom: 18px; z-index: 60; width: 50px; height: 50px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
-<button type="button" onClick="{{openContact}}" aria-label="Me contacter" style="position: absolute; right: 18px; bottom: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 26%; border: 0; background: #30d158; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"></path></svg></button>
+<button type="button" onClick="{{toTop}}" aria-label="Remonter en haut de page" class="fabT" style="position: absolute; left: 18px; z-index: 60; width: 50px; height: 50px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></button>
+<button type="button" onClick="{{openContact}}" aria-label="Me contacter" class="fabT" style="position: absolute; right: 18px; z-index: 60; width: 56px; height: 56px; border-radius: 26%; border: 0; background: #30d158; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.45)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.6 4.2-2 1.3a11 11 0 0 0 5.8 5.8l1.3-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"></path></svg></button>
 
 <sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}">
   <div class="inT" style="position: absolute; inset: 0; z-index: 80; background: #000000; font-family: 'Inter', sans-serif; color: #ffffff">
@@ -546,6 +550,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
   </div>
 </sc-if>
 
+<sc-if value="{{block}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 75"></div></sc-if>
 <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 200; overflow: hidden">
   <sc-if value="{{hammer}}" hint-placeholder-val="{{ false }}">
     <div style="position: absolute; left: 0; top: 0; transform: translate({{hamX}}px, {{hamY}}px)">
@@ -735,6 +740,7 @@ const CV_URL = '';
 // Lien de prise de rendez-vous (Calendly, Google Agenda…) ; vide = demande de rendez-vous par e-mail
 // Adresse du script Google (Apps Script) qui inscrit les rendez-vous dans l'agenda ; vide = demande envoyée par e-mail
 const BOOKING_ENDPOINT = '';
+const LOGOS_VERSION = '2026-12-04b';
 const LOGOS = (() => {
   const U = 'https://upload.wikimedia.org/wikipedia/', S = 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/', A = 'https://unavatar.io/';
   const fav = (d) => 'https://favicone.com/' + d + '?s=256';
@@ -749,7 +755,7 @@ const LOGOS = (() => {
     { n: 'Kia', img: S + 'kia.svg', mode: 'white', h: 26 },
     { n: 'Kiprun', img: fav('kiprun.com'), mode: 'bg', h: 30 },
     { n: 'MACIF', img: U + 'fr/2/2a/Logo_Macif.svg', mode: 'keep', h: 50 },
-    { n: 'Skip', img: fav('skip.fr'), mode: 'keep', h: 46 },
+    { n: 'Skip', img: fav('skip.fr'), mode: 'keep', h: 50 },
     { n: 'IKKS', img: fav('ikks.com'), mode: 'bg', h: 22 },
     { n: 'Fitness Park', img: fav('fitnesspark.fr'), mode: 'bg', h: 40 },
     { n: 'Midas', img: U + 'commons/6/66/Midas_Logo.png', mode: 'keep', h: 42 },
@@ -759,7 +765,7 @@ const LOGOS = (() => {
     { n: 'FFB', img: U + 'fr/c/cb/Logo-fede-francaise-batiment.png', mode: 'bg', h: 36 },
     { n: 'RMC', img: U + 'commons/2/20/RMC_2025.svg', mode: 'keep', h: 34 },
     { n: 'Coca-Cola', img: S + 'cocacola.svg', mode: 'white', h: 34 },
-    { n: 'Orange', img: S + 'orange.svg', mode: 'white', h: 40 },
+    { n: 'Orange', img: 'https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg', mode: 'keep', h: 46 },
     { n: 'WWF', img: fav('wwf.fr'), mode: 'bg', h: 46 },
     { n: 'Roche', img: U + 'commons/f/f5/Hoffmann-La_Roche_logo.svg', mode: 'white', h: 34 },
     { n: 'Piscines Ibiza', img: fav('piscines-ibiza.com'), mode: 'keep', h: 46 }
@@ -799,6 +805,12 @@ function cutLogo(img, mode) {
 }
 function loadLogos(done) {
   const out = {};
+  if (!window.LOGO_DATA && !loadLogos.tried) {
+    loadLogos.tried = true;
+    const sc = document.createElement('script'); sc.src = 'logos.js?v=' + LOGOS_VERSION;
+    sc.onload = () => loadLogos(done); sc.onerror = () => loadLogos(done);
+    document.head.appendChild(sc); return;
+  }
   if (window.LOGO_DATA) { LOGOS.forEach((l) => { out[l.n] = window.LOGO_DATA[l.n] || ''; }); done(out); return; }
   let left = LOGOS.length;
   LOGOS.forEach((l) => {
@@ -810,32 +822,32 @@ function loadLogos(done) {
     i.src = l.img;
   });
 }
-// Vidéos HugoPosé produites par Isaac, classées par vues (relevé du 3 décembre 2026, 17 h 20)
+// Vidéos YouTube produites par Isaac, classées par vues (relevé du 4 décembre 2026, 14 h 22)
 const VIDEOS = [
-  { id: "C8ysBeg72Jg", v: 6086943, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
-  { id: "ZGwLEZptsLo", v: 3518348, t: "Le Siège d'Avion Qui Coûte 15 000€ (Première Air France)" },
-  { id: "hn2mCUPy4jg", v: 2961390, t: "J'ai Testé 10 Promesses De Publicités !" },
-  { id: "8FgqQ319LfA", v: 2524247, t: "Est-Il Possible De Renta Un Billet d’Avion De 1ère Classe ?" },
-  { id: "4tHTBw8zQJs", v: 2471957, t: "J’ai Enquêté Sur 10 Lieux Ouverts 24h/24" },
-  { id: "M3GUup5V1Zw", v: 2375055, t: "J'ai Arnaqué Un Serrurier « Arnaqueur »" },
-  { id: "fTDf6WoIvqI", v: 2266743, t: "J’ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
-  { id: "7xYBHMMJDEc", v: 2255935, t: "J'ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
-  { id: "c3CdBVVSKKg", v: 2243456, t: "J'ai Testé 30 Astuces De Rat !" },
-  { id: "a43RYL_dYKo", v: 2225931, t: "J'ai Acheté 25 Objets Bannis ! (ILLÉGAL)" },
-  { id: "tUSQV3_GTXM", v: 2118061, t: "Est-Il Possible De Renta Un Hôtel All Inclusive ?" },
-  { id: "xUEBuj27GMA", v: 2106400, t: "J’ai Testé 10 Lieux Notés 1 Étoile ★☆☆☆☆" },
-  { id: "1GHVXnZpZ2U", v: 2106336, t: "J’ai Enquêté Sur 30 Objets Générés Par IA !" },
-  { id: "IQh99dnpt1I", v: 2104714, t: "Le Jeu Du « Côte À Combien » (ft FastGoodCuisine & Flamby)" },
-  { id: "xqOVEGJHQOU", v: 2072235, t: "J'ai Acheté 30 Pubs TikTok ! (ARNAQUE OU PAS ?)" },
-  { id: "bEnN3h-5mWc", v: 1968743, t: "ARNAQUE OU PAS ? (J’ai Acheté 25 Pubs TikTok)" },
-  { id: "9vSxvlybJnQ", v: 1939941, t: "J'ai Testé 15 Promesses De Publicités !" },
-  { id: "CSU471M_GNE", v: 1709219, t: "J'ai Testé 15 Astuces Illégales Pour Gagner De l'Argent !" },
-  { id: "7DKX41789M4", v: 1428106, t: "J’ai Testé 30 Expériences TikTok ! (ARNAQUE OU PAS ?)" },
-  { id: "yXlRm-ztEc4", v: 1385735, t: "J’ai Testé Les 10 Pires Hôtels De France ★☆☆☆☆" },
-  { id: "fWkllJQMLHE", v: 1308173, t: "J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)" },
-  { id: "Shf06f_3PiQ", v: 1174703, t: "24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)" },
-  { id: "iPvdpnAYSxE", v: 851564, t: "4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)" },
-  { id: "UuckQ2IZ8-E", v: 802163, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" },
+  { id: "C8ysBeg72Jg", v: 6093233, t: "J’ai Arnaqué 10 Arnaqueurs À Paris !" },
+  { id: "ZGwLEZptsLo", v: 3523261, t: "Le Siège d'Avion Qui Coûte 15 000€ (Première Air France)" },
+  { id: "hn2mCUPy4jg", v: 2964605, t: "J'ai Testé 10 Promesses De Publicités !" },
+  { id: "8FgqQ319LfA", v: 2534430, t: "Est-Il Possible De Renta Un Billet d’Avion De 1ère Classe ?" },
+  { id: "4tHTBw8zQJs", v: 2475366, t: "J’ai Enquêté Sur 10 Lieux Ouverts 24h/24" },
+  { id: "M3GUup5V1Zw", v: 2377577, t: "J'ai Arnaqué Un Serrurier « Arnaqueur »" },
+  { id: "fTDf6WoIvqI", v: 2268931, t: "J’ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
+  { id: "7xYBHMMJDEc", v: 2258585, t: "J'ai Testé 30 Lifehacks TikTok ! (VRAI OU PAS ?)" },
+  { id: "c3CdBVVSKKg", v: 2248011, t: "J'ai Testé 30 Astuces De Rat !" },
+  { id: "a43RYL_dYKo", v: 2228192, t: "J'ai Acheté 25 Objets Bannis ! (ILLÉGAL)" },
+  { id: "tUSQV3_GTXM", v: 2120001, t: "Est-Il Possible De Renta Un Hôtel All Inclusive ?" },
+  { id: "xUEBuj27GMA", v: 2108716, t: "J’ai Testé 10 Lieux Notés 1 Étoile ★☆☆☆☆" },
+  { id: "1GHVXnZpZ2U", v: 2109748, t: "J’ai Enquêté Sur 30 Objets Générés Par IA !" },
+  { id: "IQh99dnpt1I", v: 2107676, t: "Le Jeu Du « Côte À Combien » (ft FastGoodCuisine & Flamby)" },
+  { id: "xqOVEGJHQOU", v: 2082531, t: "J'ai Acheté 30 Pubs TikTok ! (ARNAQUE OU PAS ?)" },
+  { id: "bEnN3h-5mWc", v: 1971020, t: "ARNAQUE OU PAS ? (J’ai Acheté 25 Pubs TikTok)" },
+  { id: "9vSxvlybJnQ", v: 1944532, t: "J'ai Testé 15 Promesses De Publicités !" },
+  { id: "CSU471M_GNE", v: 1711563, t: "J'ai Testé 15 Astuces Illégales Pour Gagner De l'Argent !" },
+  { id: "7DKX41789M4", v: 1440703, t: "J’ai Testé 30 Expériences TikTok ! (ARNAQUE OU PAS ?)" },
+  { id: "yXlRm-ztEc4", v: 1389479, t: "J’ai Testé Les 10 Pires Hôtels De France ★☆☆☆☆" },
+  { id: "fWkllJQMLHE", v: 1309249, t: "J’ai Acheté 20 Objets Pour Tricher À l’École ! (ILLÉGAL)" },
+  { id: "Shf06f_3PiQ", v: 1175724, t: "24h Pour Renta 10 000€ De Colis Perdus ! (feat Mentalow)" },
+  { id: "iPvdpnAYSxE", v: 853865, t: "4 Acteurs VS 1 Vrai Millionnaire (ft FastGoodCuisine, Tsuku & Cédric)" },
+  { id: "UuckQ2IZ8-E", v: 804128, t: "DEVINE SINON T'ACHÈTES ! (ft FastGoodCuisine)" },
   { id: "xkaUHVpokMA", v: 706794, t: "Reprenez le contrôle – avec Fabien Olicard", c: "MACIF" }
 ];
 const THUMB = {"1GHVXnZpZ2U": "https://i.ytimg.com/vi/1GHVXnZpZ2U/maxresdefault.jpg", "4tHTBw8zQJs": "https://i.ytimg.com/vi/4tHTBw8zQJs/maxresdefault.jpg", "7DKX41789M4": "https://i.ytimg.com/vi/7DKX41789M4/maxresdefault.jpg", "7xYBHMMJDEc": "https://i.ytimg.com/vi/7xYBHMMJDEc/maxresdefault.jpg", "8FgqQ319LfA": "https://i.ytimg.com/vi/8FgqQ319LfA/maxresdefault.jpg", "9vSxvlybJnQ": "https://i.ytimg.com/vi/9vSxvlybJnQ/maxresdefault.jpg", "C8ysBeg72Jg": "https://i.ytimg.com/vi/C8ysBeg72Jg/maxresdefault.jpg", "CSU471M_GNE": "https://i.ytimg.com/vi/CSU471M_GNE/maxresdefault.jpg", "IQh99dnpt1I": "https://i.ytimg.com/vi/IQh99dnpt1I/maxresdefault.jpg", "M3GUup5V1Zw": "https://i.ytimg.com/vi/M3GUup5V1Zw/maxresdefault.jpg", "Shf06f_3PiQ": "https://i.ytimg.com/vi/Shf06f_3PiQ/maxresdefault.jpg", "UuckQ2IZ8-E": "https://i.ytimg.com/vi/UuckQ2IZ8-E/maxresdefault.jpg", "ZGwLEZptsLo": "https://i.ytimg.com/vi/ZGwLEZptsLo/maxresdefault.jpg", "a43RYL_dYKo": "https://i.ytimg.com/vi/a43RYL_dYKo/maxresdefault.jpg", "bEnN3h-5mWc": "https://i.ytimg.com/vi/bEnN3h-5mWc/maxresdefault.jpg", "c3CdBVVSKKg": "https://i.ytimg.com/vi/c3CdBVVSKKg/maxresdefault.jpg", "fTDf6WoIvqI": "https://i.ytimg.com/vi/fTDf6WoIvqI/maxresdefault.jpg", "fWkllJQMLHE": "https://i.ytimg.com/vi/fWkllJQMLHE/maxresdefault.jpg", "hn2mCUPy4jg": "https://i.ytimg.com/vi/hn2mCUPy4jg/maxresdefault.jpg", "iPvdpnAYSxE": "https://i.ytimg.com/vi/iPvdpnAYSxE/maxresdefault.jpg", "tUSQV3_GTXM": "https://i.ytimg.com/vi/tUSQV3_GTXM/maxresdefault.jpg", "xUEBuj27GMA": "https://i.ytimg.com/vi/xUEBuj27GMA/maxresdefault.jpg", "xqOVEGJHQOU": "https://i.ytimg.com/vi/xqOVEGJHQOU/maxresdefault.jpg", "yXlRm-ztEc4": "https://i.ytimg.com/vi/yXlRm-ztEc4/maxresdefault.jpg", "xkaUHVpokMA": "https://i.ytimg.com/vi/xkaUHVpokMA/maxresdefault.jpg"};
@@ -857,7 +869,7 @@ const OTHER_PROJECTS = [
   { t: "Maeva.com – Les Vacances de Nico", b: "Maeva.com", r: "Maeva.com · 2024", d: 'Publicité', id: 'vimeo:1034506518', img: VIMG('1955837134-c169cc1e0d30a46d06534a51da1425b7c3446cd4145b42c55f087756dcf39efd') },
   { t: "Lamborghini – Version longue", b: "Lamborghini", r: "Lamborghini · 2024", d: 'Publicité', id: 'vimeo:1006190153', img: VIMG('1922875950-781c601011130752fa86f3475d0daa87af5cb889744947e791b3574335ed9b73') },
   { t: "Bentley Bentayga × Arnaud Zannier", b: "Bentley", r: "Bentley · 2024", d: 'Publicité', id: 'vimeo:899838076', img: VIMG('1777702726-27a53e6b30b1bb0953cd9ff12f86e04d0dff7167e087ca5fe108788a4f3bde29'), home: true },
-  { t: "Quick – TrueView", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
+  { t: "Quick – TrueView Tony Parker", b: "Quick", r: "Quick · 2024", d: 'Publicité', id: 'vimeo:976612748', img: VIMG('1891221983-76f4086ae6f05cab592a1d47ce1d4a47bcd30a5a7f51521a7cec5c5fda9e502e') },
   { t: "Nespresso – Films 1 & 2", b: "Nespresso", r: "Nespresso · 2024", d: 'Publicité', id: 'vimeo:1020135479', img: VIMG('1938647787-2c3cf70b7bb1c55ede2ab9fb468d056e330aab00179fe3e50c16de75b9c8ddea') },
   { t: "Midas", b: "Midas", r: "Midas · 2024", d: 'Publicité', id: 'vimeo:941906280', img: VIMG('1938314919-77bf0f2ce6da2f9a04459267db827b56abe4899910bd31078e48f3e28367ff0a') },
   { t: "Sherpas", b: "Sherpas", r: "Sherpas · 2024", d: 'Publicité', id: 'vimeo:923380051', img: VIMG('1815395392-fe29b214795a0f9591e4a0991159daa3080b315bdf43a910cec9c1a862b7a1b6') },
@@ -885,13 +897,21 @@ const OTHER_PROJECTS = [
 ];
 const PROJECT_COUNT = VIDEOS.length + OTHER_PROJECTS.length;
 const BRAND_COUNT = new Set(OTHER_PROJECTS.map((x) => x.b).concat(VIDEOS.map((x) => x.c || 'HugoPosé'))).size;
-const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0);
-const VIEWS_AT = Date.UTC(2026, 11, 3, 16, 20);
+// Lectures Vimeo de chaque film (relevé du 4 décembre 2026) : à mettre à jour à chaque ajout
+const VIMEO_PLAYS = {"677664278": 1530, "812098753": 1425, "885297373": 64, "889852696": 106, "891055098": 46, "899838076": 100, "905976406": 44, "910788187": 3, "910821161": 212, "923380051": 1061, "941906280": 183, "946340353": 1127, "946356430": 446, "948774567": 53, "976612748": 66, "993685420": 731, "1006190153": 100, "1009908082": 88, "1013127135": 2648, "1020135479": 10, "1020630718": 63, "1024739931": 57, "1034506518": 21, "1036021078": 2163, "1036360138": 0, "1044909975": 12, "1063197371": 82, "1065514315": 1482, "1072188737": 11, "1084980061": 1800, "1097535629": 5979, "1101528826": 11, "1154358587": 703, "1156490896": 306, "1158413409": 3012, "1161117123": 22, "1189776018": 38, "1197374485": 138, "1205447716": 1, "1233443770": 0};
+// Le compteur se recalcule tout seul à partir des listes : chaque vidéo ajoutée compte dans les projets, les vues et les marques
+const VIEWS_BASE = VIDEOS.reduce((a, x) => a + x.v, 0) + OTHER_PROJECTS.reduce((a, x) => a + (VIMEO_PLAYS[x.id.replace('vimeo:', '')] || 0), 0);
+const VIEWS_AT = Date.UTC(2026, 11, 4, 13, 22);
 // Croissance estimée tant que le site n'est pas relié à l'API YouTube
 const VIEWS_PER_SEC = 2;
 const totalViews = () => Math.floor(VIEWS_BASE + Math.max(0, (Date.now() - VIEWS_AT) / 1000) * VIEWS_PER_SEC);
 const fmtM = (n) => (n / 1e6).toFixed(1).replace('.', ',') + ' M';
 const YTV_X = () => OTHER_PROJECTS.filter((x) => x.d === 'YouTube');
+// Ordre d'affichage YouTube : les 4 plus vues, puis MACIF et Skip Comedy Show en 5e et 6e position
+const YT_LIST = () => { const base = YTV.filter((x) => x.id !== 'xkaUHVpokMA').map((x) => ({ ...x, rank: null })); const mac = YTV.filter((x) => x.id === 'xkaUHVpokMA').map((x) => ({ ...x, rank: null })); return base.slice(0, 4).concat(mac, YTV_X(), base.slice(4)); };
+// Ordre d'affichage des publicités (les films non listés suivent dans leur ordre d'ajout)
+const PUB_ORDER = ['1097535629', '1065514315', '1024739931', '677664278', '1036021078', '976612748', '1013127135', '1020630718', '993685420', '946356430', '1084980061', '948774567', '946340353', '1044909975', '1072188737', '1006190153', '1020135479', '899838076', '1034506518'];
+const sortPub = (list) => list.slice().sort((a, b) => { const ia = PUB_ORDER.indexOf(a.id.replace('vimeo:', '')), ib = PUB_ORDER.indexOf(b.id.replace('vimeo:', '')); return (ia < 0 ? 999 + list.indexOf(a) : ia) - (ib < 0 ? 999 + list.indexOf(b) : ib); });
 const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: (x.c || 'HugoPosé') + ' · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
 class Component extends DCLogic {
   constructor(props) {
@@ -1045,7 +1065,8 @@ class Component extends DCLogic {
       this.setState({ c: n, taps: (this.state.taps || []).concat([{ x: tx, y: ty }]) });
       if (n === 3) {
         this.panning = true;
-        this.setState({ shatter: true });
+        this.setState({ shatter: true, block: true });
+        clearTimeout(this.tBlock); this.tBlock = setTimeout(() => this.setState({ block: false }), 2900);
         this.t1 = setTimeout(() => this.setState({ broken: true }, () => requestAnimationFrame(() => requestAnimationFrame(() => this.panTo(2400, 1600)))), 800);
       }
     };
@@ -1138,7 +1159,7 @@ class Component extends DCLogic {
     const tvOpen = broken && p > 0.97;
     const domains = APPS.filter((a) => a.domain);
     const foc = APPS[st.focus] || APPS[0];
-    const projFor = (k, n) => OTHER_PROJECTS.some((it) => it.d === k) ? OTHER_PROJECTS.filter((it) => it.d === k) : items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
+    const projFor = (k, n) => OTHER_PROJECTS.some((it) => it.d === k) ? (k === 'Publicité' ? sortPub(OTHER_PROJECTS.filter((it) => it.d === k)) : OTHER_PROJECTS.filter((it) => it.d === k)) : items.filter((it) => it.d === k).concat([{ t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }, { t: '[Projet]', r: '[Client]' }]).slice(0, n);
     const focList = foc.k === 'YouTube' ? YTV.slice(0, 5) : (foc.domain ? projFor(foc.k, 5) : []);
     const openApp = (i) => {
       if (APPS[i].k === 'À propos') return this.setState({ page: 'about', contact: false });
@@ -1152,7 +1173,7 @@ class Component extends DCLogic {
       return { k: a.k, d: ICONS[a.ic], fill: a.fill, tile: on ? a.c : '#1c1d22', ink: on ? a.ink : '#e8e8ea', w: 150, sc: on ? 1.08 : 1, sh: on ? '0 0 0 3px #ffffff, 0 14px 30px rgba(0,0,0,0.5)' : 'none', focus: () => { if (this.state.focus !== i) this.setState({ focus: i }); }, open: () => openApp(i) };
     });
     const cur = st.app != null ? APPS[st.app] : foc;
-    const curList = cur.k === 'YouTube' ? YTV.concat(YTV_X()) : (cur.domain ? projFor(cur.k, 99) : []);
+    const curList = cur.k === 'YouTube' ? YT_LIST() : (cur.domain ? projFor(cur.k, 99) : []);
     const quick = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: !a.domain ? () => openApp(i) : () => { this.panTo(tvTop + H * 2, 1400); clearTimeout(this.t2); this.t2 = setTimeout(() => openApp(i), 1450); } }));
     const resetTv = () => { clearTimeout(this.t2); clearTimeout(this.t3); this.setState({ app: null, play: null, paused: false, search: false, wifi: false, splash: false }); };
     const telIntl = CONTACT_PHONE_INTL;
@@ -1213,10 +1234,13 @@ class Component extends DCLogic {
     });
     const skipAd = byId('1084980061');
     if (skipAd) FEAT.push({ t: skipAd.t, r: skipAd.r, k: skipAd.d, id: skipAd.id, img: skipAd.img });
-    const mOn = W < 760 && broken && p > 0.55 && !st.mDismiss;
+    const footStart = tvTop + H * 2.5;
+    const mOn = W < 760 && broken && s > tvTop - H * 0.45 && s < footStart - 4 && !st.mDismiss;
+    if (mOn && !this.mWasOn) this.mFrom = s > tvTop + H * 1.2 ? 'below' : 'above';
+    this.mWasOn = mOn;
     const mApps = APPS.map((a, i) => ({ k: a.k, c: a.c, ink: a.ink, fill: a.fill, d: ICONS[a.ic], open: () => (a.domain ? this.setState({ mApp: a.k }) : openApp(i)) }));
     const mCur = APPS.find((a) => a.k === st.mApp);
-    const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YTV.concat(YTV_X()) : projFor(mCur.k, 99));
+    const mRaw = !mCur ? [] : (mCur.k === 'YouTube' ? YT_LIST() : projFor(mCur.k, 99));
     const mList = mRaw.map((g, i) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r || (g.id ? '' : 'Bientôt'), img: g.img || '', hasImg: !!g.img, bg: i % 2 ? '#1c1d22' : (mCur ? mCur.c + '66' : '#222'), play: () => { if (g.id) this.openFull(g); } }));
     const mwN = FEAT.length;
     const mwBase = st.mwBase || 0, mwT0 = st.mwT0 != null ? st.mwT0 : 0;
@@ -1224,7 +1248,7 @@ class Component extends DCLogic {
     const mw = FEAT.map((f) => { const ap = APPS.find((a) => a.k === f.k) || APPS[0]; return { t: f.t, k: f.k, c: ap.c, img: f.img || '', play: () => this.openFull(f) }; });
     const mwDots = FEAT.map((_, i) => ({ w: i === mwI ? 16 : 5, bg: i === mwI ? '#ffffff' : 'rgba(255,255,255,0.45)' }));
     const projSections = APPS.filter((a) => a.domain).map((a) => {
-      const raw = a.k === 'YouTube' ? YTV.concat(YTV_X()) : OTHER_PROJECTS.filter((x) => x.d === a.k);
+      const raw = a.k === 'YouTube' ? YT_LIST() : projFor(a.k, 99);
       return { k: a.k, c: a.c, n: String(raw.length), list: raw.map((g) => ({ t: (g.rank ? '#' + g.rank + ' · ' : '') + g.t, r: g.r, img: g.img || '', play: () => this.openFull(g) })) };
     }).filter((x) => x.list.length > 0);
     const featIdx = st.feat != null ? st.feat : Math.floor(t / 6) % FEAT.length;
@@ -1252,7 +1276,7 @@ class Component extends DCLogic {
 
     return {
       posters, shards, stats, apps, quick,
-      onScroll: (e) => { const el = e.currentTarget; this.box = el; const up = { s: el.scrollTop, W: el.clientWidth || 1280, H: el.clientHeight || 800 }; if (this.state.mDismiss && el.scrollTop < 2400 + (el.clientHeight || 800)) up.mDismiss = false; this.setState(up); },
+      onScroll: (e) => { const el = e.currentTarget; this.box = el; const up = { s: el.scrollTop, W: el.clientWidth || 1280, H: el.clientHeight || 800 }; const hh = el.clientHeight || 800, tt = 2400 + hh; if (this.state.mDismiss && (el.scrollTop <= tt - hh * 0.45 || el.scrollTop >= tt + hh * 2.5 - 4)) up.mDismiss = false; this.setState(up); },
       setBox: (el) => { this.box = el; },
       onMove: (e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -1308,8 +1332,8 @@ class Component extends DCLogic {
       mwStart: (e) => { this.mwTx = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
       mwEnd: (e) => { const x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null; if (x == null || this.mwTx == null) return; const dx = x - this.mwTx; if (Math.abs(dx) > 40) this.setState({ mwBase: (mwI + (dx < 0 ? 1 : -1) + mwN) % mwN, mwT0: this.state.t }); },
       mBack: () => this.setState({ mApp: null }),
-      mClose: () => this.setState({ mDismiss: true, mApp: null }),
-      bookOpen: !!st.book, closeBook: () => this.setState({ book: false }),
+      mClose: () => { const box = this.box || document.querySelector('.scrollT'); this.setState({ mDismiss: true, mApp: null }, () => { if (box) box.scrollTop = this.mFrom === 'below' ? tvTop - H : box.scrollHeight - box.clientHeight; }); },
+      bookOpen: !!st.book, closeBook: () => this.setState({ book: false }), block: !!st.block,
       bkForm: !st.bkSent, bkDone: !!st.bkSent,
       bkDoneMsg: BOOKING_ENDPOINT ? "C'est noté pour " + (st.bkSent || '') + '. Vous allez recevoir une invitation par e-mail.' : 'Votre e-mail de demande pour ' + (st.bkSent || '') + " est prêt : il ne reste qu'à l'envoyer.",
       bkDays: bkDaysRaw.map((d, i) => ({ w: DOW[d.getDay()], n: String(d.getDate()), m: MON[d.getMonth()], bg: i === bkDayI ? '#c13bff' : '#1b1c20', bd: i === bkDayI ? '#c13bff' : '#2e2f35', pick: () => this.setState({ bkDay: i, bkSlot: null, bkErr: '' }) })),
@@ -1325,10 +1349,10 @@ class Component extends DCLogic {
       irisPts: iv.join(' '), bladeD: bl.join(''),
       hammer: glassOp > 0.3 && glassUp && st.inside, hamX: (st.mx - 8).toFixed(1), hamY: (st.my - 8).toFixed(1), hitClass: c === 0 ? '' : (c % 2 ? 'hitA' : 'hitB'),
       lensOp: st.inside && !(glassOp > 0.3 && glassUp) ? '1' : '0',
-      logos: LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n]).concat(LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n])).map((l) => ({ n: l.n, img: (st.logoSrc && st.logoSrc[l.n]) || '', has: !!(st.logoSrc && st.logoSrc[l.n]), h: l.h || 40, rad: l.round ? '50%' : '0' })),
+      logos: LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n]).concat(LOGOS.filter((l) => !st.logoSrc || st.logoSrc[l.n])).map((l) => ({ n: l.n, img: (st.logoSrc && st.logoSrc[l.n]) || '', has: !!(st.logoSrc && st.logoSrc[l.n]), h: l.h || 40, rad: l.round ? '50%' : '0', fx: window.LOGO_FX && window.LOGO_FX[l.n] === 'white' ? 'brightness(0) invert(1)' : '' })),
       setLogos: (el) => { this.logosEl = el; },
-      logoEnter: (e) => { this.logoHold = true; this.logosEl = e.currentTarget; },
-      logoMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
+      logoEnter: (e) => { if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; this.logoHold = true; this.logosEl = e.currentTarget; },
+      logoMove: (e) => { if (!this.logoHold) return; const r = e.currentTarget.getBoundingClientRect(); this.logoDir = ((e.clientX - r.left) / r.width) * 2 - 1; },
       logoLeave: () => { this.logoHold = false; this.logoDir = 0; },
       showPlay: !!st.play, plFake: !(st.play && st.play.id), plShowBig: !!(st.play && st.paused), plImg: st.play && st.play.img ? st.play.img : '', plHasImg: !!(st.play && st.play.img), plHasUrl: !!(st.play && st.play.id), plUrl: st.play && st.play.id ? 'https://www.youtube.com/watch?v=' + st.play.id : '#',
       plT: st.play ? st.play.t : '', plR: st.play ? st.play.r : '', plK: st.play ? st.play.k : '',
