@@ -20,13 +20,11 @@
 .abBtns{display:flex;flex-direction:column;gap:12px;min-width:min(100%,300px)}
 .abBtn{display:flex;align-items:center;justify-content:center;gap:12px;padding:18px 34px;border-radius:12px;font-weight:700;font-size:18px;transition:transform .2s ease,filter .2s ease}
 .abBtn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.abBox{box-sizing:border-box;background:#f3ede1;color:#2b2722;border-radius:14px;padding:clamp(20px,3vh,32px) clamp(18px,2vw,30px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:clamp(12.5px,1.78vh,15.5px);line-height:1.5}
-.abC{padding:0 clamp(14px,1.5vw,24px)}
-.abC+.abC{border-left:1px solid #d9cdb9}
-.abBox p{margin:0 0 1em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.abBox p:last-child{margin-bottom:0}
-@media (max-width:1050px){.abBox{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.abC:nth-child(3){border-left:0}}
-@media (max-width:640px){.abBox{grid-template-columns:1fr}.abC{padding:0}.abC+.abC{border-left:0;border-top:1px solid #d9cdb9;padding-top:18px}.abBtns{width:100%}.abBtn{padding:15px 20px;font-size:16px}}
+.abBox{box-sizing:border-box;background:#f3ede1;color:#2b2722;border-radius:14px;padding:clamp(20px,3vh,32px) clamp(20px,2.4vw,34px);column-count:4;column-fill:balance;column-gap:clamp(24px,2.6vw,40px);column-rule:1px solid #d9cdb9;font-size:clamp(12.5px,2.05vh,16.5px);line-height:1.55}
+.abBox p{margin:0;orphans:1;widows:1;text-indent:1.6em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.abBox p:first-child{text-indent:0}
+@media (max-width:1050px){.abBox{column-count:2}}
+@media (max-width:640px){.abBox{column-count:1}.abBtns{width:100%}.abBtn{padding:15px 20px;font-size:16px}}
 @keyframes zHint{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}.zHint{animation:zHint 1.6s ease-in-out infinite}
 
 body{margin:0;background:#070707}
@@ -553,10 +551,11 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
         </div>
       </div>
       <div class="abBox">
-        <div class="abC"><p>Une idée ne vaut que si elle arrive à l'écran. Mon métier, c'est de l'y amener. Pub, brand content, film, série, YouTube : chacun de ces chiffres, c'est une idée que j'ai menée jusqu'à l'écran.</p><p>Chez Raise Up Film, j'ai produit des docs de marque, des brand TV shows et des pubs TV et digitales qui réunissaient marques et grands noms : Quick avec Soprano et Tony Parker, Reebok avec JUL, SKIP avec Antoine Dupont et Anthony Jelonch, Nespresso avec Stan Wawrinka, mais aussi Lamborghini et Bentley. À chaque fois, il fallait tenir l'exigence d'une marque, les contraintes d'un talent et l'ambition d'une idée, sur des plateaux qui pouvaient dépasser 200 personnes.</p></div>
-        <div class="abC"><p>Avec Carrara Films, j'ai porté le film <i>La Guérison</i>, avec Almodóvar comme inspiration. Ludovic Bernard, réalisateur de <i>Lupin</i>, nous a accompagnés à l'écriture du scénario. Le cadrage, la lumière, la décoration, le texte : tout était pensé au millimètre. J'étais le chef d'orchestre de l'ensemble, de l'idée de départ jusqu'à l'œuvre aboutie. C'est ce chemin qui me fait vibrer.</p></div>
-        <div class="abC"><p>Depuis un an, je produis les vidéos d'HugoPosé, une chaîne de plus de 5 millions d'abonnés qui fait environ 2 millions de vues par vidéo. Je suis au cœur de la réflexion sur les concepts, les titres et les miniatures. Et surtout, je travaille les scripts, le vrai scénario d'une vidéo YouTube. C'est là que tout se joue : le hook qui accroche, le fil rouge qui tient le viewer, le foreshadowing qui lui donne envie de rester, le rythme qui le divertit jusqu'à la dernière seconde. Le budget sert l'idée, jamais l'inverse.</p></div>
-        <div class="abC"><p>Sur un tournage YouTube, j'amène l'exigence d'image et la rigueur d'un plateau pub. Sur un plateau pub, j'amène l'instinct de ce qui fait vraiment regarder une vidéo. Aujourd'hui, je veux des défis à la hauteur de cette exigence.</p></div>
+        <p>Une idée ne vaut que si elle arrive à l'écran. Mon métier, c'est de l'y amener. Pub, brand content, film, série, YouTube : chacun de ces chiffres, c'est une idée que j'ai menée jusqu'à l'écran.</p>
+        <p>Chez Raise Up Film, j'ai produit des docs de marque, des brand TV shows et des pubs TV et digitales qui réunissaient marques et grands noms : Quick avec Soprano et Tony Parker, Reebok avec JUL, SKIP avec Antoine Dupont et Anthony Jelonch, Nespresso avec Stan Wawrinka, mais aussi Lamborghini et Bentley. À chaque fois, il fallait tenir l'exigence d'une marque, les contraintes d'un talent et l'ambition d'une idée, sur des plateaux qui pouvaient dépasser 200 personnes.</p>
+        <p>Avec Carrara Films, j'ai porté le film <i>La Guérison</i>, avec Almodóvar comme inspiration. Ludovic Bernard, réalisateur de <i>Lupin</i>, nous a accompagnés à l'écriture du scénario. Le cadrage, la lumière, la décoration, le texte : tout était pensé au millimètre. J'étais le chef d'orchestre de l'ensemble, de l'idée de départ jusqu'à l'œuvre aboutie. C'est ce chemin qui me fait vibrer.</p>
+        <p>Depuis un an, je produis les vidéos d'HugoPosé, une chaîne de plus de 5 millions d'abonnés qui fait environ 2 millions de vues par vidéo. Je suis au cœur de la réflexion sur les concepts, les titres et les miniatures. Et surtout, je travaille les scripts, le vrai scénario d'une vidéo YouTube. C'est là que tout se joue : le hook qui accroche, le fil rouge qui tient le viewer, le foreshadowing qui lui donne envie de rester, le rythme qui le divertit jusqu'à la dernière seconde. Le budget sert l'idée, jamais l'inverse.</p>
+        <p>Sur un tournage YouTube, j'amène l'exigence d'image et la rigueur d'un plateau pub. Sur un plateau pub, j'amène l'instinct de ce qui fait vraiment regarder une vidéo. Aujourd'hui, je veux des défis à la hauteur de cette exigence.</p>
       </div>
     </div>
   </div>
@@ -1688,6 +1687,23 @@ class Component extends DCLogic {
 }
 
 DCLogic.mount(Component, document.getElementById('tpl'), document.getElementById('root'), { nameFont: 'Instrument Serif', speed: 1 });
+</script>
+<script>
+(function(){
+  var lastKey='';
+  function gap(b){var ps=b.querySelectorAll('p');var lp=ps[ps.length-1];var r=document.createRange();r.selectNodeContents(lp);var rs=r.getClientRects();var bottom=rs[rs.length-1].bottom;var cs=getComputedStyle(b);var inner=b.getBoundingClientRect().bottom-parseFloat(cs.paddingBottom);var lh=parseFloat(cs.lineHeight)||20;return {g:inner-bottom,lh:lh};}
+  function fit(){
+    var b=document.querySelector('.abBox');if(!b)return;
+    var key=b.clientWidth+'x'+window.innerHeight;if(key===lastKey)return;lastKey=key;
+    b.style.letterSpacing='';b.style.wordSpacing='';
+    if(getComputedStyle(b).columnCount==='1')return;
+    var best={v:0,g:gap(b).g},lh=gap(b).lh;
+    if(best.g<lh*0.9)return;
+    for(var v=-0.25;v<=0.45;v+=0.02){b.style.letterSpacing=v.toFixed(2)+'px';var m=gap(b);var cols=b.scrollWidth<=b.clientWidth+2;if(cols&&m.g>=-1&&m.g<best.g){best={v:v,g:m.g};}}
+    b.style.letterSpacing=best.v.toFixed(2)+'px';
+  }
+  setInterval(fit,400);window.addEventListener('resize',function(){lastKey='';});
+})();
 </script>
 </body>
 </html>
