@@ -22,6 +22,7 @@
 .abQ{margin:24px 0;padding:16px 0 16px 18px;border-left:3px solid #c0392b;font-family:'Instrument Serif',serif;font-size:clamp(21px,2vw,26px);line-height:1.25;color:#111}
 .abArt p.abEnd{font-weight:600;color:#111;text-align:left;margin-top:6px}
 @media (min-width:1000px){.abLeft{position:sticky;top:90px}}
+@keyframes zHint{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}.zHint{animation:zHint 1.6s ease-in-out infinite}
 .abSign{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;text-align:right;color:#4a433b}
 
 body{margin:0;background:#070707}
@@ -368,6 +369,11 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 </div>
 
 <button type="button" onClick="{{goHome}}" aria-label="Retour à l'accueil" style="position: absolute; left: 18px; top: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3a3a3a; background: #0d0d0d; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h5v-6h4v6h5V10"></path></svg></button>
+<div aria-hidden="true" style="position: absolute; right: clamp(18px, 3vw, 40px); top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; opacity: {{zoomHintOp}}; transition: opacity .5s ease; color: #ffffff; mix-blend-mode: difference">
+  <span style="writing-mode: vertical-rl; font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase">Scrollez pour zoomer</span>
+  <span style="width: 1px; height: 34px; background: currentColor; opacity: .5"></span>
+  <svg class="zHint" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+</div>
 <header style="position: absolute; top: 0; left: 0; right: 0; padding: 24px 32px 24px 84px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; opacity: {{chromeOp}}; pointer-events: none">
   <nav style="display: flex; gap: 28px; pointer-events: auto; mix-blend-mode: difference"><a href="#" onClick="{{openProj}}">Projets</a><a href="#" onClick="{{openAbout}}">À propos</a></nav>
   <a href="#" onClick="{{openContact}}" style="pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid #3a3a3a; background: #0d0d0d"><span class="recT" style="width: 10px; height: 10px; border-radius: 50%; background: #ff2d2d"></span>REC · Contact</a>
@@ -932,6 +938,7 @@ const LOGOS = (() => {
     { n: 'Skip', img: fav('skip.fr'), mode: 'keep', h: 50 },
     { n: 'IKKS', img: fav('ikks.com'), mode: 'bg', h: 22 },
     { n: 'Fitness Park', img: fav('fitnesspark.fr'), mode: 'bg', h: 40 },
+    { n: 'Reebok', img: fav('reebok.com'), mode: 'bg', h: 40 },
     { n: 'Midas', img: U + 'commons/6/66/Midas_Logo.png', mode: 'keep', h: 42 },
     { n: 'Maeva', img: fav('maeva.com'), mode: 'bg', h: 44 },
     { n: 'Sherpas', img: fav('sherpas.com'), mode: 'keep', h: 42 },
@@ -1045,6 +1052,7 @@ const OTHER_PROJECTS = [
   { t: "Quick – Making of Biopic Tony Parker", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1024739931', img: VIMG('1944146413-f1a43bc7955d8080bf5c50b2ce3ad31d41ee44816df84de7c63eb29342736ea1'), home: true },
   { t: "IKKS × Fabio Quartararo", b: "IKKS", r: "IKKS", d: 'Publicité TV', id: 'vimeo:677664278', img: VIMG('2169277948-d6221359ca7f2ce806ae0c5bebdd38427595c4a7d9175a0387f753b7eda54f75'), home: true },
   { t: "Fitness Park – La Chance", b: "Fitness Park", r: "Fitness Park", d: 'Publicité TV', id: 'vimeo:1036021078', img: VIMG('1957645340-a25ea8e1dd1b68c213dff047d8b6077c8bf46345c871cd5887ac277e7f73956a'), home: true },
+  { t: "Reebok × JUL", b: "Reebok", r: "Reebok", d: 'Publicité TV', id: '83LmWwvLPTM', img: 'https://i.ytimg.com/vi/83LmWwvLPTM/maxresdefault.jpg', home: true },
   { t: "Quick – Tony Parker Burger", b: "Quick", r: "Quick", d: 'Publicité TV', id: 'vimeo:1013127135', img: VIMG('1933287406-9942155fc42057533fa1d5d584dff44e6e9a11c79da4d24b8ad10e70a498155e'), home: true },
   { t: "Nespresso × Wawrinka", b: "Nespresso", r: "Nespresso", d: 'Publicité TV', id: 'vimeo:1020630718', img: VIMG('2169264792-49d49103dd2909c351501901a3fa8df3c92aa20b4c9de4e3958fdb790b2bf7bf'), home: true },
   { t: "Bentley – Bentayga Hybrid", b: "Bentley", r: "Bentley", d: 'Publicité TV', id: 'vimeo:993685420', img: VIMG('1909662501-4c06b94c0aa0ad357e2e88815681d64c5dc095aac431fe25ce842e6815c8e83a'), home: true },
@@ -1115,7 +1123,7 @@ const YTV_X = () => OTHER_PROJECTS.filter((x) => x.d === 'YouTube');
 // Ordre d'affichage YouTube : les 4 plus vues, puis MACIF et Skip Comedy Show en 5e et 6e position
 const YT_LIST = () => { const base = YTV.filter((x) => x.id !== 'xkaUHVpokMA' && x.id !== 'c39M7HwWvTw').map((x) => ({ ...x, rank: null })); const mac = YTV.filter((x) => x.id === 'xkaUHVpokMA').map((x) => ({ ...x, rank: null })); return base.slice(0, 4).concat(mac, YTV_X(), YTV.filter((x) => x.id === 'c39M7HwWvTw').map((x) => ({ ...x, rank: null })), base.slice(4)); };
 // Ordre d'affichage des publicités (les films non listés suivent dans leur ordre d'ajout)
-const PUB_ORDER = ['1097535629', '1065514315', '1024739931', '677664278', '1036021078', '976612748', '1013127135', '1020630718', '993685420', '946356430', '1084980061', '948774567', '946340353', '1044909975', '1072188737', '1006190153', '1020135479', '899838076', '1034506518'];
+const PUB_ORDER = ['1097535629', '1065514315', '1024739931', '677664278', '1036021078', '976612748', '1013127135', '1020630718', '83LmWwvLPTM', '993685420', '946356430', '1084980061', '948774567', '946340353', '1044909975', '1072188737', '1006190153', '1020135479', '899838076', '1034506518'];
 const sortPub = (list) => list.slice().sort((a, b) => { const ia = PUB_ORDER.indexOf(a.id.replace('vimeo:', '')), ib = PUB_ORDER.indexOf(b.id.replace('vimeo:', '')); return (ia < 0 ? 999 + list.indexOf(a) : ia) - (ib < 0 ? 999 + list.indexOf(b) : ib); });
 const YTV = VIDEOS.map((x, i) => ({ t: x.t, r: (x.c || 'HugoPosé') + ' · ' + fmtM(x.v) + ' vues', id: x.id, rank: i + 1, img: THUMB[x.id] }));
 class Component extends DCLogic {
@@ -1275,6 +1283,7 @@ class Component extends DCLogic {
     const speed = this.props.speed ?? 1;
 
     const HOMEP = OTHER_PROJECTS.filter((x) => x.home || x.id === 'vimeo:976612748').sort((a, b) => (b.id === 'vimeo:976612748') - (a.id === 'vimeo:976612748'));
+    { const ri = HOMEP.findIndex((x) => x.id === '83LmWwvLPTM'); if (ri >= 0) { const rb = HOMEP.splice(ri, 1)[0]; const fi = HOMEP.findIndex((x) => x.b === 'Fitness Park'); HOMEP.splice(fi >= 0 ? fi + 1 : HOMEP.length, 0, rb); } }
     const posterSrc = [];
     posterSrc.push({ t: '', r: '', v: FILM_ITEM, film: true });
     for (let i = 1, a = 0, y = 0; i < 24; i++) {
@@ -1286,6 +1295,7 @@ class Component extends DCLogic {
       if (qi > 0 && qi !== slot) { posterSrc[fi] = posterSrc[qi]; posterSrc[qi] = atSlot; posterSrc[slot] = film; }
       else { posterSrc[fi] = atSlot; posterSrc[slot] = film; } }
     { const ni = VIDEOS.findIndex((x) => x.id === 'c39M7HwWvTw'); if (ni >= 0) posterSrc[14] = { t: VIDEOS[ni].c || 'HugoPosé', r: fmtM(VIDEOS[ni].v) + ' vues', v: YTV[ni] }; }
+    { const fi = posterSrc.findIndex((x) => x.v && x.v.b === 'Fitness Park'), ri = posterSrc.findIndex((x) => x.v && x.v.id === '83LmWwvLPTM'); if (fi >= 0 && ri > fi + 1) { const tmp = posterSrc[fi + 1]; posterSrc[fi + 1] = posterSrc[ri]; posterSrc[ri] = tmp; } }
     const L = 3400, N = posterSrc.length;
     const travel = s * 1.6 + t * 60 * speed;
     const posters = posterSrc.map((ps0, i) => {
@@ -1483,6 +1493,7 @@ class Component extends DCLogic {
     });
     const filmF = OTHER_PROJECTS.find((x) => x.id === 'film:la-guerison');
     if (filmF) FEAT.splice(2, 0, { t: filmF.t + ' – Bande-annonce', r: filmF.b + ' · ' + filmF.r, k: 'Cinéma', id: filmF.id, img: filmF.img });
+    { const rbk = OTHER_PROJECTS.find((x) => x.id === '83LmWwvLPTM'); const si = FEAT.findIndex((x) => x.id === 'vimeo:1097535629'); if (rbk && si >= 0) FEAT.splice(si + 1, 0, { t: rbk.t, r: rbk.r, k: rbk.d, id: rbk.id, img: rbk.img }); }
     const skipAd = byId('1084980061');
     if (skipAd) FEAT.push({ t: skipAd.t, r: skipAd.r, k: skipAd.d, id: skipAd.id, img: skipAd.img });
     const footStart = tvTop + H * 2.5;
@@ -1619,6 +1630,7 @@ class Component extends DCLogic {
       bkSubmit: submitBook, bkBtn: st.bkSending ? 'Envoi…' : 'Confirmer le rendez-vous', bkErr: st.bkErr || '',
       bkNote: BOOKING_ENDPOINT ? 'Le rendez-vous est ajouté directement à mon agenda.' : "Votre demande m'est envoyée par e-mail.",
 
+      zoomHintOp: (W >= 760 && broken && !st.page) ? (Math.min(clamp((s - (tvTop - H * 0.55)) / (H * 0.3)), 1 - clamp((s - tvTop - H * 0.15) / (H * 0.35))) * 0.85).toFixed(2) : '0',
       chromeOp: (glassUp && glassOp > 0.5) || (broken && p > 0.5 && s < tvTop + H * 2.5 + 40) ? '0' : '1',
       showQuick: W >= 760 && broken && p > 0.5 && !mobFull && s < tvTop + H * 2.5 + 40,
       nameFamily: nf.f, nameStyle: nf.st, nameWeight: nf.w, nameSize: nf.sz, nameTrack: nf.tr, nameCase: nf.cs,
