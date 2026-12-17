@@ -8,6 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Syne:wght@700;800&family=Unbounded:wght@600;800&family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+.abArt{background:#f3ede1;color:#2b2722;border-radius:6px;padding:clamp(24px,4vw,48px);box-shadow:0 30px 80px rgba(0,0,0,.5);outline:1px solid #2b2722;outline-offset:-10px;font-size:clamp(15px,1.25vw,16.5px);line-height:1.68}
+.abArt p{margin:0 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.abKick{display:flex;justify-content:space-between;gap:12px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7a7064;border-bottom:1px solid #2b2722;padding-bottom:10px;margin-bottom:18px}
+.abH{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.08;margin:0 0 18px;color:#111;text-align:left}
+.abStats{display:flex;gap:28px;border-top:1px solid #2b2722;border-bottom:1px solid #2b2722;padding:12px 0;margin-bottom:16px}
+.abStats b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1;color:#111}
+.abStats span{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a7064}
+.abArt p.abLead{font-style:italic;color:#4a433b}
+.abSec{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#c0392b;margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.abSec:after{content:'';flex:1;height:1px;background:#d6cbb8}
+.abDrop:first-letter{font-family:'Instrument Serif',serif;float:left;font-size:58px;line-height:.86;padding:4px 8px 0 0;color:#111}
+.abQ{margin:24px 0;padding:16px 0 16px 18px;border-left:3px solid #c0392b;font-family:'Instrument Serif',serif;font-size:clamp(21px,2vw,26px);line-height:1.25;color:#111}
+.abArt p.abEnd{font-weight:600;color:#111;text-align:left;margin-top:6px}
+@media (min-width:1000px){.abLeft{position:sticky;top:90px}}
+.abSign{font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;text-align:right;color:#4a433b}
+
 body{margin:0;background:#070707}
 a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
 .curT,.curT *{cursor:none!important}
@@ -511,7 +527,7 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
       <button type="button" onClick="{{closePage}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3a3a3a; background: #141414; color: #ffffff; font-size: 22px; line-height: 1">×</button>
     </div>
     <div style="max-width: 1180px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 48px) 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 6vw, 80px); align-items: start">
-      <div>
+      <div class="abLeft">
         <div style="font-family: 'Instrument Serif', serif; font-size: clamp(64px, 10vw, 140px); line-height: 0.88">Isaac<br>Cohen</div>
         <div style="margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase"><span class="recT" style="width: 8px; height: 8px; border-radius: 50%; background: #ff2d2d"></span>Producteur exécutif · Paris</div>
         <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px">
@@ -520,14 +536,23 @@ a{color:#ededed;text-decoration:none}a:hover{color:#ffffff}
           <div><div style="font-family: 'Anton', sans-serif; font-size: clamp(30px, 4vw, 48px); color: #2e68ff; line-height: 1">{{abBrands}}</div><div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9a9a; margin-top: 6px">Marques</div></div>
         </div>
       </div>
-      <div style="font-size: clamp(16px, 1.5vw, 18px); line-height: 1.7; color: #d6d6d6">
-        <p style="margin: 0 0 24px; font-family: 'Instrument Serif', serif; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; color: #ffffff">Une idée ne vaut que si elle arrive à l'écran. Mon métier, c'est de l'y amener.</p>
-<p style="margin: 0 0 18px"><b style="color: #ffffff">{{abProj}} projets. <span style="white-space: nowrap">{{abViewsFull}}</span> vues.</b> Pub, brand content, film, série, YouTube : chacun de ces chiffres, c'est une idée que j'ai menée jusqu'à l'écran.</p>
-<p style="margin: 0 0 18px">Chez Raise Up Film, j'ai produit des docs de marque, des brand TV shows et des pubs TV et digitales qui réunissaient marques et grands noms : Quick avec Soprano et Tony Parker, Reebok avec JUL, SKIP avec Antoine Dupont et Anthony Jelonch, Nespresso avec Stan Wawrinka, mais aussi Lamborghini et Bentley. À chaque fois, il fallait tenir l'exigence d'une marque, les contraintes d'un talent et l'ambition d'une idée, sur des plateaux qui pouvaient dépasser 200 personnes.</p>
-<p style="margin: 0 0 18px">Avec Carrara Films, j'ai porté le film <i>La Guérison</i>, avec Almodóvar comme inspiration. Ludovic Bernard, réalisateur de <i>Lupin</i>, nous a accompagnés à l'écriture du scénario. Le cadrage, la lumière, la décoration, le texte : tout était pensé au millimètre. J'étais le chef d'orchestre de l'ensemble, de l'idée de départ jusqu'à l'œuvre aboutie. C'est ce chemin qui me fait vibrer.</p>
-<p style="margin: 0 0 18px">Depuis un an, je produis les vidéos d'HugoPosé, une chaîne de plus de 5 millions d'abonnés qui fait environ 2 millions de vues par vidéo. Je suis au cœur de la réflexion sur les concepts, les titres et les miniatures. Et surtout, je travaille les scripts, le vrai scénario d'une vidéo YouTube. C'est là que tout se joue : le hook qui accroche, le fil rouge qui tient le viewer, le foreshadowing qui lui donne envie de rester, le rythme qui le divertit jusqu'à la dernière seconde. Le budget sert l'idée, jamais l'inverse.</p>
-<p style="margin: 0 0 18px">Sur un tournage YouTube, j'amène l'exigence d'image et la rigueur d'un plateau pub. Sur un plateau pub, j'amène l'instinct de ce qui fait vraiment regarder une vidéo.</p>
-<p style="margin: 0 0 30px; color: #ffffff; font-weight: 600">Aujourd'hui, je veux des défis à la hauteur de cette exigence.</p>
+      <div>
+        <article class="abArt">
+          <div class="abKick"><span>Portrait</span><span>Producteur exécutif · Paris</span></div>
+          <h2 class="abH">Une idée ne vaut que si elle arrive à l'écran. Mon métier, c'est de l'y amener.</h2>
+          <div class="abStats"><div><b>{{abProj}}</b><span>projets</span></div><div><b style="white-space: nowrap">{{abViewsFull}}</b><span>vues</span></div></div>
+          <p class="abLead">Pub, brand content, film, série, YouTube : chacun de ces chiffres, c'est une idée que j'ai menée jusqu'à l'écran.</p>
+          <div class="abSec">Pub &amp; brand content</div>
+          <p class="abDrop">Chez Raise Up Film, j'ai produit des docs de marque, des brand TV shows et des pubs TV et digitales qui réunissaient marques et grands noms : Quick avec Soprano et Tony Parker, Reebok avec JUL, SKIP avec Antoine Dupont et Anthony Jelonch, Nespresso avec Stan Wawrinka, mais aussi Lamborghini et Bentley. À chaque fois, il fallait tenir l'exigence d'une marque, les contraintes d'un talent et l'ambition d'une idée, sur des plateaux qui pouvaient dépasser 200 personnes.</p>
+          <div class="abSec">Film</div>
+          <p>Avec Carrara Films, j'ai porté le film <i>La Guérison</i>, avec Almodóvar comme inspiration. Ludovic Bernard, réalisateur de <i>Lupin</i>, nous a accompagnés à l'écriture du scénario. Le cadrage, la lumière, la décoration, le texte : tout était pensé au millimètre. J'étais le chef d'orchestre de l'ensemble, de l'idée de départ jusqu'à l'œuvre aboutie. C'est ce chemin qui me fait vibrer.</p>
+          <div class="abSec">YouTube</div>
+          <p>Depuis un an, je produis les vidéos d'HugoPosé, une chaîne de plus de 5 millions d'abonnés qui fait environ 2 millions de vues par vidéo. Je suis au cœur de la réflexion sur les concepts, les titres et les miniatures. Et surtout, je travaille les scripts, le vrai scénario d'une vidéo YouTube. C'est là que tout se joue : le hook qui accroche, le fil rouge qui tient le viewer, le foreshadowing qui lui donne envie de rester, le rythme qui le divertit jusqu'à la dernière seconde. Le budget sert l'idée, jamais l'inverse.</p>
+          <blockquote class="abQ">Sur un tournage YouTube, j'amène l'exigence d'image et la rigueur d'un plateau pub. Sur un plateau pub, j'amène l'instinct de ce qui fait vraiment regarder une vidéo.</blockquote>
+          <p class="abEnd">Aujourd'hui, je veux des défis à la hauteur de cette exigence.</p>
+          <div class="abSign">— Isaac Cohen</div>
+        </article>
+        <div style="height: 26px"></div>
         <div style="display: flex; flex-wrap: wrap; gap: 12px">
           <a href="{{cvHref}}" onClick="{{cvClick}}" target="{{cvTg}}" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; border: 1.5px solid #c13bff; color: #e7b8ff; background: rgba(176, 38, 255, 0.12); font-weight: 600; font-size: 15px; opacity: {{cvOp}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 13h7M9 17h5"></path></svg>{{cvLabel}}</a>
           <a href="#" onClick="{{openContact}}" style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; background: #ff2d2d; color: #ffffff; font-weight: 600; font-size: 15px">Me contacter</a>
