@@ -23,6 +23,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:56px}
 header.top button,header.top a{background:none;border:0;color:#fff;font:600 15px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;text-decoration:none;display:flex;align-items:center}
 header.top button:focus-visible,header.top a:focus-visible{outline:2px solid var(--ochre)}
+[hidden]{display:none!important}
 header.top .t{flex:1;font:700 17px Cinzel,serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.days{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);scroll-snap-type:x mandatory}
 nav.days a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
@@ -490,7 +491,7 @@ async function wpImg(id){const c=await credP;const x=c[id];if(!x)return null;
 function hydrate(){
  document.querySelectorAll('.ph[data-id]').forEach(async el=>{
   const id=el.dataset.id,im=await wpImg(id);if(!im||!el.isConnected)return;
-  const img=new Image();img.alt=(ALL[id]||{}).n||'';img.loading='lazy';img.decoding='async';
+  const img=new Image();img.alt=(ALL[id]||{}).n||'';img.decoding='async';
   img.src=im.src;
   img.onload=()=>{el.innerHTML='';el.appendChild(img);el.classList.add('on')};
   const cr=document.querySelector(`.cr[data-cr="${id}"]`);
