@@ -4,6 +4,11 @@
   "artist": "Livioandronico2013",
   "license": "CC BY-SA 4.0"
  },
+ "armando": {
+  "page": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg",
+  "artist": "Javier Somoza",
+  "license": "CC BY-SA 4.0"
+ },
  "aventin": {
   "page": "https://commons.wikimedia.org/wiki/File:Giardino_degli_Aranci.JPG",
   "artist": "Lasagnolo9",
@@ -18,11 +23,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Galleria_borghese_facade.jpg",
   "artist": "Alessio Damato",
   "license": "CC BY-SA 3.0"
- },
- "campagna": {
-  "page": "https://commons.wikimedia.org/wiki/File:Mercato_Campagna_Amica_al_Circo_Massimo_-_Rome,_Italy_-_DSC01320.jpg",
-  "artist": "Daderot",
-  "license": "CC0"
  },
  "campidoglio": {
   "page": "https://commons.wikimedia.org/wiki/File:Piazza_del_Campidoglio_2015.jpg",
@@ -49,30 +49,15 @@
   "artist": "user:Lalupa",
   "license": "Public domain"
  },
- "cosimato": {
-  "page": "https://commons.wikimedia.org/wiki/File:Roma_Trastevere_Piazza_di_San_Cosimato.jpg",
-  "artist": "Gobbler",
-  "license": "CC BY-SA 3.0"
- },
  "domus": {
   "page": "https://commons.wikimedia.org/wiki/File:Statue_Domus_Aurea.jpg",
   "artist": "Howard Hudson",
   "license": "CC BY 2.5"
  },
- "enzo": {
-  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti,_cacio_e_pepe_%26_bitter_leaf_salad_-_Tutto_2024-04-04.jpg",
-  "artist": "Andy Li",
-  "license": "CC0"
- },
  "espagne": {
   "page": "https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg",
   "artist": "Arnaud 25",
   "license": "CC BY-SA 3.0"
- },
- "esquilino": {
-  "page": "https://commons.wikimedia.org/wiki/File:Topo_planrome2.png",
-  "artist": "Cassius Ahenobarbus",
-  "license": "CC BY-SA 4.0"
  },
  "eustachio": {
   "page": "https://commons.wikimedia.org/wiki/File:Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg",
@@ -84,30 +69,20 @@
   "artist": "© Ra Boe / Wikipedia  \n\nCreate the proper attribution for your usage by clicking",
   "license": "CC BY-SA 3.0 de"
  },
- "felice": {
-  "page": "https://commons.wikimedia.org/wiki/File:Tonnarelli_cacio_e_pepe_Rome.jpg",
-  "artist": "Superchilum",
-  "license": "CC BY-SA 4.0"
- },
  "flavio": {
   "page": "https://commons.wikimedia.org/wiki/File:Polpette_Al_Sugo_-_Nanninella.jpg",
   "artist": "Andy Li",
   "license": "CC0"
  },
  "forum": {
-  "page": "https://commons.wikimedia.org/wiki/File:Le_forum_de_Lut%C3%A8ce,_maquette.JPG",
-  "artist": "Clio20",
+  "page": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
+  "artist": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
   "license": "CC BY-SA 3.0"
  },
- "gensola": {
-  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg",
-  "artist": "Flickr user: [2], retouched by AM",
-  "license": "CC BY 2.0"
- },
  "gianicolo": {
-  "page": "https://commons.wikimedia.org/wiki/File:Topo_planrome2.png",
-  "artist": "Cassius Ahenobarbus",
-  "license": "CC BY-SA 4.0"
+  "page": "https://commons.wikimedia.org/wiki/File:Fontanone_dell%27Acqua_Paola.jpg",
+  "artist": "Labicanense",
+  "license": "CC BY 4.0"
  },
  "latran": {
   "page": "https://commons.wikimedia.org/wiki/File:San_Giovanni_in_Laterano_2021.jpg",
@@ -154,11 +129,6 @@
   "artist": "Jakub Hałun",
   "license": "CC BY-SA 4.0"
  },
- "q_esquilino": {
-  "page": "https://commons.wikimedia.org/wiki/File:COLLI_DI_ROMA.png",
-  "artist": "Mac9",
-  "license": "CC BY-SA 4.0"
- },
  "q_ghetto": {
   "page": "https://commons.wikimedia.org/wiki/File:ViaRuaInGhettoByRoeslerFranz.jpg",
   "artist": "Ettore Roesler Franz",
@@ -180,19 +150,14 @@
   "license": "CC BY-SA 3.0"
  },
  "q_tridente": {
-  "page": "https://commons.wikimedia.org/wiki/File:Vie_del_Tridente.png",
-  "artist": "",
-  "license": "Public domain"
+  "page": "https://commons.wikimedia.org/wiki/File:Trinit%C3%A0_dei_Monti_da_via_Condotti_-_panoramio.jpg",
+  "artist": "Carlo Pelagalli",
+  "license": "CC BY-SA 3.0"
  },
  "q_trieste": {
   "page": "https://commons.wikimedia.org/wiki/File:Arco_Quartiere_copped%C3%A8.jpg",
   "artist": "Livioandronico2013",
   "license": "CC BY-SA 4.0"
- },
- "romane": {
-  "page": "https://commons.wikimedia.org/wiki/File:Antica_Trattoria_Tre_Stelle,_dettaglio_(Agna).JPG",
-  "artist": "Threecharlie",
-  "license": "CC BY-SA 3.0"
  },
  "santange_in": {
   "page": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_(_Mausoleo_di_Andriano).jpg",
@@ -209,11 +174,6 @@
   "artist": "Max Dawncat",
   "license": "CC BY 2.0"
  },
- "testaccio": {
-  "page": "https://commons.wikimedia.org/wiki/File:Roma-Piramide_Cestia.jpg",
-  "artist": "Jimmy P. Renzi",
-  "license": "CC BY-SA 3.0"
- },
  "trastevere": {
   "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Trastevere_fountain.jpg",
   "artist": "Jensens",
@@ -222,16 +182,6 @@
  "trevi": {
   "page": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg",
   "artist": "NikonZ7II",
-  "license": "CC BY-SA 4.0"
- },
- "trionfale": {
-  "page": "https://commons.wikimedia.org/wiki/File:Trionfale.png",
-  "artist": "Markos90",
-  "license": "CC BY-SA 3.0"
- },
- "vatican": {
-  "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-5.jpg",
-  "artist": "Alvesgaspar",
   "license": "CC BY-SA 4.0"
  },
  "villaborghese": {
