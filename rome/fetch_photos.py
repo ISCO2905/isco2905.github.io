@@ -8,9 +8,15 @@ out_dir = os.path.join(HERE, "img")
 os.makedirs(out_dir, exist_ok=True)
 
 def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except Exception as e:
+            print("  retry", attempt + 1, e)
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError("failed: " + url)
 
 def api(host, **p):
     p.update(format="json", formatversion="2")
@@ -69,7 +75,7 @@ for pid, c in cfg.items():
         print(pid, "ok", info["page"])
     except Exception as e:
         print(pid, "download error", e)
-    time.sleep(0.5)
+    time.sleep(1.5)
 
 import glob
 for f in glob.glob(os.path.join(out_dir, "*.jpg")):
