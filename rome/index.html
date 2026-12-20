@@ -486,13 +486,21 @@ function infos(){
 const IMG={};
 async function wpImg(id){
  if(id in IMG)return IMG[id];
- IMG[id]=(async()=>{for(const [lang,t] of (WP[id]||[])){try{
-  const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
-  if(!r.ok)continue;const j=await r.json();if(!j.thumbnail)continue;
-  const orig=(j.originalimage||j.thumbnail).source;const file=decodeURIComponent(orig.split('/').pop());
-  if(/\.svg$/i.test(file))continue;
-  return {src:j.thumbnail.source,big:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(file)}`,art:`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(t)}`};
- }catch(e){}}return null})();
+ IMG[id]=(async()=>{for(const [lang,t] of (WP[id]||[])){
+  try{
+   const r=await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=960&titles=${encodeURIComponent(t.replace(/_/g,' '))}`);
+   if(r.ok){const j=await r.json();const pg=Object.values((j.query||{}).pages||{})[0];
+    if(pg&&pg.thumbnail&&pg.pageimage&&!/\.svg$/i.test(pg.pageimage)){const big=pg.thumbnail.source;
+     return {src:big.replace(/\/\d+px-/,'/400px-'),big,page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(pg.pageimage)}`}}}
+  }catch(e){}
+  try{
+   const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
+   if(!r.ok)continue;const j=await r.json();if(!j.thumbnail)continue;
+   const orig=(j.originalimage||j.thumbnail).source;const file=decodeURIComponent(orig.split('/').pop());
+   if(/\.svg$/i.test(file))continue;
+   return {src:j.thumbnail.source,big:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(file)}`};
+  }catch(e){}
+ }return null})();
  return IMG[id];
 }
 function hydrate(){
