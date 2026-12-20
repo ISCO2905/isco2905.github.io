@@ -54,11 +54,6 @@
   "artist": "user:Lalupa",
   "license": "Public domain"
  },
- "cosimato": {
-  "page": "https://commons.wikimedia.org/wiki/File:Roma_Trastevere_Piazza_di_San_Cosimato.jpg",
-  "artist": "Gobbler",
-  "license": "CC BY-SA 3.0"
- },
  "domus": {
   "page": "https://commons.wikimedia.org/wiki/File:Statue_Domus_Aurea.jpg",
   "artist": "Howard Hudson",
@@ -243,5 +238,515 @@
   "page": "https://commons.wikimedia.org/wiki/File:Rome-VillaBorghese-TempleEsculape.jpg",
   "artist": "Jean-Christophe BENOIST",
   "license": "CC BY 3.0"
+ },
+ "m_palatin": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palatine_Hill_from_across_the_Circus_Maximus_April_2019.jpg",
+  "artist": "Lil Herodotus",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_arc": {
+  "page": "https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg",
+  "artist": "NikonZ7II",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_circo": {
+  "page": "https://commons.wikimedia.org/wiki/File:CircusMaximusSO.jpg",
+  "artist": "Rabax63",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_trajan": {
+  "page": "https://commons.wikimedia.org/wiki/File:Mercati_di_Traiano_-_Roma.jpg",
+  "artist": "NikonZ7II",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_vittoriano": {
+  "page": "https://commons.wikimedia.org/wiki/File:Vittoriano_Altare_della_Patria_2013-09-16.jpg",
+  "artist": "Max_Ryazanov",
+  "license": "CC BY-SA 3.0"
+ },
+ "m_argentina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Curia_of_Pompey.jpg",
+  "artist": "Sotamies",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_marcello": {
+  "page": "https://commons.wikimedia.org/wiki/File:Teatro_di_Marcello_intero.jpg",
+  "artist": "Fiat 500e",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_auguste": {
+  "page": "https://commons.wikimedia.org/wiki/File:Photographs_of_the_Mausoleum_of_Augustus_24_(cropped).jpg",
+  "artist": "MumblerJamie",
+  "license": "CC BY-SA 2.0"
+ },
+ "m_arapacis": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ara_Pacis_(SW).jpg",
+  "artist": "Rabax63",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_bocca": {
+  "page": "https://commons.wikimedia.org/wiki/File:Et%C3%A0_imperiale,_chiusino_a_forma_di_mascherone_di_divinit%C3%A0_fluviale,_detta_bocca_della_verit%C3%A0,_collocata_qui_nel_1632.jpg",
+  "artist": "Sailko",
+  "license": "CC BY 3.0"
+ },
+ "m_pyramide": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piramide_Cestia.jpg",
+  "artist": "Livioandronico2013",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_ostia": {
+  "page": "https://commons.wikimedia.org/wiki/File:La_place_des_corporations_(Ostia_Antica)_(5900530118).jpg",
+  "artist": "Jean-Pierre Dalbéra from Paris, France",
+  "license": "CC BY 2.0"
+ },
+ "m_quattro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg",
+  "artist": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
+  "license": "CC BY-SA 3.0"
+ },
+ "m_tortues": {
+  "page": "https://commons.wikimedia.org/wiki/File:The_Turtle_Fountain.jpg",
+  "artist": "Livioandronico2013",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_barcaccia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Barcaccia_e_scalinata.jpg",
+  "artist": "WikiRomaWiki",
+  "license": "CC BY-SA 4.0"
+ },
+ "m_quirinale": {
+  "page": "https://commons.wikimedia.org/wiki/File:Quirinale_palazzo_e_obelisco_con_dioscuri_Roma.jpg",
+  "artist": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
+  "license": "CC BY-SA 3.0"
+ },
+ "m_acquedotti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Parco_degli_Acquedotti_Roma.jpg",
+  "artist": "Maurizio Moro5153",
+  "license": "CC BY-SA 4.0"
+ },
+ "u_capitolins": {
+  "page": "https://commons.wikimedia.org/wiki/File:0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG",
+  "artist": "Jean-Pol GRANDMONT",
+  "license": "CC BY-SA 3.0"
+ },
+ "u_massimo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palais_Massimo_Thermes_-_Rome_(IT62)_-_2021-08-25_-_1.jpg",
+  "artist": "Chabe01",
+  "license": "CC BY-SA 4.0"
+ },
+ "u_altemps": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma09_flickr.jpg",
+  "artist": "dearbarbie",
+  "license": "CC BY-SA 2.0"
+ },
+ "u_doria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Doria_Pamphilj.jpg",
+  "artist": "Fiat 500e",
+  "license": "CC BY 4.0"
+ },
+ "u_barberini": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palazzo_Barberini_-_esterno.jpg",
+  "artist": "PubblicUsername",
+  "license": "CC BY 4.0"
+ },
+ "u_spada": {
+  "page": "https://commons.wikimedia.org/wiki/File:938RomaPalazzoSpada.JPG",
+  "artist": "Geobia",
+  "license": "CC BY-SA 3.0"
+ },
+ "u_farnesina": {
+  "page": "https://commons.wikimedia.org/wiki/File:La_villa_Farnesina_(Rome)_(34029492720).jpg",
+  "artist": "Jean-Pierre Dalbéra from Paris, France",
+  "license": "CC BY 2.0"
+ },
+ "u_giulia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Villa_Giulia_(Roma)_2.jpg",
+  "artist": "Mongolo1984",
+  "license": "CC BY-SA 4.0"
+ },
+ "u_gnam": {
+  "page": "https://commons.wikimedia.org/wiki/File:(Treviso)_Sogni_by_Vittorio_Matteo_Corcos_-_Rome_Galleria_nazionale_d%27arte_moderna.jpg",
+  "artist": "Didier Descouens",
+  "license": "CC BY-SA 4.0"
+ },
+ "u_maxxi": {
+  "page": "https://commons.wikimedia.org/wiki/File:MAXXI_(2017)_Rome_112.jpg",
+  "artist": "Beatrice",
+  "license": "CC BY-SA 4.0"
+ },
+ "u_montemartini": {
+  "page": "https://commons.wikimedia.org/wiki/File:0_Cordonata_-_Dioscuri_-_Palazzo_Senatorio.JPG",
+  "artist": "Jean-Pol GRANDMONT",
+  "license": "CC BY-SA 3.0"
+ },
+ "u_keats": {
+  "page": "https://commons.wikimedia.org/wiki/File:Keats-Shelley_House.jpg",
+  "artist": "Keats1795",
+  "license": "Public domain"
+ },
+ "u_terme": {
+  "page": "https://commons.wikimedia.org/wiki/File:Baths_of_Diocletian-Antmoose1.jpg",
+  "artist": "",
+  "license": "CC BY 2.0"
+ },
+ "e_paul": {
+  "page": "https://commons.wikimedia.org/wiki/File:StPaul.jpg",
+  "artist": "StPaul.jpg",
+  "license": "CC BY 4.0"
+ },
+ "e_luigi": {
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_San_Luigi_Francesi_-_Rome_(IT62)_-_2021-08-28_-_2.jpg",
+  "artist": "Chabe01",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_agostino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Sant%27_Agostino_-_esterno.jpg",
+  "artist": "Labicanense",
+  "license": "CC BY 4.0"
+ },
+ "e_popolo": {
+  "page": "https://commons.wikimedia.org/wiki/File:20140803_Basilica_of_Santa_Maria_del_Popolo_Rome_0191.jpg",
+  "artist": "Jakub Hałun",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_minerva": {
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_sopra_Minerva.jpg",
+  "artist": "Merulana",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_ignazio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Church_of_Sant%27Ignazio_di_Loyola.jpg",
+  "artist": "Fiat 500e",
+  "license": "CC BY 4.0"
+ },
+ "e_gesu": {
+  "page": "https://commons.wikimedia.org/wiki/File:Jesus_Church.jpg",
+  "artist": "Rione Colonna",
+  "license": "CC BY 4.0"
+ },
+ "e_pietro": {
+  "page": "https://commons.wikimedia.org/wiki/File:San_Pietro_in_Vincoli_-_esterno.jpg",
+  "artist": "Rione I Monti",
+  "license": "CC BY 4.0"
+ },
+ "e_vittoria": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cornaro_chapel_in_Santa_Maria_della_Vittoria_in_Rome_HDR.jpg",
+  "artist": "Livioandronico2013",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_clemente": {
+  "page": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Clemente_al_Laterano_-_esterno.jpg",
+  "artist": "Labicanense",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_cosmedin": {
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Cosmedin,_August_2015.jpg",
+  "artist": "globustut.by",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_prassede": {
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Prassede_Fa%C3%A7ade.jpg",
+  "artist": "Mari27454",
+  "license": "CC BY-SA 3.0"
+ },
+ "e_sabina": {
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Sabina_(Rome)_-_Esterno.jpg",
+  "artist": "Fiat 500e",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_capucins": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rom,_Santa_Maria_Immacolata_a_Via_Veneto,_Krypta_der_Kapuziner_1.jpg",
+  "artist": "Dnalor 01",
+  "license": "CC BY-SA 3.0"
+ },
+ "e_quattro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Basilica_dei_Santi_Quattro_Coronati_-_esterno.jpg",
+  "artist": "PubblicUsername",
+  "license": "CC BY 4.0"
+ },
+ "e_cecilia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma_-_Basilica_di_Santa_Cecilia_in_Trastevere_-_2023-09-10_22-00-42_001.JPG",
+  "artist": "Rita batacchi",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_carlino": {
+  "page": "https://commons.wikimedia.org/wiki/File:San_Carlo_alle_Quattro_Fontane_-_Front.jpg",
+  "artist": "Architas",
+  "license": "CC BY-SA 4.0"
+ },
+ "e_aracoeli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Aracoeli_(Rome)_-_Facade.jpg",
+  "artist": "ThePhotografer",
+  "license": "CC BY-SA 4.0"
+ },
+ "l_venezia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma.Piazza_Venezia.jpg",
+  "artist": "",
+  "license": "GPL"
+ },
+ "l_farnese": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piazza_Farnese_Rome.jpg",
+  "artist": "Jensens",
+  "license": "Public domain"
+ },
+ "l_minerva": {
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_and_Obelisk_-_Bernini.jpg",
+  "artist": "Petar Milošević",
+  "license": "CC BY-SA 4.0"
+ },
+ "l_repubblica": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piazza_de_la_Republica_-_Roma_-_panoramio.jpg",
+  "artist": "Fabiano (LicoSp)",
+  "license": "CC BY-SA 3.0"
+ },
+ "l_mattei": {
+  "page": "https://commons.wikimedia.org/wiki/File:Palazzo_di_Giacomo_Mattei.jpg",
+  "artist": "Unochepassava94",
+  "license": "CC BY-SA 4.0"
+ },
+ "l_trilussa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Trastevere_-_p_Trilussa_fontanone_dei_100_preti_restaurato_P1030379.jpg",
+  "artist": "Lalupa",
+  "license": "CC BY-SA 4.0"
+ },
+ "l_borgo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Borgo_2946.JPG",
+  "artist": "Carlomorino",
+  "license": "CC BY-SA 3.0"
+ },
+ "v_zodiaco": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma-monte_mario.jpg",
+  "artist": "",
+  "license": "CC BY 2.0"
+ },
+ "v_coupole": {
+  "page": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+  "artist": "Alvesgaspar",
+  "license": "CC BY-SA 4.0"
+ },
+ "v_aranci": {
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_St_Peter_trough_the_holy_keyhole_(cropped).jpg",
+  "artist": "Michael Gröning",
+  "license": "CC BY 2.0"
+ },
+ "v_terrazza": {
+  "page": "https://commons.wikimedia.org/wiki/File:Vittoriano_Altare_della_Patria_2013-09-16.jpg",
+  "artist": "Max_Ryazanov",
+  "license": "CC BY-SA 3.0"
+ },
+ "k_pamphilj": {
+  "page": "https://commons.wikimedia.org/wiki/File:Villa_Doria_Pamphilj_in_Rom.jpg",
+  "artist": "Burkhard Mücke",
+  "license": "CC BY-SA 4.0"
+ },
+ "k_celimontana": {
+  "page": "https://commons.wikimedia.org/wiki/File:Villa_Celimontana_283.jpg",
+  "artist": "Lp &amp; g",
+  "license": "Public domain"
+ },
+ "k_torlonia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Villa_Torlonia_01304.JPG",
+  "artist": "Lalupa",
+  "license": "CC BY-SA 3.0"
+ },
+ "k_ada": {
+  "page": "https://commons.wikimedia.org/wiki/File:Villa_Ada_(Roma).JPG",
+  "artist": "Jcestepario",
+  "license": "CC BY-SA 3.0"
+ },
+ "k_orto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Orto_botanico_-_fontana_dei_tritoni_2715.JPG",
+  "artist": "user:Lalupa",
+  "license": "Public domain"
+ },
+ "h_sannio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Mercato_via_Sannio-4.JPG",
+  "artist": "LPLT",
+  "license": "CC BY-SA 3.0"
+ },
+ "h_monti": {
+  "page": "https://commons.wikimedia.org/wiki/File:La_primavera_a_Roma_Venditori_di_fiori._Il_mercato_de%E2%80%99_fiori_alla_chiesa_della_Trinit%C3%A0_dei_Monti.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC0"
+ },
+ "h_mazzini": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piazza_mazzini_(Roma).jpg",
+  "artist": "Effe78",
+  "license": "CC BY-SA 3.0"
+ },
+ "h_coppelle": {
+  "page": "https://commons.wikimedia.org/wiki/File:S_Eustachio_-_piazza_delle_Coppelle_1020699.JPG",
+  "artist": "Lalupa",
+  "license": "CC BY-SA 4.0"
+ },
+ "q_borgo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Passetto_di_Borgo_from_Castel_Sant%27Angelo_01.jpg",
+  "artist": "Chris 73",
+  "license": "CC BY-SA 3.0"
+ },
+ "q_aventino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ripa_-_Aventino_-_CavalieriDiMalta.JPG",
+  "artist": "user:Lalupa",
+  "license": "Public domain"
+ },
+ "q_celio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Caelian_Hill.jpg",
+  "artist": "Roundtheworld",
+  "license": "CC BY 3.0"
+ },
+ "q_ostiense": {
+  "page": "https://commons.wikimedia.org/wiki/File:Piazzale_Ostiense_Piramide_porta_san_Paolo.jpg",
+  "artist": "Blackcat",
+  "license": "CC BY-SA 4.0"
+ },
+ "q_garbatella": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma_Garbatella_teatro_Palladium.jpg",
+  "artist": "Blackcat",
+  "license": "CC BY-SA 4.0"
+ },
+ "q_parioli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Auditorium_Parco_della_Musica_a_Parioli.JPG",
+  "artist": "LPLT",
+  "license": "CC BY-SA 3.0"
+ },
+ "r_pennestri": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti,_cacio_e_pepe_%26_bitter_leaf_salad_-_Tutto_2024-04-04.jpg",
+  "artist": "Andy Li",
+  "license": "CC0"
+ },
+ "r_trippa": {
+  "page": "https://commons.wikimedia.org/wiki/File:Montalcino._Trippa_alla_montalcinese_(01546).JPG",
+  "artist": "Francesco Tosoni",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_domenico": {
+  "page": "https://commons.wikimedia.org/wiki/File:Rigatoni_Alla_Carbonara_-_Pinocchio_2023-07-04.jpg",
+  "artist": "Andy Li",
+  "license": "CC0"
+ },
+ "r_grappolo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Saltimbocca_alla_Romana.jpg",
+  "artist": "Alec Vuijlsteke",
+  "license": "CC BY 2.0"
+ },
+ "r_roscioli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_Carbonara,_Trastevere,_Roma.jpg",
+  "artist": "Robot8A",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_casaletto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Polpette_di_bollito_con_salsa_verde.jpg",
+  "artist": "MariTF85",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_pellegrino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fettuccine_Alfredo_originals.jpg",
+  "artist": "Civa61",
+  "license": "CC BY 4.0"
+ },
+ "r_checchino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Coda_alla_vaccinara-01.jpg",
+  "artist": "shu tu",
+  "license": "CC BY-SA 2.0"
+ },
+ "r_monti": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tortelli.jpg",
+  "artist": "Luca Vanzella from Milano, Italy",
+  "license": "CC BY-SA 2.0"
+ },
+ "r_santopalato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetto_alla_chitarra_alla_carbonara.jpg",
+  "artist": "Blackcat",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_cacioepepe": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tonnarelli_cacio_e_pepe_Rome.jpg",
+  "artist": "Superchilum",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_angelo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Fra_et_romersk_osteria.jpg",
+  "artist": "Carl Bloch",
+  "license": "Public domain"
+ },
+ "r_benito": {
+  "page": "https://commons.wikimedia.org/wiki/File:Carmine%27s_Italian_Seafood_Restaurant_(3757360135).jpg",
+  "artist": "Jazz Guy from New Jersey, United States",
+  "license": "CC BY 2.0"
+ },
+ "r_nonnabetta": {
+  "page": "https://commons.wikimedia.org/wiki/File:Carciofi_alla_Giud%C3%ACa.jpg",
+  "artist": "Marco Iannantuoni",
+  "license": "CC BY-SA 3.0"
+ },
+ "r_giggetto": {
+  "page": "https://commons.wikimedia.org/wiki/File:Via_del_Portico_d%27Ottavia_46_in_Rome.jpg",
+  "artist": "Krzysztof Golik",
+  "license": "CC BY-SA 4.0"
+ },
+ "r_trapizzino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+  "artist": "Diego Zitelli",
+  "license": "CC BY 3.0"
+ },
+ "z_remo": {
+  "page": "https://commons.wikimedia.org/wiki/File:L%26B_Spumoni_Gardens_pizza_(41436).jpg",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0"
+ },
+ "z_emma": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_Roma,_Woodstock,_Portland,_2022_-_2.jpg",
+  "artist": "Another Believer",
+  "license": "CC BY-SA 4.0"
+ },
+ "z_180": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_Napoletana_in_Pompei,_Italy.jpg",
+  "artist": "Robot8A",
+  "license": "CC BY-SA 4.0"
+ },
+ "g_fatamorgana": {
+  "page": "https://commons.wikimedia.org/wiki/File:Gelato_at_the_Della_Palma_parlour_in_Rome_2.jpg",
+  "artist": "Hwei Shan Lo",
+  "license": "CC BY-SA 2.0"
+ },
+ "g_gracchi": {
+  "page": "https://commons.wikimedia.org/wiki/File:Gelato_under_the_Duomo_in_Milan.jpg",
+  "artist": "MollySVH",
+  "license": "CC BY 2.0"
+ },
+ "g_cannolo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Cannolo_Siciliano_-_Nanninella.jpg",
+  "artist": "Andy Li",
+  "license": "CC0"
+ },
+ "g_teatro": {
+  "page": "https://commons.wikimedia.org/wiki/File:CafeMia.jpg",
+  "artist": "Cafemia",
+  "license": "CC BY-SA 3.0"
+ },
+ "g_tazzadoro": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tazza_d%27Oro_coffee_tins,_Rome.jpg",
+  "artist": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC0"
+ },
+ "g_greco": {
+  "page": "https://commons.wikimedia.org/wiki/File:Ludwig_Passini_-_K%C3%BCnstler_im_Cafe_Greco_in_Rom.jpg",
+  "artist": "Ludwig Passini",
+  "license": "Public domain"
+ },
+ "g_sciascia": {
+  "page": "https://commons.wikimedia.org/wiki/File:Lavazza_Qualita_Ross_Caffee_Espresso_-_Made_in_Italy_-_Side_of_Package.jpg",
+  "artist": "Wiki.cullin",
+  "license": "CC BY-SA 4.0"
+ },
+ "g_regoli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Maritozzo_da_Monopoli.jpg",
+  "artist": "Saggittarius A",
+  "license": "CC BY-SA 4.0"
+ },
+ "g_panificio": {
+  "page": "https://commons.wikimedia.org/wiki/File:A_display_of_Scali_bread_at_the_Winter_Hill_Bakery.jpg",
+  "artist": "Mmangan333",
+  "license": "CC BY-SA 4.0"
  }
 }
