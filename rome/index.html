@@ -494,7 +494,7 @@ function hydrate(){
   img.src=im.src;
   img.onload=()=>{el.innerHTML='';el.appendChild(img);el.classList.add('on')};
   const cr=document.querySelector(`.cr[data-cr="${id}"]`);
-  if(cr)cr.innerHTML=`<a href="${im.page}">Photo : ${esc(im.artist||'Wikimedia Commons')}${im.license?' · '+esc(im.license):''} · source ›</a>`;
+  if(cr)cr.innerHTML=`<a href="${im.page}">${R[id]?'Photo d\'illustration (plat typique, pas le restaurant) : ':'Photo : '}${esc(im.artist||'Wikimedia Commons')}${im.license?' · '+esc(im.license):''} · source ›</a>`;
   if(el.dataset.big&&el.closest('.ill')){el.addEventListener('click',()=>{location.href=im.page},{once:true});el.style.cursor='pointer'}
  });
 }

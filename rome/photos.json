@@ -177,17 +177,8 @@
   "q": "Spanish Steps"
  },
  "esquilino": {
-  "wp": [
-   [
-    "it",
-    "Mercato_Esquilino"
-   ],
-   [
-    "fr",
-    "Esquilin"
-   ]
-  ],
-  "q": "Mercato Esquilino Rome"
+  "wp": [],
+  "q": "Nuovo Mercato Esquilino Roma"
  },
  "eustachio": {
   "wp": [
@@ -218,15 +209,11 @@
  "forum": {
   "wp": [
    [
-    "fr",
-    "Forum_Romain"
-   ],
-   [
     "en",
     "Roman_Forum"
    ]
   ],
-  "q": "Roman Forum"
+  "q": "Roman Forum Rome view"
  },
  "gensola": {
   "wp": [],
@@ -235,15 +222,11 @@
  "gianicolo": {
   "wp": [
    [
-    "fr",
-    "Janicule"
-   ],
-   [
     "en",
-    "Janiculum"
+    "Fontana_dell'Acqua_Paola"
    ]
   ],
-  "q": "Janiculum terrace view Rome"
+  "q": "Gianicolo terrace panorama Rome"
  },
  "giolitti": {
   "wp": [
@@ -380,17 +363,8 @@
   "q": "Centro storico Roma street"
  },
  "q_esquilino": {
-  "wp": [
-   [
-    "it",
-    "Esquilino"
-   ],
-   [
-    "en",
-    "Esquilino"
-   ]
-  ],
-  "q": "Piazza Vittorio Emanuele II Rome"
+  "wp": [],
+  "q": "Piazza Vittorio Emanuele II Roma giardino"
  },
  "q_ghetto": {
   "wp": [
@@ -445,17 +419,8 @@
   "q": "Testaccio Rome"
  },
  "q_tridente": {
-  "wp": [
-   [
-    "it",
-    "Tridente_(Roma)"
-   ],
-   [
-    "fr",
-    "Via_dei_Condotti"
-   ]
-  ],
-  "q": "Via dei Condotti"
+  "wp": [],
+  "q": "Via dei Condotti Roma Trinità dei Monti"
  },
  "q_trieste": {
   "wp": [
@@ -472,7 +437,7 @@
  },
  "romane": {
   "wp": [],
-  "q": "Trattoria Roma"
+  "q": ""
  },
  "roscioli": {
   "wp": [],
@@ -530,17 +495,8 @@
   "q": "Rigatoni amatriciana"
  },
  "testaccio": {
-  "wp": [
-   [
-    "it",
-    "Mercato_di_Testaccio"
-   ],
-   [
-    "fr",
-    "Testaccio"
-   ]
-  ],
-  "q": "Mercato di Testaccio"
+  "wp": [],
+  "q": "Mercato di Testaccio Roma"
  },
  "trastevere": {
   "wp": [
@@ -569,17 +525,8 @@
   "q": "Trevi Fountain"
  },
  "trionfale": {
-  "wp": [
-   [
-    "it",
-    "Mercato_Trionfale"
-   ],
-   [
-    "fr",
-    "Trionfale"
-   ]
-  ],
-  "q": "Mercato Trionfale"
+  "wp": [],
+  "q": "Mercato Trionfale Roma interno"
  },
  "vatican": {
   "wp": [

@@ -23,7 +23,7 @@ def commons_info(fname):
     if pg.get("missing") or "imageinfo" not in pg:
         return None
     ii = pg["imageinfo"][0]
-    if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+    if ii.get("mime") != "image/jpeg":
         return None
     md = ii.get("extmetadata", {})
     clean = lambda v: re.sub(r"<[^>]+>", "", (md.get(v, {}) or {}).get("value", "")).strip()
@@ -71,5 +71,8 @@ for pid, c in cfg.items():
         print(pid, "download error", e)
     time.sleep(0.5)
 
+import glob
+for f in glob.glob(os.path.join(out_dir, "*.jpg")):
+    if os.path.basename(f)[:-4] not in credits: os.remove(f)
 json.dump(credits, open(os.path.join(out_dir, "credits.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(credits), "photos")
