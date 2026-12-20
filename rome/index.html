@@ -128,7 +128,7 @@ main{max-width:720px;margin:0 auto;padding:0 0 60px}
 .info li{margin:4px 0}
 footer{padding:20px 16px;color:var(--mute);font-size:13px;max-width:720px;margin:0 auto}
 </style>
-<footer>Infos vérifiées le 20 décembre 2026. Les horaires des fêtes changent souvent : vérifiez via le bouton Google Maps de chaque lieu. Photos chargées en direct depuis Wikipédia / Wikimedia Commons, sans copie : touchez une photo sur une fiche pour voir son auteur et sa licence. Quand aucune photo libre n'existe (restaurants), un dessin la remplace et le bouton « Photos » ouvre les images en ligne.</footer>
+<footer>Infos vérifiées le 20 décembre 2026. Les horaires des fêtes changent souvent : vérifiez via le bouton Google Maps de chaque lieu. Photos sous licence libre issues de Wikimedia Commons, créditées sur chaque fiche : touchez la photo pour voir sa page d'origine, son auteur et sa licence. Quand aucune photo libre n'existe (restaurants), un dessin la remplace et le bouton « Photos » ouvre les images en ligne.</footer>
 
 <script>
 {
@@ -483,34 +483,18 @@ function infos(){
  </div></div>`;
 }
 
-const IMG={};
-async function wpImg(id){
- if(id in IMG)return IMG[id];
- IMG[id]=(async()=>{for(const [lang,t] of (WP[id]||[])){
-  try{
-   const r=await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=960&titles=${encodeURIComponent(t.replace(/_/g,' '))}`);
-   if(r.ok){const j=await r.json();const pg=Object.values((j.query||{}).pages||{})[0];
-    if(pg&&pg.thumbnail&&pg.pageimage&&!/\.svg$/i.test(pg.pageimage)){const big=pg.thumbnail.source;
-     return {src:big.replace(/\/\d+px-/,'/400px-'),big,page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(pg.pageimage)}`}}}
-  }catch(e){}
-  try{
-   const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
-   if(!r.ok)continue;const j=await r.json();if(!j.thumbnail)continue;
-   const orig=(j.originalimage||j.thumbnail).source;const file=decodeURIComponent(orig.split('/').pop());
-   if(/\.svg$/i.test(file))continue;
-   return {src:j.thumbnail.source,big:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(file)}`};
-  }catch(e){}
- }return null})();
- return IMG[id];
-}
+let CRED=null;
+const credP=fetch('img/credits.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>CRED=j);
+async function wpImg(id){const c=await credP;const x=c[id];if(!x)return null;
+ const src='img/'+id+'.jpg';return {src,big:src,page:x.page,artist:x.artist,license:x.license}}
 function hydrate(){
  document.querySelectorAll('.ph[data-id]').forEach(async el=>{
   const id=el.dataset.id,im=await wpImg(id);if(!im||!el.isConnected)return;
   const img=new Image();img.alt=(ALL[id]||{}).n||'';img.loading='lazy';img.decoding='async';
-  img.src=el.dataset.big?im.big:im.src;img.onerror=()=>{if(img.src!==im.src)img.src=im.src};
+  img.src=im.src;
   img.onload=()=>{el.innerHTML='';el.appendChild(img);el.classList.add('on')};
   const cr=document.querySelector(`.cr[data-cr="${id}"]`);
-  if(cr)cr.innerHTML=`<a href="${im.page}">Photo : Wikimedia Commons · auteur et licence ›</a>`;
+  if(cr)cr.innerHTML=`<a href="${im.page}">Photo : ${esc(im.artist||'Wikimedia Commons')}${im.license?' · '+esc(im.license):''} · source ›</a>`;
   if(el.dataset.big&&el.closest('.ill')){el.addEventListener('click',()=>{location.href=im.page},{once:true});el.style.cursor='pointer'}
  });
 }

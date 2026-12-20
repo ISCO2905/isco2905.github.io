@@ -1,0 +1,610 @@
+{
+ "appia": {
+  "wp": [
+   [
+    "fr",
+    "Via_Appia"
+   ],
+   [
+    "en",
+    "Appian_Way"
+   ]
+  ],
+  "q": "Via Appia Antica"
+ },
+ "armando": {
+  "wp": [],
+  "q": "Carbonara spaghetti"
+ },
+ "aventin": {
+  "wp": [
+   [
+    "it",
+    "Giardino_degli_Aranci"
+   ],
+   [
+    "fr",
+    "Aventin"
+   ]
+  ],
+  "q": "Giardino degli Aranci Rome"
+ },
+ "basilique": {
+  "wp": [
+   [
+    "fr",
+    "Basilique_Saint-Pierre"
+   ],
+   [
+    "en",
+    "St._Peter's_Basilica"
+   ]
+  ],
+  "q": "St. Peter's Basilica interior"
+ },
+ "bonci": {
+  "wp": [],
+  "q": "Pizza al taglio Roma"
+ },
+ "borghese": {
+  "wp": [
+   [
+    "fr",
+    "Galerie_Borghèse"
+   ],
+   [
+    "en",
+    "Galleria_Borghese"
+   ]
+  ],
+  "q": "Galleria Borghese"
+ },
+ "campagna": {
+  "wp": [],
+  "q": "Mercato Circo Massimo Campagna Amica"
+ },
+ "campidoglio": {
+  "wp": [
+   [
+    "fr",
+    "Place_du_Capitole"
+   ],
+   [
+    "en",
+    "Piazza_del_Campidoglio"
+   ]
+  ],
+  "q": "Piazza del Campidoglio"
+ },
+ "campo": {
+  "wp": [
+   [
+    "fr",
+    "Campo_de'_Fiori"
+   ],
+   [
+    "en",
+    "Campo_de'_Fiori"
+   ]
+  ],
+  "q": "Campo de' Fiori market"
+ },
+ "caracalla": {
+  "wp": [
+   [
+    "fr",
+    "Thermes_de_Caracalla"
+   ],
+   [
+    "en",
+    "Baths_of_Caracalla"
+   ]
+  ],
+  "q": "Baths of Caracalla"
+ },
+ "colisee": {
+  "wp": [
+   [
+    "fr",
+    "Colisée"
+   ],
+   [
+    "en",
+    "Colosseum"
+   ]
+  ],
+  "q": "Colosseum Rome"
+ },
+ "colonna": {
+  "wp": [
+   [
+    "fr",
+    "Palais_Colonna"
+   ],
+   [
+    "en",
+    "Palazzo_Colonna"
+   ]
+  ],
+  "q": "Galleria Colonna"
+ },
+ "cosimato": {
+  "wp": [
+   [
+    "it",
+    "Piazza_di_San_Cosimato"
+   ]
+  ],
+  "q": "Piazza di San Cosimato"
+ },
+ "domus": {
+  "wp": [
+   [
+    "fr",
+    "Domus_aurea"
+   ],
+   [
+    "en",
+    "Domus_Aurea"
+   ]
+  ],
+  "q": "Domus Aurea"
+ },
+ "eataly": {
+  "wp": [
+   [
+    "en",
+    "Eataly"
+   ]
+  ],
+  "q": "Eataly Roma Ostiense"
+ },
+ "enzo": {
+  "wp": [],
+  "q": "Cacio e pepe"
+ },
+ "espagne": {
+  "wp": [
+   [
+    "fr",
+    "Place_d'Espagne"
+   ],
+   [
+    "en",
+    "Spanish_Steps"
+   ]
+  ],
+  "q": "Spanish Steps"
+ },
+ "esquilino": {
+  "wp": [
+   [
+    "it",
+    "Mercato_Esquilino"
+   ],
+   [
+    "fr",
+    "Esquilin"
+   ]
+  ],
+  "q": "Mercato Esquilino Rome"
+ },
+ "eustachio": {
+  "wp": [
+   [
+    "it",
+    "Sant'Eustachio_Il_Caffè"
+   ]
+  ],
+  "q": "Sant'Eustachio caffè Roma"
+ },
+ "fco": {
+  "wp": [
+   [
+    "fr",
+    "Aéroport_de_Rome-Fiumicino"
+   ]
+  ],
+  "q": "Fiumicino airport terminal"
+ },
+ "felice": {
+  "wp": [],
+  "q": "Tonnarelli cacio e pepe"
+ },
+ "flavio": {
+  "wp": [],
+  "q": "Polpette al sugo"
+ },
+ "forum": {
+  "wp": [
+   [
+    "fr",
+    "Forum_Romain"
+   ],
+   [
+    "en",
+    "Roman_Forum"
+   ]
+  ],
+  "q": "Roman Forum"
+ },
+ "gensola": {
+  "wp": [],
+  "q": "Spaghetti alle vongole"
+ },
+ "gianicolo": {
+  "wp": [
+   [
+    "fr",
+    "Janicule"
+   ],
+   [
+    "en",
+    "Janiculum"
+   ]
+  ],
+  "q": "Janiculum terrace view Rome"
+ },
+ "giolitti": {
+  "wp": [
+   [
+    "it",
+    "Giolitti_(gelateria)"
+   ]
+  ],
+  "q": "Giolitti gelateria Roma"
+ },
+ "hotel": {
+  "wp": [],
+  "q": "Mama Shelter Roma"
+ },
+ "latran": {
+  "wp": [
+   [
+    "fr",
+    "Basilique_Saint-Jean-de-Latran"
+   ],
+   [
+    "en",
+    "Archbasilica_of_Saint_John_Lateran"
+   ]
+  ],
+  "q": "San Giovanni in Laterano facade"
+ },
+ "mama": {
+  "wp": [],
+  "q": "Mama Shelter Roma"
+ },
+ "mariamaggiore": {
+  "wp": [
+   [
+    "fr",
+    "Basilique_Sainte-Marie-Majeure"
+   ],
+   [
+    "en",
+    "Santa_Maria_Maggiore"
+   ]
+  ],
+  "q": "Santa Maria Maggiore Rome"
+ },
+ "monti": {
+  "wp": [
+   [
+    "fr",
+    "Monti_(rione_de_Rome)"
+   ],
+   [
+    "en",
+    "Monti_(rione_of_Rome)"
+   ]
+  ],
+  "q": "Rione Monti Rome street"
+ },
+ "navona": {
+  "wp": [
+   [
+    "fr",
+    "Piazza_Navona"
+   ],
+   [
+    "en",
+    "Piazza_Navona"
+   ]
+  ],
+  "q": "Piazza Navona Rome"
+ },
+ "pantheon": {
+  "wp": [
+   [
+    "fr",
+    "Panthéon_(Rome)"
+   ],
+   [
+    "en",
+    "Pantheon,_Rome"
+   ]
+  ],
+  "q": "Pantheon Rome facade"
+ },
+ "pincio": {
+  "wp": [
+   [
+    "fr",
+    "Pincio"
+   ],
+   [
+    "en",
+    "Pincian_Hill"
+   ]
+  ],
+  "q": "Pincio terrace view"
+ },
+ "popolo": {
+  "wp": [
+   [
+    "fr",
+    "Piazza_del_Popolo"
+   ],
+   [
+    "en",
+    "Piazza_del_Popolo"
+   ]
+  ],
+  "q": "Piazza del Popolo"
+ },
+ "portaportese": {
+  "wp": [
+   [
+    "it",
+    "Porta_Portese"
+   ],
+   [
+    "en",
+    "Porta_Portese"
+   ]
+  ],
+  "q": "Porta Portese market"
+ },
+ "q_centro": {
+  "wp": [
+   [
+    "fr",
+    "Centre_historique_de_Rome"
+   ],
+   [
+    "en",
+    "Historic_Centre_of_Rome"
+   ]
+  ],
+  "q": "Centro storico Roma street"
+ },
+ "q_esquilino": {
+  "wp": [
+   [
+    "it",
+    "Esquilino"
+   ],
+   [
+    "en",
+    "Esquilino"
+   ]
+  ],
+  "q": "Piazza Vittorio Emanuele II Rome"
+ },
+ "q_ghetto": {
+  "wp": [
+   [
+    "fr",
+    "Ghetto_de_Rome"
+   ],
+   [
+    "en",
+    "Roman_Ghetto"
+   ]
+  ],
+  "q": "Portico di Ottavia"
+ },
+ "q_prati": {
+  "wp": [
+   [
+    "it",
+    "Prati"
+   ],
+   [
+    "en",
+    "Prati"
+   ]
+  ],
+  "q": "Prati Rome Via Cola di Rienzo"
+ },
+ "q_sanlorenzo": {
+  "wp": [
+   [
+    "it",
+    "San_Lorenzo_(Roma)"
+   ],
+   [
+    "en",
+    "San_Lorenzo_(Rome)"
+   ]
+  ],
+  "q": "San Lorenzo Rome street art"
+ },
+ "q_testaccio": {
+  "wp": [
+   [
+    "fr",
+    "Testaccio"
+   ],
+   [
+    "en",
+    "Testaccio"
+   ]
+  ],
+  "q": "Testaccio Rome"
+ },
+ "q_tridente": {
+  "wp": [
+   [
+    "it",
+    "Tridente_(Roma)"
+   ],
+   [
+    "fr",
+    "Via_dei_Condotti"
+   ]
+  ],
+  "q": "Via dei Condotti"
+ },
+ "q_trieste": {
+  "wp": [
+   [
+    "fr",
+    "Quartier_Coppedè"
+   ],
+   [
+    "en",
+    "Coppedè"
+   ]
+  ],
+  "q": "Quartiere Coppedè"
+ },
+ "romane": {
+  "wp": [],
+  "q": "Trattoria Roma"
+ },
+ "roscioli": {
+  "wp": [],
+  "q": "Pizza bianca Roma"
+ },
+ "santange_in": {
+  "wp": [
+   [
+    "fr",
+    "Château_Saint-Ange"
+   ],
+   [
+    "en",
+    "Castel_Sant'Angelo"
+   ]
+  ],
+  "q": "Castel Sant'Angelo terrace"
+ },
+ "seu": {
+  "wp": [],
+  "q": "Pizza napoletana"
+ },
+ "stange": {
+  "wp": [
+   [
+    "fr",
+    "Château_Saint-Ange"
+   ],
+   [
+    "en",
+    "Castel_Sant'Angelo"
+   ]
+  ],
+  "q": "Castel Sant'Angelo bridge"
+ },
+ "stpierre": {
+  "wp": [
+   [
+    "fr",
+    "Place_Saint-Pierre"
+   ],
+   [
+    "en",
+    "St._Peter's_Square"
+   ]
+  ],
+  "q": "St. Peter's Square Vatican"
+ },
+ "suppli": {
+  "wp": [],
+  "q": "Supplì Roman food"
+ },
+ "taverna": {
+  "wp": [],
+  "q": "Rigatoni amatriciana"
+ },
+ "testaccio": {
+  "wp": [
+   [
+    "it",
+    "Mercato_di_Testaccio"
+   ],
+   [
+    "fr",
+    "Testaccio"
+   ]
+  ],
+  "q": "Mercato di Testaccio"
+ },
+ "trastevere": {
+  "wp": [
+   [
+    "fr",
+    "Trastevere"
+   ],
+   [
+    "en",
+    "Trastevere"
+   ]
+  ],
+  "q": "Trastevere street"
+ },
+ "trevi": {
+  "wp": [
+   [
+    "fr",
+    "Fontaine_de_Trevi"
+   ],
+   [
+    "en",
+    "Trevi_Fountain"
+   ]
+  ],
+  "q": "Trevi Fountain"
+ },
+ "trionfale": {
+  "wp": [
+   [
+    "it",
+    "Mercato_Trionfale"
+   ],
+   [
+    "fr",
+    "Trionfale"
+   ]
+  ],
+  "q": "Mercato Trionfale"
+ },
+ "vatican": {
+  "wp": [
+   [
+    "fr",
+    "Musées_du_Vatican"
+   ],
+   [
+    "en",
+    "Vatican_Museums"
+   ]
+  ],
+  "q": "Vatican Museums gallery"
+ },
+ "villaborghese": {
+  "wp": [
+   [
+    "fr",
+    "Villa_Borghèse"
+   ],
+   [
+    "en",
+    "Villa_Borghese_gardens"
+   ]
+  ],
+  "q": "Villa Borghese gardens lake"
+ }
+}
