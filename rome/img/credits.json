@@ -24,6 +24,11 @@
   "artist": "Alessio Damato",
   "license": "CC BY-SA 3.0"
  },
+ "campagna": {
+  "page": "https://commons.wikimedia.org/wiki/File:Mercato_Campagna_Amica_al_Circo_Massimo_-_Rome,_Italy_-_DSC01320.jpg",
+  "artist": "Daderot",
+  "license": "CC0"
+ },
  "campidoglio": {
   "page": "https://commons.wikimedia.org/wiki/File:Piazza_del_Campidoglio_2015.jpg",
   "artist": "Kameister",
@@ -49,15 +54,30 @@
   "artist": "user:Lalupa",
   "license": "Public domain"
  },
+ "cosimato": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma_Trastevere_Piazza_di_San_Cosimato.jpg",
+  "artist": "Gobbler",
+  "license": "CC BY-SA 3.0"
+ },
  "domus": {
   "page": "https://commons.wikimedia.org/wiki/File:Statue_Domus_Aurea.jpg",
   "artist": "Howard Hudson",
   "license": "CC BY 2.5"
  },
+ "enzo": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti,_cacio_e_pepe_%26_bitter_leaf_salad_-_Tutto_2024-04-04.jpg",
+  "artist": "Andy Li",
+  "license": "CC0"
+ },
  "espagne": {
   "page": "https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg",
   "artist": "Arnaud 25",
   "license": "CC BY-SA 3.0"
+ },
+ "eustachio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg",
+  "artist": "Blackcat",
+  "license": "CC BY-SA 4.0"
  },
  "fco": {
   "page": "https://commons.wikimedia.org/wiki/File:Rom_2011_-_Fiumicino_Airport_-_by-RaBoe_002.jpg",
@@ -78,6 +98,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
   "artist": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
   "license": "CC BY-SA 3.0"
+ },
+ "gensola": {
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg",
+  "artist": "Flickr user: [2], retouched by AM",
+  "license": "CC BY 2.0"
  },
  "gianicolo": {
   "page": "https://commons.wikimedia.org/wiki/File:Fontanone_dell%27Acqua_Paola.jpg",
@@ -164,6 +189,11 @@
   "artist": "Livioandronico2013",
   "license": "CC BY-SA 4.0"
  },
+ "roscioli": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_by_the_slice_in_Roma,_Italy.jpg",
+  "artist": "Jon Gudorf Photography",
+  "license": "CC BY-SA 2.0"
+ },
  "santange_in": {
   "page": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_(_Mausoleo_di_Andriano).jpg",
   "artist": "Livioandronico2013",
@@ -189,6 +219,11 @@
   "artist": "N i c o l a from Fiumicino (Rome), Italy",
   "license": "CC BY 2.0"
  },
+ "testaccio": {
+  "page": "https://commons.wikimedia.org/wiki/File:Testaccio_-_nuovo_mercato_P1040527.JPG",
+  "artist": "Lalupa",
+  "license": "CC BY-SA 4.0"
+ },
  "trastevere": {
   "page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Trastevere_fountain.jpg",
   "artist": "Jensens",
@@ -197,6 +232,11 @@
  "trevi": {
   "page": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma_cropped.jpg",
   "artist": "NikonZ7II",
+  "license": "CC BY-SA 4.0"
+ },
+ "vatican": {
+  "page": "https://commons.wikimedia.org/wiki/File:Galleria_delle_carte_geografiche_(Vatican_Museums)_September_2015-5.jpg",
+  "artist": "Alvesgaspar",
   "license": "CC BY-SA 4.0"
  },
  "villaborghese": {
