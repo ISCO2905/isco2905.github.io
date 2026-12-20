@@ -197,7 +197,8 @@ aventin:{n:"Aventin : jardin des Orangers et trou de serrure",i:'aventin',q:"Gia
 };
 /* Restaurants */
 const R={
-mama:{n:"Restaurant du Mama Shelter",i:'pizza',q:HOTEL,d:"À l'hôtel · solution sûre le 25",what:"Le restaurant de l'hôtel : déco d'osteria, grand four à pizza, cuisine italienne et romaine.",why:"Le jour de Noël, beaucoup de trattorias ferment, surtout le soir. Réservez ici le midi et le soir du 25.",f:[["Réserver","Auprès de l'hôtel : +39 06 9453 8901"],["Chien","À demander"]],web:"https://mamashelter.com/roma/",webl:"Site de l'hôtel"},
+mama:{n:"Petit-déjeuner au Mama Shelter",i:'cafe',q:HOTEL,d:"À l'hôtel · chaque matin",what:"Buffet du petit-déjeuner de l'hôtel (italien, continental, options végétariennes et sans gluten).",why:"Votre petit-déjeuner tous les matins avant de partir vers 11h.",f:[["Horaires","Environ 7h-11h"],["Infos","+39 06 9453 8901"]],web:"https://mamashelter.com/roma/",webl:"Site de l'hôtel"},
+raf:{n:"RAF Ristorante",i:'assiette:#3a2a22',q:"RAF Ristorante, Prati, Roma",d:"Prati · ouvert le 25 au soir",what:"Restaurant du quartier de Prati, carte complète, cuisine continue pendant les fêtes.",why:"L'une des rares tables ouvertes le soir de Noël, à 10 min de métro de l'hôtel. Réservez.",f:[["Noël 2026","Ouvert le 25 de 12h à 00h30, à la carte"],["Chien","À demander"]],web:"https://www.ristoranteraf.it/",webl:"Site et réservation"},
 taverna:{n:"La Taverna dei Fori Imperiali",i:'assiette',q:"La Taverna dei Fori Imperiali, Via della Madonna dei Monti 9, Roma",d:"Monti · trattoria familiare",what:"Petite trattoria familiale tenue par la même famille depuis des décennies, cuisine romaine faite maison.",why:"À 5 min du Colisée et du Forum, mais fréquentée par les Romains. Pâtes maison, carbonara, cacio e pepe.",f:[["Réserver","Indispensable (salle petite). Le 26 est férié : faire confirmer l'ouverture."],["Chien","À demander"]]},
 romane:{n:"Romanè",i:'assiette:#5a2a22',q:"Romanè, Via Cipro 106, Roma",d:"Prati · 10 min à pied de l'hôtel",what:"Trattoria romaine recommandée par le guide Michelin : carte du jour selon le marché, grands classiques romains toujours à la carte.",why:"Excellente cuisine romaine sans touristes, juste à côté de l'hôtel.",f:[["Réserver","Conseillé · 26 férié : confirmer l'ouverture"],["Chien","À demander"]]},
 gensola:{n:"Osteria La Gensola",i:'assiette:#2f4f6f',q:"Osteria La Gensola, Piazza della Gensola 15, Roma",d:"Trastevere · cuisine romaine et poisson",what:"Osteria de Trastevere réputée pour la cuisine romaine et le poisson (carbonara, amatriciana, spaghetti alle vongole).",why:"Ouverte tous les jours, donc fiable un dimanche de fêtes. Un peu plus chic que la moyenne.",f:[["Réserver","Oui, à l'avance"],["Chien","À demander"]]},
@@ -268,8 +269,8 @@ quartier:{t:"Quartiers",d:"Où flâner et manger.",ids:['trastevere','monti','q_
 place:{t:"Places",d:"Les places à traverser.",ids:['stpierre','navona','espagne','popolo','campidoglio']},
 vue:{t:"Points de vue",d:"À garder pour le coucher du soleil (~16h45).",ids:['gianicolo','pincio','campidoglio','aventin','espagne']},
 parc:{t:"Parcs",d:"Pour le chien.",ids:['villaborghese','pincio','gianicolo','aventin','appia']},
-resto:{t:"Restaurants",d:"Cuisine romaine typique, choisis pour éviter les attrape-touristes.",ids:['taverna','romane','gensola','seu','flavio','armando','enzo','felice','mama']},
-encas:{t:"Cafés, glaces, en-cas",d:"Les pauses gourmandes.",ids:['eustachio','giolitti','roscioli','bonci','suppli']},
+resto:{t:"Restaurants",d:"Cuisine romaine typique, choisis pour éviter les attrape-touristes.",ids:['raf','taverna','romane','gensola','flavio','armando','enzo','felice']},
+encas:{t:"Cafés, glaces, en-cas",d:"Les pauses gourmandes.",ids:['mama','eustachio','roscioli','bonci','suppli']},
 liste:{t:"Votre liste",d:"Les restos de votre liste non retenus dans le programme, avec ce que j'en sais. Vérifiez avis et horaires via Google Maps.",ids:[]},
 };
 
@@ -277,38 +278,43 @@ liste:{t:"Votre liste",d:"Les restos de votre liste non retenus dans le programm
 /* trajet: mv(a,b,[[mode,texte],...]) — mode: walking | transit | driving (taxi) ; la 1re option est la conseillée */
 const mv=(a,b,o)=>({a,b,o});
 const D=[
-{id:'j1',ph:'trevi',tab:'Ven 25',date:'Vendredi 25 décembre',t:"Arrivée et Noël tranquille",sub:"Tout est fermé : on se pose, on se balade avec le chien dans Rome illuminée.",chips:[['Avec le chien','dog'],['~3 km à pied','']],il:'avion',
+{id:'j1',ph:'trevi',tab:'Ven 25',date:'Vendredi 25 décembre',t:"Noël à pied, en plein air",sub:"Journée tranquille avec le chien : uniquement des lieux en extérieur et gratuits, illuminés pour Noël. Raccourcis possibles en taxi si vous êtes fatigués. Fin vers 22h.",chips:[['Avec le chien','dog'],['Gratuit','' ],['~4 km à pied','']],il:'avion',
 s:[["09:00",null,"Vol Paris → Rome Fiumicino","Arrivée vers 11h15. Muselière dans le sac (obligatoire dans les transports).",1],
 mv("Aeroporto di Roma Fiumicino",HOTEL,[['driving',"Taxi blanc officiel · ~45 min · ~55 € (tarif fixe centre, faites confirmer pour l'hôtel)"],['transit',"Leonardo Express → Termini (32 min, 14 €), puis métro A → Cipro (~20 min)"],['transit',"Navette bus SIT jusqu'au Vatican (Via Crescenzio) · ~1h · env. 7 € · chien à vérifier"]]),
-["13:00",'hotel',null,"Déposez les bagages (chambre à partir de 15h).",1],
-["13:15",'mama',null,"Déjeuner à l'hôtel (réservé).",1],
-["15:00",null,"Check-in et repos","Petite sieste après le voyage.",1],
-mv(HOTEL,"Piazza San Pietro",[['walking',"À pied · ~20 min"],['transit',"Métro A Cipro → Ottaviano + 10 min à pied"],['driving',"Taxi · ~8 min · ~10 €"]]),
-["16:00",'stpierre',null,"Sapin et crèche géante. Plus calme qu'au matin.",1],
-mv("Piazza San Pietro","Ponte Sant'Angelo, Roma",[['walking',"À pied · 10 min par la Via della Conciliazione"],['transit',"Bus 40 ou 64 (1-2 arrêts)"],['driving',"Taxi · 5 min"]]),
-["16:40",'stange',null,"Traversez le pont au coucher du soleil.",1],
-mv("Ponte Sant'Angelo, Roma","Piazza Navona, Roma",[['walking',"À pied · 10 min"],['transit',"Bus 40 ou 64 → Corso Vittorio Emanuele"],['driving',"Taxi · 5 min"]]),
-["17:00",'navona',null,"Marché de Noël et lumières.",1],
-mv("Piazza Navona, Roma","Pantheon, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
-["17:45",'pantheon',null,"Vu de l'extérieur ce soir (fermé le 25).",1],
-mv("Pantheon, Roma","Fontana di Trevi, Roma",[['walking',"À pied · 8 min"],['transit',"Bus (voir trajet) · ~10 min"],['driving',"Taxi · 5 min"]]),
-["18:15",'trevi',null,"Illuminée. 2 € pour descendre au bassin (carte bancaire). Jetez votre pièce !",1],
-mv("Fontana di Trevi, Roma",HOTEL,[['transit',"Métro A Barberini → Ottaviano · 15 min + 10 min à pied"],['driving',"Taxi · ~15 min · ~15 €"],['walking',"À pied · ~45 min (en longeant le Tibre)"]]),
-["20:00",'mama',null,"Dîner à l'hôtel (réservé), ou trattoria confirmée ouverte le 25 au soir.",1]]},
-{id:'j2',ph:'colisee',tab:'Sam 26',date:'Samedi 26 décembre',t:"Rome antique",sub:"Colisée, Monti, Forum, puis vue sur le Forum au coucher du soleil. Le chien reste à l'hôtel l'après-midi.",chips:[['Sans le chien','nodog'],['Réservation : Colisée','']],il:'colisee',
-s:[["10:30",null,"Balade du chien dans Prati","Puis il reste à la chambre.",1],
-mv(HOTEL,"Colosseo, Roma",[['transit',"Métro A Cipro → Termini, puis B → Colosseo · ~30 min"],['driving',"Taxi · ~25 min · ~20 €"],['transit',"Bus (voir trajet) · ~40 min"]]),
-["11:30",'colisee',null,"Créneau réservé 11h30 · 1h15 de visite.",0],
-mv("Colosseo, Roma","Via della Madonna dei Monti 9, Roma",[['walking',"À pied · 8 min"],['driving',"Taxi · 5 min"]]),
-["13:00",'taverna',null,"Déjeuner (réservé). Puis café sur la Piazza della Madonna dei Monti.",0],
-mv("Via della Madonna dei Monti 9, Roma","Foro Romano, Via della Salara Vecchia 5, Roma",[['walking',"À pied · 8 min → entrée Via della Salara Vecchia"],['driving',"Taxi · 5 min"]]),
-["14:30",'forum',null,"Même billet. Dernière entrée 15h30, on sort vers 16h15.",0],
-mv("Foro Romano, Roma","Piazza del Campidoglio, Roma",[['walking',"À pied · 5 min"]]),
-["16:30",'campidoglio',null,"Coucher de soleil sur le Forum depuis la terrasse.",0],
-mv("Piazza del Campidoglio, Roma",HOTEL,[['driving',"Taxi depuis Piazza Venezia · ~20 min · ~18 €"],['transit',"Bus 40 ou 64 de Piazza Venezia → Borgo, puis 15 min à pied"],['transit',"Métro B Colosseo → Termini → A Cipro · ~35 min"]]),
-["18:00",null,"Retour à l'hôtel","Balade du chien, piscine ou sauna du Mama Bath.",1],
+["12:45",'hotel',null,"Déposez les bagages (chambre à partir de 15h).",1],
 mv(HOTEL,"Romanè, Via Cipro 106, Roma",[['walking',"À pied · 10 min"],['driving',"Taxi · 5 min"]]),
-["20:00",'romane',null,"Dîner (réservé).",null]]},
+["13:15",'romane',null,"Déjeuner de Noël (réservé). Ouvert tous les jours des fêtes les années passées : confirmez.",1],
+["15:00",null,"Check-in et pause","Une heure de repos à l'hôtel.",1],
+mv(HOTEL,"Piazza San Pietro",[['walking',"À pied · ~20 min"],['transit',"Métro A Cipro → Ottaviano + 10 min à pied"],['driving',"Taxi · ~8 min · ~10 €"]]),
+["16:00",'stpierre',null,"Sapin et crèche géante, gratuit.",1],
+mv("Piazza San Pietro","Ponte Sant'Angelo, Roma",[['walking',"À pied · 10 min par la Via della Conciliazione"],['transit',"Bus 40 ou 64 (1-2 arrêts)"],['driving',"Taxi · 5 min"]]),
+["16:35",'stange',null,"Le pont des anges au coucher du soleil (16h45). Extérieur seulement.",1],
+mv("Ponte Sant'Angelo, Roma","Piazza Navona, Roma",[['walking',"À pied · 10 min"],['transit',"Bus 40 ou 64 → Corso Vittorio Emanuele"],['driving',"Taxi · 5 min"]]),
+["17:00",'navona',null,"Fontaine des Quatre-Fleuves, lumières, marché de Noël (certains stands fermés le 25).",1],
+mv("Piazza Navona, Roma","Pantheon, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
+["17:40",'pantheon',null,"La façade illuminée et l'éléphant du Bernin juste derrière (Piazza della Minerva).",1],
+mv("Pantheon, Roma","Fontana di Trevi, Roma",[['walking',"À pied · 8 min"],['transit',"Bus (voir trajet) · ~10 min"],['driving',"Taxi · 5 min"]]),
+["18:10",'trevi',null,"Vue gratuite depuis la place. Pour approcher du bassin : 2 € (facultatif).",1],
+mv("Fontana di Trevi, Roma","Piazza di Spagna, Roma",[['walking',"À pied · 10 min par les rues illuminées"],['transit',"Métro A Barberini → Spagna (1 arrêt)"],['driving',"Taxi · 5 min"]]),
+["18:45",'espagne',null,"L'escalier et la Via dei Condotti illuminés pour Noël.",1],
+mv("Piazza di Spagna, Roma","RAF Ristorante, Prati, Roma",[['transit',"Métro A Spagna → Ottaviano · 10 min"],['driving',"Taxi · ~12 min · ~12 €"]]),
+["20:00",'raf',null,"Dîner de Noël (réservé). Ouvert le 25 au soir.",1],
+["22:00",null,"Retour à l'hôtel","À pied.",1]]},
+{id:'j2',ph:'colisee',tab:'Sam 26',date:'Samedi 26 décembre',t:"Rome antique",sub:"Matin et déjeuner sans le chien (Colisée, Forum, Monti), fin d'après-midi et soirée avec lui à Prati.",chips:[['Matin sans le chien','nodog'],['Fin de journée avec','dog'],['Réservation : Colisée','']],il:'colisee',
+s:[["10:15",null,"Petit-déjeuner puis balade du chien","Il reste ensuite à la chambre jusqu'à ~16h30.",1],
+mv(HOTEL,"Colosseo, Roma",[['transit',"Métro A Cipro → Termini, puis B → Colosseo · ~30 min"],['driving',"Taxi · ~25 min · ~20 €"],['transit',"Bus (voir trajet) · ~40 min"]]),
+["11:30",'colisee',null,"Créneau réservé 11h30 · ~1h15. En sortant : l'Arc de Constantin (gratuit).",0],
+mv("Colosseo, Roma","Foro Romano, Via della Salara Vecchia 5, Roma",[['walking',"À pied · 10 min par la Via dei Fori Imperiali"],['driving',"Taxi · 5 min"]]),
+["12:50",'forum',null,"Forum et Palatin, même billet · ~1h30.",0],
+mv("Foro Romano, Roma","Via della Madonna dei Monti 9, Roma",[['walking',"À pied · 8 min"],['driving',"Taxi · 5 min"]]),
+["14:30",'taverna',null,"Déjeuner (réservé ; jour férié : confirmez). Puis café sur la Piazza della Madonna dei Monti.",0],
+mv("Via della Madonna dei Monti 9, Roma",HOTEL,[['transit',"Métro B Cavour → Termini → A Cipro · ~30 min"],['driving',"Taxi · ~20 min · ~18 €"]]),
+["16:30",null,"Retour, on récupère le chien","Balade au coucher du soleil dans Prati.",1],
+mv(HOTEL,"Piazza Giuseppe Mazzini, Roma",[['walking',"À pied · ~20 min"],['transit',"Bus (voir trajet)"],['driving',"Taxi · 8 min"]]),
+["17:30",'h_mazzini',null,"Le petit marché de Noël du quartier, avec le chien.",1],
+mv("Piazza Giuseppe Mazzini, Roma","Velavevodetto ai Quiriti, Piazza dei Quiriti, Roma",[['walking',"À pied · ~12 min"],['driving',"Taxi · 5 min"]]),
+["20:00",'flavio',null,"Dîner (réservé).",1],
+mv("Piazza dei Quiriti, Roma",HOTEL,[['walking',"À pied · ~15 min"],['driving',"Taxi · 5 min"]])]},
 {id:'j3',ph:'trastevere',tab:'Dim 27',date:'Dimanche 27 décembre',t:"Puces de Porta Portese et Trastevere",sub:"La journée marché et balade, avec le chien du début à la fin.",chips:[['Avec le chien','dog'],['Marché aux puces','']],il:'puces',
 s:[mv(HOTEL,"Piazza di Porta Portese, Roma",[['driving',"Taxi · ~20 min · ~20 € (le plus simple avec le chien)"],['transit',"Bus 23 depuis Prati jusqu'à Porta Portese · ~35 min"],['transit',"Métro A → Termini, puis tram 8 · ~45 min"]]),
 ["11:00",'portaportese',null,"Le marché aux puces. Il ferme vers 14h.",1],
@@ -321,23 +327,23 @@ mv("Piazza di Santa Maria in Trastevere, Roma","Terrazza del Gianicolo, Roma",[[
 mv("Terrazza del Gianicolo, Roma","Piazza di Santa Maria in Trastevere, Roma",[['walking',"À pied · 15 min (descente)"],['transit',"Bus 115"],['driving',"Taxi · ~8 min"]]),
 ["17:30",null,"Apéritif à Trastevere","Un spritz en terrasse, avec le chien.",1],
 mv("Piazza di Santa Maria in Trastevere, Roma","Seu Pizza Illuminati, Via Angelo Bargoni 10, Roma",[['walking',"À pied · 12 min"],['transit',"Tram 8 · 3 arrêts"],['driving',"Taxi · 5 min"]]),
-["19:30",'seu',null,"Dîner pizza (réservé).",1],
+["19:30",'seu',null,"Dîner pizza (réservé). Taxi retour vers 21h30.",1],
 mv("Via Angelo Bargoni 10, Roma",HOTEL,[['driving',"Taxi · ~20 min · ~20 €"],['transit',"Tram 8 → Largo Argentina, puis bus 40/64 et marche · ~45 min"]])]},
-{id:'j4',ph:'basilique',tab:'Lun 28',date:'Lundi 28 décembre',t:"Marché Trionfale et Vatican",sub:"Matin au marché avec le chien, après-midi au Vatican, à 15 min de l'hôtel.",chips:[['Matin avec le chien','dog'],['Après-midi sans','nodog'],['Réservation : Vatican','']],il:'musee',
+{id:'j4',ph:'basilique',tab:'Lun 28',date:'Lundi 28 décembre',t:"Marché Trionfale et Vatican",sub:"Petit-déjeuner au Mama Shelter, puis matin au marché avec le chien, après-midi au Vatican, à 15 min de l'hôtel.",chips:[['Matin avec le chien','dog'],['Après-midi sans','nodog'],['Réservation : Vatican','']],il:'musee',
 s:[mv(HOTEL,"Mercato Trionfale, Via Andrea Doria 41, Roma",[['walking',"À pied · ~10 min"],['transit',"Métro A → Cipro, sortie Via Andrea Doria"],['driving',"Taxi · 5 min"]]),
 ["11:00",'trionfale',null,"Goûtez et faites vos courses (pecorino, guanciale).",1],
 mv("Mercato Trionfale, Roma","Pizzarium Bonci, Via della Meloria 43, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 3 min (inutile)"]]),
 ["12:30",'bonci',null,"Pizza à la part, dehors avec le chien.",1],
 mv("Via della Meloria 43, Roma",HOTEL,[['walking',"À pied · 10 min"],['driving',"Taxi · 5 min"]]),
-["13:15",null,"Le chien rentre à la chambre","Tenue : épaules et genoux couverts.",0],
+["13:15",null,"Le chien rentre à la chambre (jusqu'à ~18h)","Tenue : épaules et genoux couverts.",0],
 mv(HOTEL,"Musei Vaticani, Viale Vaticano, Roma",[['walking',"À pied · 15 min"],['transit',"Métro A → Cipro + 5 min à pied"],['driving',"Taxi · 5 min"]]),
 ["14:00",'vatican',null,"Créneau 14h réservé · ~3h.",0],
 mv("Musei Vaticani, Roma","Basilica di San Pietro",[['walking',"À pied · 15 min le long des remparts"],['transit',"Bus 49 / 32 (voir trajet)"],['driving',"Taxi · 5 min"]]),
 ["17:15",'basilique',null,"File de sécurité puis la Pietà.",0],
 mv("Piazza San Pietro",HOTEL,[['walking',"À pied · 20 min"],['transit',"10 min à pied → métro Ottaviano → Cipro"],['driving',"Taxi · 8 min"]]),
 ["18:30",null,"Retour et balade du chien","",1],
-mv(HOTEL,"Velavevodetto ai Quiriti, Piazza dei Quiriti, Roma",[['walking',"À pied · ~15 min"],['transit',"Métro A Cipro → Ottaviano + 5 min"],['driving',"Taxi · 5 min"]]),
-["20:00",'flavio',null,"Dîner (réservé).",null]]},
+mv(HOTEL,"Trattoria Cacio e Pepe, Via Giuseppe Avezzana 11, Roma",[['walking',"À pied · ~25 min"],['transit',"Métro A Cipro → Lepanto + 10 min"],['driving',"Taxi · ~10 min"]]),
+["20:00",'r_cacioepepe',null,"Dîner simple de quartier, tables dehors avec le chien. Retour vers 22h.",1]]},
 {id:'j5',ph:'pantheon',tab:'Mar 29',date:'Mardi 29 décembre',t:"Centre historique",sub:"Marché, places, Panthéon, Trevi, Espagne, Pincio. Tout se fait à pied, avec le chien.",chips:[['Avec le chien','dog'],['~5 km à pied','']],il:'pantheon',
 s:[mv(HOTEL,"Campo de' Fiori, Roma",[['driving',"Taxi · ~15 min · ~15 €"],['transit',"Bus 40 ou 64 depuis le Borgo · ~30 min"],['walking',"À pied · ~40 min en longeant le Tibre (belle balade)"]]),
 ["11:00",'campo',null,"Le marché en plein air (jusqu'à 13h). Option : 5 min de plus pour le Ghetto juif.",1],
@@ -357,7 +363,7 @@ mv("Trinità dei Monti, Roma","Terrazza del Pincio, Roma",[['walking',"À pied �
 mv("Piazza del Popolo, Roma",HOTEL,[['transit',"Métro A Flaminio → Ottaviano · 10 min + 10 min à pied"],['driving',"Taxi · ~15 min · ~15 €"],['walking',"À pied · ~40 min"]]),
 ["18:00",null,"Repos à l'hôtel","",1],
 mv(HOTEL,"Da Enzo al 29, Via dei Vascellari 29, Roma",[['driving',"Taxi · ~20 min · ~18 €"],['transit',"Métro A → Termini, puis tram 8 · ~45 min"]]),
-["20:00",'enzo',null,"Dernier dîner (réservé).",null]]},
+["19:45",'enzo',null,"Dernier dîner (réservé). Taxi retour vers 21h45.",null]]},
 {id:'j6',ph:'aventin',tab:'Mer 30',date:'Mercredi 30 décembre',t:"Testaccio et départ",sub:"Selon l'heure de votre vol. Check-out à midi : laissez les bagages à l'hôtel.",chips:[['Avec le chien','dog']],il:'aventin',
 s:[["10:30",null,"Check-out","Bagages à la consigne de l'hôtel.",1],
 mv(HOTEL,"Mercato di Testaccio, Roma",[['driving',"Taxi · ~20 min · ~20 €"],['transit',"Métro A → Termini, puis B → Piramide + 10 min à pied · ~40 min"],['transit',"Bus 23 jusqu'à Testaccio · ~40 min"]]),
@@ -372,6 +378,149 @@ mv(HOTEL,"Aeroporto di Roma Fiumicino",[['driving',"Taxi · ~45 min · ~55 €"]
 alt:"Vol avant 15h ? Remplacez la journée par une dernière balade dans Prati et un café, puis taxi pour l'aéroport 3h avant le décollage."},
 ];
 
+/* ---- Lieux supplémentaires ---- */
+/* [id, catégorie, nom, dessin, ligne de sous-titre, c'est quoi, pourquoi y aller, recherche Google Maps, recherche photo, article wikipedia [lang,titre]] */
+const MORE=[
+/* ---- Monuments ---- */
+['m_palatin','monument',"Palatin",'forum',"Rome antique · billet du Colisée","La colline où, selon la légende, Romulus fonda Rome, devenue le quartier des palais impériaux.","Ruines immenses, jardins et vue plongeante sur le Forum et le Circus Maximus. Inclus dans le billet du Colisée.","Palatino, Roma","Palatine Hill Rome",['en','Palatine_Hill']],
+['m_arc','monument',"Arc de Constantin",'forum',"À côté du Colisée · gratuit","Arc de triomphe de 315 apr. J.-C., le plus grand conservé à Rome.","Visible gratuitement en sortant du Colisée.","Arco di Costantino, Roma","Arch of Constantine",['en','Arch_of_Constantine']],
+['m_circo','monument',"Circus Maximus",'forum',"Rome antique · gratuit","L'immense hippodrome des courses de chars (jusqu'à 150 000 spectateurs), aujourd'hui une grande pelouse.","Promenade gratuite au pied du Palatin, idéale avec le chien.","Circo Massimo, Roma","Circus Maximus Rome",['en','Circus_Maximus']],
+['m_trajan','monument',"Forums impériaux et marchés de Trajan",'forum',"Via dei Fori Imperiali","Les forums construits par les empereurs, la colonne Trajane et le « centre commercial » antique de Trajan, sur plusieurs étages.","Se voient gratuitement depuis la Via dei Fori Imperiali. Le musée des marchés de Trajan est payant.","Mercati di Traiano, Roma","Trajan's Market",['en',"Trajan's_Market"]],
+['m_vittoriano','monument',"Vittoriano (Altare della Patria)",'piazza:#dfe6ee',"Piazza Venezia","Monument de marbre blanc géant élevé à la gloire du premier roi d'Italie, surnommé « la machine à écrire » par les Romains.","Terrasse panoramique (ascenseur payant) avec une des plus belles vues sur Rome.","Vittoriano, Piazza Venezia, Roma","Altare della Patria",['en','Victor_Emmanuel_II_Monument']],
+['m_argentina','monument',"Largo di Torre Argentina",'forum',"Centre · gratuit","Quatre temples de la République romaine, là où Jules César fut assassiné. Aujourd'hui aussi un refuge pour chats.","Arrêt rapide et gratuit en plein centre.","Largo di Torre Argentina, Roma","Largo di Torre Argentina",['en','Largo_di_Torre_Argentina']],
+['m_marcello','monument',"Théâtre de Marcellus",'colisee',"Près du Ghetto · gratuit","Théâtre antique inauguré par Auguste, qui a inspiré le Colisée, transformé en palais habité.","Superbe au coucher du soleil, sur le chemin du Ghetto.","Teatro di Marcello, Roma","Theatre of Marcellus",['en','Theatre_of_Marcellus']],
+['m_auguste','monument',"Mausolée d'Auguste",'chateau',"Piazza Augusto Imperatore · sur réservation","Le tombeau circulaire du premier empereur, rouvert au public après restauration.","Visite courte et impressionnante, réservation sur le site de la ville.","Mausoleo di Augusto, Roma","Mausoleum of Augustus",['en','Mausoleum_of_Augustus']],
+['m_arapacis','monument',"Ara Pacis",'musee',"Musée · bord du Tibre","Autel de la Paix d'Auguste aux reliefs sculptés, protégé dans un pavillon moderne.","Pour les amateurs d'art romain, à côté du mausolée d'Auguste.","Museo dell'Ara Pacis, Roma","Ara Pacis",['en','Ara_Pacis']],
+['m_bocca','monument',"Bouche de la Vérité",'fontaine',"Santa Maria in Cosmedin","Masque de marbre antique : la légende dit qu'il mord la main des menteurs (film Vacances romaines).","Photo rapide, file d'attente courte en hiver.","Bocca della Verità, Roma","Bocca della Verità",['en','Bocca_della_Verità']],
+['m_pyramide','monument',"Pyramide de Cestius",'forum',"Testaccio · vue de l'extérieur","Pyramide funéraire d'un magistrat romain (Iᵉʳ s. av. J.-C.). Juste à côté, le cimetière protestant où reposent Keats et Shelley.","Sur le chemin de Testaccio le 30.","Piramide Cestia, Roma","Pyramid of Cestius",['en','Pyramid_of_Cestius']],
+['m_ostia','monument',"Ostia Antica",'forum',"Excursion · 40 min en train","Le port de la Rome antique : une ville entière conservée, avec rues, maisons, thermes et théâtre.","Une demi-journée hors de Rome, si vous voulez une excursion.","Parco archeologico di Ostia antica","Ostia Antica",['en','Ostia_Antica']],
+['m_quattro','monument',"Fontaine des Quatre-Fleuves",'fontaine',"Piazza Navona","Chef-d'œuvre du Bernin : quatre géants représentent le Nil, le Gange, le Danube et le Rio de la Plata.","Au centre de Navona.","Fontana dei Quattro Fiumi, Roma","Fontana dei Quattro Fiumi",['en','Fontana_dei_Quattro_Fiumi']],
+['m_tortues','monument',"Fontaine des Tortues",'fontaine',"Ghetto · Piazza Mattei","Petite fontaine Renaissance pleine de charme, avec quatre jeunes garçons et des tortues en bronze.","Un bijou caché à 2 min du Ghetto.","Fontana delle Tartarughe, Roma","Fontana delle Tartarughe",['en','Fontana_delle_Tartarughe']],
+['m_barcaccia','monument',"Fontaine de la Barcaccia",'fontaine',"Place d'Espagne","Fontaine en forme de barque échouée, par Pietro Bernini (père du Bernin).","Au pied de l'escalier de la place d'Espagne.","Fontana della Barcaccia, Roma","Fontana della Barcaccia",['en','Fontana_della_Barcaccia']],
+['m_quirinale','monument',"Palais du Quirinal",'piazza:#e6dccb',"Résidence du président","Palais des papes puis des rois, aujourd'hui résidence du président de la République, sur la plus haute colline de Rome.","Belle place avec vue, relève de la garde. Visites intérieures sur réservation.","Palazzo del Quirinale, Roma","Palazzo del Quirinale",['en','Quirinal_Palace']],
+['m_acquedotti','monument',"Parc des Aqueducs",'aventin',"Excentré · métro A","Les arches des aqueducs romains au milieu d'une prairie, décor de La Grande Bellezza.","Superbe balade avec le chien, à 30 min en métro (Giulio Agricola).","Parco degli Acquedotti, Roma","Parco degli Acquedotti",['en','Parco_degli_Acquedotti']],
+/* ---- Musées ---- */
+['u_capitolins','musee',"Musées du Capitole",'musee',"Piazza del Campidoglio","Le plus ancien musée public du monde : la Louve, la statue équestre de Marc Aurèle, des Caravage, et une vue sur le Forum.","Le meilleur musée d'art antique après le Vatican, juste à côté du Forum.","Musei Capitolini, Roma","Capitoline Museums",['en','Capitoline_Museums']],
+['u_massimo','musee',"Palazzo Massimo (Musée national romain)",'musee',"Près de Termini","Fresques de la villa de Livie, mosaïques, le Boxeur au repos en bronze.","Chefs-d'œuvre antiques sans la foule.","Palazzo Massimo alle Terme, Roma","Palazzo Massimo alle Terme",['en','Palazzo_Massimo_alle_Terme']],
+['u_altemps','musee',"Palazzo Altemps",'musee',"Près de Navona","Palais Renaissance qui abrite des sculptures antiques célèbres (trône Ludovisi, Galate se suicidant).","Calme et élégant, à 2 min de Navona.","Palazzo Altemps, Roma","Palazzo Altemps",['en','Palazzo_Altemps']],
+['u_doria','musee',"Galerie Doria Pamphilj",'musee',"Via del Corso","Collection privée dans un palais princier : Vélasquez (Innocent X), Caravage, Titien, galerie des glaces.","Un des plus beaux palais de Rome, peu connu.","Galleria Doria Pamphilj, Roma","Galleria Doria Pamphilj",['en','Doria_Pamphilj_Gallery']],
+['u_barberini','musee',"Palazzo Barberini",'musee',"Galerie nationale d'art ancien","Palais baroque : la Fornarina de Raphaël, Judith et Holopherne du Caravage, plafond de Pierre de Cortone.","Superbe peinture italienne, près de Trevi.","Palazzo Barberini, Roma","Palazzo Barberini",['en','Palazzo_Barberini']],
+['u_spada','musee',"Galerie Spada",'musee',"Près de Campo de' Fiori","Petite galerie célèbre pour la fausse perspective de Borromini : un couloir de 8 m qui paraît en faire 35.","Visite rapide et amusante.","Galleria Spada, Roma","Galleria Spada",['en','Galleria_Spada']],
+['u_farnesina','musee',"Villa Farnesina",'musee',"Trastevere","Villa Renaissance décorée par Raphaël (Le Triomphe de Galatée).","Bijou de Trastevere, à visiter le 27 si vous avez une heure.","Villa Farnesina, Roma","Villa Farnesina",['en','Villa_Farnesina']],
+['u_giulia','musee',"Villa Giulia (musée étrusque)",'musee',"Villa Borghese","Le grand musée des Étrusques : le Sarcophage des Époux.","Pour les passionnés d'Antiquité.","Museo Nazionale Etrusco di Villa Giulia","Villa Giulia",['en','Villa_Giulia']],
+['u_gnam','musee',"Galerie nationale d'art moderne",'musee',"Villa Borghese","Art des XIXᵉ et XXᵉ siècles : Klimt, Van Gogh, Modigliani, De Chirico.","Au bord du parc de la Villa Borghèse.","Galleria Nazionale d'Arte Moderna, Roma","Galleria Nazionale d'Arte Moderna",['en',"Galleria_Nazionale_d'Arte_Moderna"]],
+['u_maxxi','musee',"MAXXI",'musee',"Flaminio · art contemporain","Musée d'art contemporain dans un bâtiment spectaculaire de Zaha Hadid.","Pour changer de siècle.","MAXXI, Via Guido Reni 4A, Roma","MAXXI Rome",['en','MAXXI']],
+['u_montemartini','musee',"Centrale Montemartini",'musee',"Ostiense","Statues antiques exposées dans une ancienne centrale électrique, au milieu des machines.","Original et peu fréquenté.","Centrale Montemartini, Roma","Centrale Montemartini",['en','Centrale_Montemartini']],
+['u_keats','musee',"Maison de Keats et Shelley",'musee',"Place d'Espagne","Maison où mourut le poète John Keats, au pied de l'escalier.","Petite visite pour les amateurs de littérature.","Keats-Shelley House, Roma","Keats-Shelley House",['en','Keats–Shelley_Memorial_House']],
+['u_terme','musee',"Thermes de Dioclétien",'forum',"Près de Termini","Les plus grands thermes antiques, transformés en partie en église par Michel-Ange.","Cloître et salles antiques, souvent calmes.","Terme di Diocleziano, Roma","Baths of Diocletian",['en','Baths_of_Diocletian']],
+/* ---- Églises ---- */
+['e_paul','eglise',"Saint-Paul-hors-les-Murs",'dome:#e3e8ee',"Basilique papale · Ostiense","La deuxième plus grande basilique de Rome, avec les portraits de tous les papes et un magnifique cloître.","Une des quatre basiliques majeures, un peu excentrée (métro B).","Basilica di San Paolo fuori le Mura","Basilica of Saint Paul Outside the Walls",['en','Basilica_of_Saint_Paul_Outside_the_Walls']],
+['e_luigi','eglise',"Saint-Louis-des-Français",'dome:#ece4d8',"Près de Navona · gratuit","L'église des Français à Rome, avec trois tableaux du Caravage sur saint Matthieu.","Caravage gratuit, à 2 min du Panthéon. À glisser le 29.","San Luigi dei Francesi, Roma","San Luigi dei Francesi",['en','San_Luigi_dei_Francesi']],
+['e_agostino','eglise',"Sant'Agostino",'dome:#e8e0d0',"Près de Navona · gratuit","Église Renaissance avec la Madone des pèlerins du Caravage.","Un autre Caravage gratuit, à 3 min de Saint-Louis.","Basilica di Sant'Agostino, Roma","Sant'Agostino Rome",['en',"Sant'Agostino,_Rome"]],
+['e_popolo','eglise',"Santa Maria del Popolo",'dome:#e5e5dc',"Piazza del Popolo · gratuit","Deux Caravage (Conversion de saint Paul, Crucifixion de saint Pierre) et une chapelle de Raphaël.","Sur la Piazza del Popolo, à la fin de votre 29.","Santa Maria del Popolo, Roma","Santa Maria del Popolo",['en','Santa_Maria_del_Popolo']],
+['e_minerva','eglise',"Santa Maria sopra Minerva",'dome:#2b3a6a',"Derrière le Panthéon · gratuit","La seule église gothique de Rome, voûte bleue étoilée, Christ de Michel-Ange. Devant : l'éléphant du Bernin.","À 1 min du Panthéon.","Santa Maria sopra Minerva, Roma","Santa Maria sopra Minerva",['en','Santa_Maria_sopra_Minerva']],
+['e_ignazio','eglise',"Sant'Ignazio",'musee',"Centre · gratuit","Église baroque au plafond en trompe-l'œil vertigineux, avec une fausse coupole peinte.","Un miroir au sol permet d'admirer le plafond. Entre le Panthéon et Trevi.","Sant'Ignazio di Loyola, Roma","Sant'Ignazio Rome ceiling",['en',"Sant'Ignazio,_Rome"]],
+['e_gesu','eglise',"Il Gesù",'dome:#e9dfcf',"Centre · gratuit","L'église mère des Jésuites, modèle de tout le baroque, plafond spectaculaire.","Près de Largo Argentina.","Chiesa del Gesù, Roma","Church of the Gesù",['en','Church_of_the_Gesù']],
+['e_pietro','eglise',"Saint-Pierre-aux-Liens",'dome:#e6e1d6',"Monti · gratuit","Le Moïse de Michel-Ange, sculpté pour le tombeau de Jules II.","À 5 min du Colisée : parfait le 26.","San Pietro in Vincoli, Roma","Moses Michelangelo San Pietro in Vincoli",['en','San_Pietro_in_Vincoli']],
+['e_vittoria','eglise',"Santa Maria della Vittoria",'dome:#ebe2d2',"Près de Termini · gratuit","L'Extase de sainte Thérèse, sculpture la plus célèbre du Bernin.","Petite église, chef-d'œuvre baroque.","Santa Maria della Vittoria, Roma","Ecstasy of Saint Teresa",['en','Santa_Maria_della_Vittoria']],
+['e_clemente','eglise',"Basilique Saint-Clément",'musee',"Près du Colisée","Trois époques superposées : basilique médiévale, église du IVᵉ siècle en dessous, et temple de Mithra au fond.","Une descente fascinante dans le temps (sous-sols payants).","Basilica di San Clemente, Roma","San Clemente Rome",['en','Basilica_of_San_Clemente']],
+['e_cosmedin','eglise',"Santa Maria in Cosmedin",'dome:#e5ddcd',"Bouche de la Vérité","Petite église médiévale au clocher roman, abritant la Bouche de la Vérité.","Avec la Bouche de la Vérité.","Santa Maria in Cosmedin, Roma","Santa Maria in Cosmedin",['en','Santa_Maria_in_Cosmedin']],
+['e_prassede','eglise',"Santa Prassede",'musee',"Près de Sainte-Marie-Majeure","Chapelle Saint-Zénon couverte de mosaïques dorées du IXᵉ siècle.","Bijou caché à 2 min de Sainte-Marie-Majeure.","Santa Prassede, Roma","Santa Prassede",['en','Santa_Prassede']],
+['e_sabina','eglise',"Santa Sabina",'dome:#e6e1d6',"Aventin · gratuit","Basilique paléochrétienne du Vᵉ siècle, lumineuse, avec une porte en bois sculpté d'origine.","À côté du jardin des Orangers, le 30.","Santa Sabina, Roma","Santa Sabina",['en','Santa_Sabina']],
+['e_capucins','eglise',"Crypte des Capucins",'musee',"Via Veneto · payant","Chapelles décorées avec les ossements de 3 700 moines.","Étrange et saisissant (pas pour tout le monde).","Cripta dei Cappuccini, Via Veneto 27, Roma","Capuchin Crypt",['en','Capuchin_Crypt']],
+['e_quattro','eglise',"Santi Quattro Coronati",'dome:#e6e1d6',"Celio","Monastère fortifié avec un cloître paisible et des fresques médiévales dans la chapelle Saint-Sylvestre.","Calme absolu, entre le Colisée et le Latran.","Santi Quattro Coronati, Roma","Santi Quattro Coronati",['en','Santi_Quattro_Coronati']],
+['e_cecilia','eglise',"Santa Cecilia in Trastevere",'dome:#e8dfcf',"Trastevere · gratuit","Église avec la statue émouvante de sainte Cécile par Maderno et une fresque de Cavallini.","Coin calme de Trastevere, le 27.","Santa Cecilia in Trastevere, Roma","Santa Cecilia in Trastevere",['en','Santa_Cecilia_in_Trastevere']],
+['e_carlino','eglise',"San Carlo alle Quattro Fontane",'dome:#efe8dc',"Quirinal · gratuit","Petite église de Borromini à la coupole ovale, chef-d'œuvre du baroque.","À 2 min de Sant'Andrea al Quirinale du Bernin.","San Carlo alle Quattro Fontane, Roma","San Carlo alle Quattro Fontane",['en','San_Carlo_alle_Quattro_Fontane']],
+['e_aracoeli','eglise',"Santa Maria in Aracoeli",'dome:#e5ddcd',"Capitole · gratuit","Église au sommet d'un grand escalier de 124 marches, plafond doré. Grande crèche à Noël.","À côté du Capitole, le 26.","Santa Maria in Aracoeli, Roma","Santa Maria in Aracoeli",['en','Santa_Maria_in_Aracoeli']],
+/* ---- Places ---- */
+['l_venezia','place',"Piazza Venezia",'piazza',"Carrefour central","La grande place au pied du Vittoriano, point de départ de la Via del Corso.","Point de repère pour les bus.","Piazza Venezia, Roma","Piazza Venezia",['en','Piazza_Venezia']],
+['l_farnese','place',"Piazza Farnese",'piazza:#e8d9c2',"Près de Campo de' Fiori","Place élégante devant le palais Farnèse (ambassade de France), avec deux fontaines en baignoires antiques.","Plus calme que Campo de' Fiori, à 1 min.","Piazza Farnese, Roma","Piazza Farnese",['en','Piazza_Farnese']],
+['l_minerva','place',"Piazza della Minerva",'piazza:#e0d6c6',"Derrière le Panthéon","Le petit éléphant du Bernin portant un obélisque égyptien.","Photo rapide en sortant du Panthéon.","Piazza della Minerva, Roma","Elephant and Obelisk Rome",['en','Elephant_and_Obelisk']],
+['l_repubblica','place',"Piazza della Repubblica",'piazza:#d9e2ea',"Près de Termini","Grande place en hémicycle avec la fontaine des Naïades.","Sur le chemin du Palazzo Massimo.","Piazza della Repubblica, Roma","Piazza della Repubblica Rome",['en','Piazza_della_Repubblica,_Rome']],
+['l_mattei','place',"Piazza Mattei",'piazza:#e6dccb',"Ghetto","Petite place avec la fontaine des Tortues.","Moment de calme dans le Ghetto.","Piazza Mattei, Roma","Piazza Mattei",['it','Piazza_Mattei']],
+['l_trilussa','place',"Piazza Trilussa",'piazza:#ead4b8',"Trastevere","Place animée au bout du Ponte Sisto, point de rendez-vous du soir.","Entrée de Trastevere en venant du centre.","Piazza Trilussa, Roma","Piazza Trilussa",['it','Piazza_Trilussa']],
+['l_borgo','place',"Borgo Pio",'rue:#ecd3b6',"Entre Vatican et Saint-Ange","Petites rues piétonnes entre le Vatican et le château, avec cafés et boulangeries.","Sur le chemin entre votre hôtel et Saint-Ange.","Borgo Pio, Roma","Borgo Pio Rome",['it','Borgo_Pio']],
+/* ---- Points de vue ---- */
+['v_zodiaco','vue',"Belvédère du Zodiaco (Monte Mario)",'vue:#e8b088',"Au-dessus de Prati · 15 min en taxi","Le point naturel le plus haut de Rome (139 m), avec un panorama sur toute la ville.","Le plus proche de votre hôtel, idéal pour un coucher de soleil avec le chien.","Zodiaco, Viale del Parco Mellini, Roma","Monte Mario Rome view",['it','Monte_Mario']],
+['v_coupole','vue',"Coupole de Saint-Pierre",'dome',"Vatican · payant","551 marches (ou ascenseur jusqu'à mi-hauteur) pour une vue à 360° sur la place Saint-Pierre et Rome.","La vue la plus spectaculaire de Rome, le 28 si vous avez l'énergie.","Cupola di San Pietro","St. Peter's Square from dome",['en',"St._Peter's_Basilica"]],
+['v_aranci','vue',"Trou de serrure de Malte",'aventin',"Aventin","Par la serrure du portail des Chevaliers de Malte, la coupole de Saint-Pierre apparaît parfaitement encadrée.","Le 30, à côté du jardin des Orangers.","Buco della Serratura, Piazza dei Cavalieri di Malta, Roma","Aventine keyhole Rome",['en','Piazza_dei_Cavalieri_di_Malta']],
+['v_terrazza','vue',"Terrasse du Vittoriano",'vue:#f2a06a',"Piazza Venezia · payant","Ascenseur panoramique jusqu'au sommet du Vittoriano, vue à 360°.","Vue sur le Forum, le Colisée et tout le centre.","Terrazza delle Quadrighe, Vittoriano, Roma","View from Vittoriano Rome",['en','Victor_Emmanuel_II_Monument']],
+/* ---- Parcs ---- */
+['k_pamphilj','parc',"Villa Doria Pamphilj",'aventin',"Monteverde · le plus grand parc","Le plus grand parc public de Rome, avec pins parasols, lac et villa.","Immense et calme, parfait pour le chien.","Villa Doria Pamphilj, Roma","Villa Doria Pamphili",['en','Villa_Doria_Pamphili']],
+['k_celimontana','parc',"Villa Celimontana",'aventin',"Celio · près du Colisée","Petit parc ombragé avec un obélisque, à 5 min du Colisée.","Pause verte au calme après le Colisée.","Villa Celimontana, Roma","Villa Celimontana",['en','Villa_Celimontana']],
+['k_torlonia','parc',"Villa Torlonia",'aventin',"Nomentano","Parc avec la villa de Mussolini et la Casina delle Civette, maison Art nouveau aux vitraux.","Original et peu touristique.","Villa Torlonia, Roma","Villa Torlonia Rome",['en','Villa_Torlonia,_Rome']],
+['k_ada','parc',"Villa Ada",'aventin',"Trieste / Salario","Grand parc sauvage avec un petit lac.","Excentré, mais le chien adorera.","Villa Ada, Roma","Villa Ada",['en','Villa_Ada']],
+['k_orto','parc',"Jardin botanique",'aventin',"Trastevere · payant","Jardin botanique au pied du Gianicolo, avec serres et bambouseraie.","Au calme, au cœur de Trastevere (chiens à vérifier).","Orto Botanico di Roma","Orto Botanico di Roma",['en','Botanical_Garden_of_Rome']],
+/* ---- Marchés ---- */
+['h_borghetto','marche',"Borghetto Flaminio",'puces',"Flaminio · dimanche","Marché vintage du dimanche dans un ancien dépôt : vêtements de créateurs, déco, antiquités.","Plus chic que Porta Portese. Possible le 27 au matin (à confirmer pendant les fêtes).","Mercatino Borghetto Flaminio, Piazza della Marina 32, Roma","Borghetto Flaminio market",null],
+['h_sannio','marche',"Marché de Via Sannio",'puces',"San Giovanni · lun-sam matin","Marché aux vêtements d'occasion et vintage, couvert, très bon marché.","Pour chiner des fringues.","Mercato di Via Sannio, Roma","Via Sannio market Rome",null],
+['h_monti','marche',"Mercato Monti",'puces',"Monti · week-end","Marché de créateurs et vintage du week-end, dans un hôtel du quartier Monti.","Le 26 après le Colisée, si ouvert pendant les fêtes.","Mercato Monti, Via Leonina 46, Roma","Mercato Monti Rome",null],
+['h_unita','marche',"Marché de l'Unità",'marche:#efe2cf',"Prati · Via Cola di Rienzo","Marché couvert de 1928 avec étals de produits frais et quelques comptoirs de street food.","À 15 min de l'hôtel, sur Via Cola di Rienzo.","Mercato dell'Unità, Via Cola di Rienzo, Roma","Mercato dell'Unità Roma",null],
+['h_mazzini','marche',"Marché de Noël de Piazza Mazzini",'marche:#f0dcd0',"Prati · jusqu'au 6 janvier","Petits chalets de Noël dans les jardins de la Piazza Mazzini.","Le marché de Noël le plus proche de votre hôtel, idéal un soir avec le chien.","Piazza Giuseppe Mazzini, Roma","Piazza Mazzini Roma",['it','Piazza_Giuseppe_Mazzini_(Roma)']],
+['h_coppelle','marche',"Marché de Piazza delle Coppelle",'marche:#f2e4cc',"Près du Panthéon · matin","Tout petit marché de fruits et légumes au cœur du centre historique.","Charmant et minuscule, à 2 min du Panthéon.","Piazza delle Coppelle, Roma","Piazza delle Coppelle",null],
+/* ---- Quartiers ---- */
+['q_borgo','quartier',"Borgo",'rue:#ecd3b6',"Entre Vatican et Tibre","Le quartier médiéval au pied du Vatican, avec le Passetto, le couloir secret des papes vers Saint-Ange.","Charmant le matin, très touristique dans la journée.","Borgo, Roma","Passetto di Borgo",['en','Borgo_(rione_of_Rome)']],
+['q_aventino','quartier',"Aventin",'aventin',"Colline chic et calme","Colline résidentielle verte et silencieuse : jardin des Orangers, trou de serrure, Santa Sabina.","La Rome la plus paisible, le 30.","Aventino, Roma","Aventine Hill",['en','Aventine_Hill']],
+['q_celio','quartier',"Celio",'rue:#e8cfb0',"Derrière le Colisée","Colline verte et calme derrière le Colisée, églises anciennes et Villa Celimontana.","Pour fuir la foule du Colisée.","Celio, Roma","Caelian Hill",['en','Caelian_Hill']],
+['q_ostiense','quartier',"Ostiense",'rue:#d8c4ae',"Street art et Eataly","Ancien quartier industriel : street art, Centrale Montemartini, Eataly, Gazometro.","Pour une Rome moderne et alternative.","Ostiense, Roma","Gazometro Ostiense",['en','Ostiense']],
+['q_garbatella','quartier',"Garbatella",'rue:#e7c8a6',"Cité-jardin des années 1920","Quartier populaire de petites maisons, cours et jardins, plein de charme.","Hors des sentiers battus, à côté d'Ostiense.","Garbatella, Roma","Garbatella",['en','Garbatella']],
+['q_pigneto','quartier',"Pigneto",'rue:#d9c0a8',"Est · vie nocturne","Quartier bohème cher à Pasolini, bars et street art. Gelateria Il Cannolo Siciliano.","Pour une soirée alternative, en métro C.","Pigneto, Roma","Pigneto",['en','Pigneto']],
+['q_parioli','quartier',"Parioli",'rue:#e8dcc8',"Quartier bourgeois","Quartier résidentiel huppé au nord de la Villa Borghese, villas et boutiques.","Peu d'intérêt touristique, sauf pour l'ambiance.","Parioli, Roma","Parioli",['en','Parioli']],
+/* ---- Restaurants ---- */
+['r_pennestri','resto',"Trattoria Pennestri",'assiette',"Ostiense · Bib Gourmand Michelin","Trattoria moderne d'une jeune équipe : carte du jour selon le marché et grands classiques romains.","Recommandée par le Michelin (Bib Gourmand) et le Gambero Rosso.","Trattoria Pennestri, Via Giovanni da Empoli 5, Roma","Cacio e pepe pasta",null],
+['r_trippa','resto',"L'Osteria della Trippa",'assiette:#5a2a22',"Trastevere · Bib Gourmand Michelin","Petite osteria de cuisine du Latium, spécialiste des abats et de la trippa alla romana.","Bib Gourmand du Michelin.","L'Osteria della Trippa, Via Goffredo Mameli 15, Roma","Trippa alla romana",null],
+['r_domenico','resto',"Domenico dal 1968",'assiette:#7a3b2e',"San Giovanni · sélection Michelin","Trattoria de quartier en bois, ambiance familiale, la tripe en vedette avec tous les classiques romains.","Sélectionnée parmi les meilleures trattorias de Rome par le Michelin.","Domenico dal 1968, Via Satrico 23, Roma","Rigatoni carbonara",null],
+['r_grappolo','resto',"Hosteria Grappolo d'Oro",'assiette',"Campo de' Fiori · sélection Michelin","Hosteria historique de la Piazza della Cancelleria, cuisine romaine soignée.","Recommandée par le Michelin, à 2 min de Campo de' Fiori : option pour le 29.","Hosteria Grappolo d'Oro, Piazza della Cancelleria 80, Roma","Saltimbocca alla romana",null],
+['r_roscioli','resto',"Roscioli Salumeria con Cucina",'assiette:#3a2a22',"Campo de' Fiori · institution","Épicerie fine et restaurant : carbonara célèbre, charcuteries, fromages et grande cave.","Primée par le Gambero Rosso pour sa cuisine de tradition. Réservation indispensable.","Roscioli Salumeria con Cucina, Via dei Giubbonari 21, Roma","Carbonara Roma",null],
+['r_casaletto','resto',"Da Cesare al Casaletto",'assiette:#2f6f4e',"Monteverde · trattoria de référence","Trattoria de quartier réputée pour ses fritti (boulettes, gnocchi frits) et ses pâtes.","Référence des trattorias romaines selon le Gambero Rosso. Excentrée (tram 8 terminus).","Da Cesare al Casaletto, Via del Casaletto 45, Roma","Polpette di bollito",null],
+['r_pellegrino','resto',"Cesare al Pellegrino",'assiette',"Centre · Via del Pellegrino","Version centrale de Cesare al Casaletto, mêmes classiques.","Ouvert les 25 et 26 décembre les années précédentes : à vérifier.","Cesare al Pellegrino, Roma","Fettuccine Roma",null],
+['r_checchino','resto',"Checchino dal 1887",'assiette:#5a2a22',"Testaccio · historique","Temple historique de la cuisine du « cinquième quart » (abats), face aux anciens abattoirs.","Pour goûter la vraie coda alla vaccinara.","Checchino dal 1887, Via di Monte Testaccio 30, Roma","Coda alla vaccinara",null],
+['r_monti','resto',"Trattoria Monti",'assiette',"Esquilino · cuisine des Marches","Trattoria familiale réputée pour ses tortelli et ses plats des Marches.","Très appréciée des Romains, près de Sainte-Marie-Majeure.","Trattoria Monti, Via di San Vito 13, Roma","Tortelli pasta",null],
+['r_santopalato','resto',"Santo Palato",'assiette:#2f4f6f',"Appio-Latino · cuisine romaine revisitée","La cheffe Sarah Cicolini revisite la cuisine romaine : carbonara, abats, plats de grand-mère.","L'une des tables romaines les plus réputées. Fermé autour de Noël les années passées : vérifier.","Santo Palato, Piazza Tarquinia 4, Roma","Roman cuisine",null],
+['r_teo','resto',"Trattoria Da Teo",'assiette:#3f7a3a',"Trastevere","Trattoria de Trastevere sur une petite place, classiques romains généreux.","Bonne alternative à Da Enzo, à réserver.","Trattoria Da Teo, Piazza dei Ponziani 7, Roma","Spaghetti Roma trattoria",null],
+['r_cacioepepe','resto',"Cacio e Pepe (Prati)",'assiette',"Prati · près de l'hôtel","Trattoria de quartier très simple, tables dehors, cuisine romaine à petits prix.","Ambiance 100 % locale à 15 min de votre hôtel.","Trattoria Cacio e Pepe, Via Giuseppe Avezzana 11, Roma","Tonnarelli cacio e pepe",null],
+['r_angelo','resto',"L'Osteria dell'Angelo",'assiette:#7a3b2e',"Prati · près de l'hôtel","Osteria romaine de Prati, menu fixe généreux.","Réservation demandée même le midi.","L'Osteria dell'Angelo, Via Giovanni Bettolo 24, Roma","Roman osteria",null],
+['r_benito','resto',"Da Benito e Gilberto",'assiette:#2f4f6f',"Borgo / Prati · poisson","Restaurant de poisson familial fondé en 1976, près du Vatican.","Pour une soirée poisson près de l'hôtel.","Da Benito e Gilberto, Via del Falco 19, Roma","Italian seafood dish",null],
+['r_sorpasso','resto',"Il Sorpasso",'assiette:#5a2a22',"Prati · bistrot","Bistrot-bar à vin de Prati, charcuteries, crus et plats du jour.","Bon pour un apéritif dînatoire près de l'hôtel.","Il Sorpasso, Via Properzio 31, Roma","Italian charcuterie board",null],
+['r_filettaro','resto',"Dar Filettaro a Santa Barbara",'pizza',"Campo de' Fiori · beignets de morue","Minuscule friterie historique : filets de morue frits, à manger avec une bière.","L'en-cas romain par excellence, le 29 près de Campo de' Fiori.","Dar Filettaro, Largo dei Librari 88, Roma","Filetti di baccalà",null],
+['r_nonnabetta','resto',"Nonna Betta",'assiette:#3f7a3a',"Ghetto · judéo-romain","Cuisine judéo-romaine : carciofi alla giudia (artichauts frits), fritures.","Le goût du Ghetto. Le 25 tombe un vendredi : fermé le soir (shabbat).","Nonna Betta, Via del Portico d'Ottavia 16, Roma","Carciofi alla giudia",null],
+['r_giggetto','resto',"Giggetto al Portico d'Ottavia",'assiette',"Ghetto · historique","Restaurant historique au pied des ruines du Portique d'Octavie, artichauts et fritures.","Terrasse face aux ruines.","Giggetto al Portico d'Ottavia, Roma","Portico d'Ottavia Rome",null],
+['r_piperno','resto',"Piperno",'assiette:#7a3b2e',"Ghetto · depuis 1860","Restaurant historique de la cuisine judéo-romaine.","Classique et élégant.","Piperno, Via Monte de' Cenci 9, Roma","Fried artichoke Roman Jewish",null],
+['r_trapizzino','resto',"Trapizzino",'pizza',"Testaccio et Trastevere · street food","Triangle de pizza blanche fourré aux plats romains mijotés (poulet cacciatora, boulettes…).","Street food inventée à Rome. Parfait avec le chien.","Trapizzino, Via Giovanni Branca 88, Roma","Trapizzino",null],
+/* ---- Pizzerias ---- */
+['z_remo','pizza',"Pizzeria Da Remo",'pizza',"Testaccio · pizza romaine fine","Institution de la pizza romaine croustillante et fine, ambiance de cantine bruyante.","Le soir uniquement, souvent la queue.","Pizzeria Da Remo, Piazza di Santa Maria Liberatrice 44, Roma","Pizza romana",null],
+['z_marmi','pizza',"Ai Marmi (Panattoni)",'pizza',"Trastevere · pizza romaine","Pizzeria de Trastevere aux tables en marbre (d'où son surnom « l'obitorio »).","Pizza fine romaine et supplì, ambiance populaire.","Pizzeria Panattoni Ai Marmi, Viale di Trastevere 53, Roma","Pizza romana thin",null],
+['z_emma','pizza',"Emma Pizzeria",'pizza',"Près de Campo de' Fiori","Pizzeria élégante liée à Roscioli, pizza fine et croustillante, bons produits.","Option pour le 29 au soir.","Emma Pizzeria, Via del Monte della Farina 28, Roma","Pizza Roma",null],
+['z_180','pizza',"180g Pizzeria Romana",'pizza',"Centocelle · Tre Spicchi","Pizzeria primée par le Gambero Rosso (Tre Spicchi) et classée par 50 Top Pizza.","Excentrée (est de Rome), pour les vrais amateurs.","180g Pizzeria Romana, Roma","Pizza Napoletana",null],
+['z_sbanco','pizza',"Sbanco",'pizza',"Appio-Latino · pizza contemporaine","Pizzeria contemporaine reconnue par le Gambero Rosso (Tre Spicchi), bières artisanales.","Un peu excentrée.","Sbanco, Via Siria 1, Roma","Pizza contemporanea",null],
+/* ---- Cafés, glaces, pâtisseries ---- */
+['g_fatamorgana','glace',"Fatamorgana",'cafe',"Plusieurs adresses (Monti, Trastevere…)","Glaces artisanales aux parfums originaux, sans additifs, souvent classée parmi les meilleures du monde.","Une adresse est sur votre chemin presque chaque jour.","Gelateria Fatamorgana, Roma","Gelato Rome",null],
+['g_gracchi','glace',"Gelateria dei Gracchi",'cafe',"Prati · près de l'hôtel","Gelateria artisanale de Prati, crèmes et fruits de saison.","Classée parmi les meilleures gelaterie, à 15 min de votre hôtel.","Gelateria dei Gracchi, Via dei Gracchi 272, Roma","Italian gelato",null],
+['g_cannolo','glace',"Il Cannolo Siciliano",'cafe',"Pigneto · meilleure gelateria 2026","Gelateria d'Eugenio Morrone, élue meilleure du monde 2026 par Travel365. Il a aussi Fiordiluna à Trastevere.","Pour un détour gourmand au Pigneto.","Il Cannolo Siciliano, Piazza Roberto Malatesta, Roma","Cannolo siciliano",null],
+['g_fiordiluna','glace',"Fiordiluna",'cafe',"Trastevere","Gelateria artisanale d'Eugenio Morrone à Trastevere.","Sur votre route le 27.","Fiordiluna, Via della Lungaretta 96, Roma","Gelato artigianale",null],
+['g_teatro','glace',"Gelateria del Teatro",'cafe',"Près de Navona","Glaces faites sous vos yeux dans une ruelle pittoresque (sauge-framboise, chocolat-romarin).","À 3 min de Navona, le 29.","Gelateria del Teatro, Via dei Coronari 65, Roma","Gelato Roma",null],
+['g_tazzadoro','encas',"Tazza d'Oro",'cafe',"Panthéon · café historique","Torréfaction historique à côté du Panthéon, célèbre pour sa granita di caffè à la crème.","Concurrent historique de Sant'Eustachio.","La Casa del Caffè Tazza d'Oro, Roma","Tazza d'Oro Rome",null],
+['g_greco','encas',"Antico Caffè Greco",'cafe',"Via dei Condotti · depuis 1760","Le plus vieux café de Rome, fréquenté par Goethe, Stendhal et Keats.","Pour le décor, près de la place d'Espagne.","Antico Caffè Greco, Via dei Condotti 86, Roma","Antico Caffè Greco",['en','Antico_Caffè_Greco']],
+['g_sciascia','encas',"Sciascia Caffè 1919",'cafe',"Prati · près de l'hôtel","Café historique de Prati, réputé pour son caffè al cioccolato.","Votre café du matin, à côté de l'hôtel.","Sciascia Caffè 1919, Via Fabio Massimo 80, Roma","Espresso Italy",null],
+['g_regoli','encas',"Pasticceria Regoli",'cafe',"Esquilino · maritozzi","Pâtisserie familiale depuis 1916, célèbre pour ses maritozzi (brioches à la crème).","Le meilleur maritozzo de Rome selon beaucoup.","Pasticceria Regoli, Via dello Statuto 60, Roma","Maritozzo",null],
+['g_panificio','encas',"Panificio Bonci",'pizza',"Prati · boulangerie","La boulangerie de Gabriele Bonci : pains, pizza, focaccia.","Pour le petit-déjeuner ou un pique-nique.","Panificio Bonci, Via Trionfale 36, Roma","Italian bakery bread",null],
+];
+const CATX={place:'place',vue:'vue',parc:'parc'};
+for(const [id,cat,n,i,d,what,why,q,img,wp] of MORE){
+ const f=[];
+ if(['musee','eglise'].includes(cat))f.push(["Chien","Non"]);
+ if(['parc','vue','place','quartier'].includes(cat))f.push(["Chien","Oui"]);
+ if(['resto','pizza','glace','encas'].includes(cat))f.push(["Avis et horaires","Vérifiez la note et les horaires des fêtes sur Google Maps"]);
+ X[id]={n,i,q,d,what,why,f};
+}
+CAT.pizza={t:"Pizzerias",d:"Pizza romaine (fine et croustillante), napolitaine ou à la part.",ids:['seu','bonci']};
+CAT.glace={t:"Glaces",d:"Les gelaterie artisanales les mieux classées.",ids:['giolitti']};
+for(const [id,cat] of MORE){(CAT[cat]||CAT.monument).ids.push(id)}
+const _order=['monument','musee','eglise','marche','quartier','place','vue','parc','resto','pizza','encas','glace','liste'];
+const _c={...CAT};for(const k of Object.keys(CAT))delete CAT[k];for(const k of _order)if(_c[k])CAT[k]=_c[k];
+CAT.encas.t="Cafés et en-cas";
+CAT.resto.d="Cuisine romaine typique, sélectionnée d'après le Michelin, le Gambero Rosso et les guides locaux. Vérifiez la note sur Google Maps.";
+
 const ALL={...P,...R,...X};
 const WP={"fco": [["fr", "Aéroport_de_Rome-Fiumicino"]], "stpierre": [["fr", "Place_Saint-Pierre"], ["en", "St._Peter's_Square"]], "stange": [["fr", "Château_Saint-Ange"], ["en", "Castel_Sant'Angelo"]], "navona": [["fr", "Piazza_Navona"], ["en", "Piazza_Navona"]], "pantheon": [["fr", "Panthéon_(Rome)"], ["en", "Pantheon,_Rome"]], "trevi": [["fr", "Fontaine_de_Trevi"], ["en", "Trevi_Fountain"]], "colisee": [["fr", "Colisée"], ["en", "Colosseum"]], "monti": [["fr", "Monti_(rione_de_Rome)"], ["en", "Monti_(rione_of_Rome)"]], "forum": [["fr", "Forum_Romain"], ["en", "Roman_Forum"]], "campidoglio": [["fr", "Place_du_Capitole"], ["en", "Piazza_del_Campidoglio"]], "portaportese": [["it", "Porta_Portese"], ["en", "Porta_Portese"]], "trastevere": [["fr", "Trastevere"], ["en", "Trastevere"]], "gianicolo": [["fr", "Janicule"], ["en", "Janiculum"]], "trionfale": [["it", "Mercato_Trionfale"], ["fr", "Trionfale"]], "vatican": [["fr", "Musées_du_Vatican"], ["en", "Vatican_Museums"]], "basilique": [["fr", "Basilique_Saint-Pierre"], ["en", "St._Peter's_Basilica"]], "campo": [["fr", "Campo_de'_Fiori"], ["en", "Campo_de'_Fiori"]], "espagne": [["fr", "Place_d'Espagne"], ["en", "Spanish_Steps"]], "pincio": [["fr", "Pincio"], ["en", "Pincian_Hill"]], "testaccio": [["it", "Mercato_di_Testaccio"], ["fr", "Testaccio"]], "aventin": [["it", "Giardino_degli_Aranci"], ["fr", "Aventin"]], "borghese": [["fr", "Galerie_Borghèse"], ["en", "Galleria_Borghese"]], "villaborghese": [["fr", "Villa_Borghèse"], ["en", "Villa_Borghese_gardens"]], "domus": [["fr", "Domus_aurea"], ["en", "Domus_Aurea"]], "colonna": [["fr", "Palais_Colonna"], ["en", "Palazzo_Colonna"]], "mariamaggiore": [["fr", "Basilique_Sainte-Marie-Majeure"], ["en", "Santa_Maria_Maggiore"]], "latran": [["fr", "Basilique_Saint-Jean-de-Latran"], ["en", "Archbasilica_of_Saint_John_Lateran"]], "caracalla": [["fr", "Thermes_de_Caracalla"], ["en", "Baths_of_Caracalla"]], "appia": [["fr", "Via_Appia"], ["en", "Appian_Way"]], "santange_in": [["fr", "Château_Saint-Ange"], ["en", "Castel_Sant'Angelo"]], "popolo": [["fr", "Piazza_del_Popolo"], ["en", "Piazza_del_Popolo"]], "eataly": [["en", "Eataly"]], "cosimato": [["it", "Piazza_di_San_Cosimato"]], "esquilino": [["it", "Mercato_Esquilino"], ["fr", "Esquilin"]], "q_centro": [["fr", "Centre_historique_de_Rome"], ["en", "Historic_Centre_of_Rome"]], "q_tridente": [["it", "Tridente_(Roma)"], ["fr", "Via_dei_Condotti"]], "q_testaccio": [["fr", "Testaccio"], ["en", "Testaccio"]], "q_prati": [["it", "Prati"], ["en", "Prati"]], "q_ghetto": [["fr", "Ghetto_de_Rome"], ["en", "Roman_Ghetto"]], "q_sanlorenzo": [["it", "San_Lorenzo_(Roma)"], ["en", "San_Lorenzo_(Rome)"]], "q_esquilino": [["it", "Esquilino"], ["en", "Esquilino"]], "q_trieste": [["fr", "Quartier_Coppedè"], ["en", "Coppedè"]], "giolitti": [["it", "Giolitti_(gelateria)"]], "eustachio": [["it", "Sant'Eustachio_Il_Caffè"]]};
 /* ---------- Réservations ---------- */
@@ -379,15 +528,16 @@ const BK=[
 ["Colisée + Forum + Palatin","Sam 26 · créneau 11h30 · nominatif","https://ticketing.colosseo.it/","ticketing.colosseo.it"],
 ["Musées du Vatican","Lun 28 · créneau 14h","https://tickets.museivaticani.va/","tickets.museivaticani.va"],
 ["Panthéon","Mar 29 · vers 12h30 · 7 €","https://www.pantheonroma.com/","pantheonroma.com"],
-["Mama Shelter : déjeuner + dîner du 25","+39 06 9453 8901","https://mamashelter.com/roma/","mamashelter.com"],
-["Hôtel : le chien peut-il rester seul ?","À demander pour le 26 et le 28 après-midi","https://mamashelter.com/roma/","mamashelter.com"],
-["La Taverna dei Fori Imperiali","Sam 26 · 13h · confirmer l'ouverture",maps("La Taverna dei Fori Imperiali Roma"),"Google Maps (tél.)"],
-["Romanè","Sam 26 · 20h",maps("Romanè Via Cipro 106 Roma"),"Google Maps (tél.)"],
+["RAF Ristorante (dîner de Noël)","Ven 25 · 20h","https://www.ristoranteraf.it/","ristoranteraf.it"],
+["Hôtel : le chien peut-il rester seul ?","Sam 26 (~11h-16h30) et lun 28 (~13h-18h)","https://mamashelter.com/roma/","mamashelter.com"],
+["La Taverna dei Fori Imperiali","Sam 26 · 14h30 · confirmer l'ouverture",maps("La Taverna dei Fori Imperiali Roma"),"Google Maps (tél.)"],
+["Romanè","Ven 25 · 13h15",maps("Romanè Via Cipro 106 Roma"),"Google Maps (tél.)"],
 ["Osteria La Gensola","Dim 27 · 13h15",maps("Osteria La Gensola Roma"),"Google Maps (tél.)"],
 ["Seu Pizza Illuminati","Dim 27 · 19h30",maps("Seu Pizza Illuminati Roma"),"Google Maps (tél.)"],
-["Velavevodetto ai Quiriti","Lun 28 · 20h",maps("Velavevodetto ai Quiriti Roma"),"Google Maps (tél.)"],
+["Velavevodetto ai Quiriti","Sam 26 · 20h",maps("Velavevodetto ai Quiriti Roma"),"Google Maps (tél.)"],
 ["Armando al Pantheon","Mar 29 · 13h15","https://www.armandoalpantheon.it/","armandoalpantheon.it"],
-["Da Enzo al 29","Mar 29 · 20h","https://www.daenzoal29.com/","daenzoal29.com"],
+["Trattoria Cacio e Pepe (Prati)","Lun 28 · 20h",maps("Trattoria Cacio e Pepe Via Giuseppe Avezzana Roma"),"Google Maps (tél.)"],
+["Da Enzo al 29","Mar 29 · 19h45","https://www.daenzoal29.com/","daenzoal29.com"],
 ["Felice a Testaccio","Mer 30 · 12h30 (si le vol le permet)","https://www.feliceatestaccio.com/","feliceatestaccio.com"],
 ];
 
@@ -402,7 +552,7 @@ const modeIcon={walking:'',transit:'',taxi:''};
 function home(){
  ttl.textContent='Rome · 25–30 déc.';
  return `<section class="hero">${ph('gianicolo','vue:#f2a06a',1)}<h1>Rome à Noël</h1><p>Du ven. 25 au mer. 30 décembre · Mama Shelter, Prati · avec le chien</p></section>
- <div class="alert"><b>À faire avant de partir</b>Réserver le Colisée, le Vatican, le Panthéon et les restos. Prendre une muselière pour le chien (obligatoire dans le métro et le bus). <a href="#reserver"><b style="display:inline">Voir la liste →</b></a></div>
+ <div class="alert"><b>À faire avant de partir</b>Réserver le Colisée, le Vatican, le Panthéon et les restos (petit-déjeuner à l'hôtel, déjeuners et dîners dehors). Prendre une muselière pour le chien (obligatoire dans le métro et le bus). <a href="#reserver"><b style="display:inline">Voir la liste →</b></a></div>
  <section class="sec"><h2>Les 6 jours</h2><div class="grid">${D.map(d=>`<a class="dayb" href="#${d.id}">${ph(d.ph,d.il)}<div><b>${d.tab} · ${esc(d.t)}</b><small>${d.chips.map(c=>c[0]).join(' · ')}</small></div></a>`).join('')}</div></section>
  <section class="sec"><h2>Pratique</h2><div class="tiles"><a href="#lieux">Tout voir</a><a href="#reserver">Réservations</a><a href="#infos">Transports</a><a href="#p-hotel">Hôtel</a><a href="#restos">Restos</a><a href="#chien">Le chien</a><a href="#infos-urgence">Urgences</a></div></section>`;
 }
@@ -495,7 +645,7 @@ function hydrate(){
   img.src=im.src;
   img.onload=()=>{el.innerHTML='';el.appendChild(img);el.classList.add('on')};
   const cr=document.querySelector(`.cr[data-cr="${id}"]`);
-  if(cr)cr.innerHTML=`<a href="${im.page}">${R[id]?'Photo d\'illustration (plat typique, pas le restaurant) : ':'Photo : '}${esc(im.artist||'Wikimedia Commons')}${im.license?' · '+esc(im.license):''} · source ›</a>`;
+  if(cr)cr.innerHTML=`<a href="${im.page}">${['resto','pizza','encas','glace'].some(c=>CAT[c].ids.includes(id))&&!P[id]?'Photo d\'illustration (plat typique, pas le restaurant) : ':'Photo : '}${esc(im.artist||'Wikimedia Commons')}${im.license?' · '+esc(im.license):''} · source ›</a>`;
   if(el.dataset.big&&el.closest('.ill')){el.addEventListener('click',()=>{location.href=im.page},{once:true});el.style.cursor='pointer'}
  });
 }

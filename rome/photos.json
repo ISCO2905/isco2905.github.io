@@ -553,5 +553,822 @@
    ]
   ],
   "q": "Villa Borghese gardens lake"
+ },
+ "m_palatin": {
+  "wp": [
+   [
+    "en",
+    "Palatine_Hill"
+   ]
+  ],
+  "q": "Palatine Hill Rome"
+ },
+ "m_arc": {
+  "wp": [
+   [
+    "en",
+    "Arch_of_Constantine"
+   ]
+  ],
+  "q": "Arch of Constantine"
+ },
+ "m_circo": {
+  "wp": [
+   [
+    "en",
+    "Circus_Maximus"
+   ]
+  ],
+  "q": "Circus Maximus Rome"
+ },
+ "m_trajan": {
+  "wp": [
+   [
+    "en",
+    "Trajan's_Market"
+   ]
+  ],
+  "q": "Trajan's Market"
+ },
+ "m_vittoriano": {
+  "wp": [
+   [
+    "en",
+    "Victor_Emmanuel_II_Monument"
+   ]
+  ],
+  "q": "Altare della Patria"
+ },
+ "m_argentina": {
+  "wp": [
+   [
+    "en",
+    "Largo_di_Torre_Argentina"
+   ]
+  ],
+  "q": "Largo di Torre Argentina"
+ },
+ "m_marcello": {
+  "wp": [
+   [
+    "en",
+    "Theatre_of_Marcellus"
+   ]
+  ],
+  "q": "Theatre of Marcellus"
+ },
+ "m_auguste": {
+  "wp": [
+   [
+    "en",
+    "Mausoleum_of_Augustus"
+   ]
+  ],
+  "q": "Mausoleum of Augustus"
+ },
+ "m_arapacis": {
+  "wp": [
+   [
+    "en",
+    "Ara_Pacis"
+   ]
+  ],
+  "q": "Ara Pacis"
+ },
+ "m_bocca": {
+  "wp": [
+   [
+    "en",
+    "Bocca_della_Verità"
+   ]
+  ],
+  "q": "Bocca della Verità"
+ },
+ "m_pyramide": {
+  "wp": [
+   [
+    "en",
+    "Pyramid_of_Cestius"
+   ]
+  ],
+  "q": "Pyramid of Cestius"
+ },
+ "m_ostia": {
+  "wp": [
+   [
+    "en",
+    "Ostia_Antica"
+   ]
+  ],
+  "q": "Ostia Antica"
+ },
+ "m_quattro": {
+  "wp": [
+   [
+    "en",
+    "Fontana_dei_Quattro_Fiumi"
+   ]
+  ],
+  "q": "Fontana dei Quattro Fiumi"
+ },
+ "m_tortues": {
+  "wp": [
+   [
+    "en",
+    "Fontana_delle_Tartarughe"
+   ]
+  ],
+  "q": "Fontana delle Tartarughe"
+ },
+ "m_barcaccia": {
+  "wp": [
+   [
+    "en",
+    "Fontana_della_Barcaccia"
+   ]
+  ],
+  "q": "Fontana della Barcaccia"
+ },
+ "m_quirinale": {
+  "wp": [
+   [
+    "en",
+    "Quirinal_Palace"
+   ]
+  ],
+  "q": "Palazzo del Quirinale"
+ },
+ "m_acquedotti": {
+  "wp": [
+   [
+    "en",
+    "Parco_degli_Acquedotti"
+   ]
+  ],
+  "q": "Parco degli Acquedotti"
+ },
+ "u_capitolins": {
+  "wp": [
+   [
+    "en",
+    "Capitoline_Museums"
+   ]
+  ],
+  "q": "Capitoline Museums"
+ },
+ "u_massimo": {
+  "wp": [
+   [
+    "en",
+    "Palazzo_Massimo_alle_Terme"
+   ]
+  ],
+  "q": "Palazzo Massimo alle Terme"
+ },
+ "u_altemps": {
+  "wp": [
+   [
+    "en",
+    "Palazzo_Altemps"
+   ]
+  ],
+  "q": "Palazzo Altemps"
+ },
+ "u_doria": {
+  "wp": [
+   [
+    "en",
+    "Doria_Pamphilj_Gallery"
+   ]
+  ],
+  "q": "Galleria Doria Pamphilj"
+ },
+ "u_barberini": {
+  "wp": [
+   [
+    "en",
+    "Palazzo_Barberini"
+   ]
+  ],
+  "q": "Palazzo Barberini"
+ },
+ "u_spada": {
+  "wp": [
+   [
+    "en",
+    "Galleria_Spada"
+   ]
+  ],
+  "q": "Galleria Spada"
+ },
+ "u_farnesina": {
+  "wp": [
+   [
+    "en",
+    "Villa_Farnesina"
+   ]
+  ],
+  "q": "Villa Farnesina"
+ },
+ "u_giulia": {
+  "wp": [
+   [
+    "en",
+    "Villa_Giulia"
+   ]
+  ],
+  "q": "Villa Giulia"
+ },
+ "u_gnam": {
+  "wp": [
+   [
+    "en",
+    "Galleria_Nazionale_d'Arte_Moderna"
+   ]
+  ],
+  "q": "Galleria Nazionale d'Arte Moderna"
+ },
+ "u_maxxi": {
+  "wp": [
+   [
+    "en",
+    "MAXXI"
+   ]
+  ],
+  "q": "MAXXI Rome"
+ },
+ "u_montemartini": {
+  "wp": [
+   [
+    "en",
+    "Centrale_Montemartini"
+   ]
+  ],
+  "q": "Centrale Montemartini"
+ },
+ "u_keats": {
+  "wp": [
+   [
+    "en",
+    "Keats–Shelley_Memorial_House"
+   ]
+  ],
+  "q": "Keats-Shelley House"
+ },
+ "u_terme": {
+  "wp": [
+   [
+    "en",
+    "Baths_of_Diocletian"
+   ]
+  ],
+  "q": "Baths of Diocletian"
+ },
+ "e_paul": {
+  "wp": [
+   [
+    "en",
+    "Basilica_of_Saint_Paul_Outside_the_Walls"
+   ]
+  ],
+  "q": "Basilica of Saint Paul Outside the Walls"
+ },
+ "e_luigi": {
+  "wp": [
+   [
+    "en",
+    "San_Luigi_dei_Francesi"
+   ]
+  ],
+  "q": "San Luigi dei Francesi"
+ },
+ "e_agostino": {
+  "wp": [
+   [
+    "en",
+    "Sant'Agostino,_Rome"
+   ]
+  ],
+  "q": "Sant'Agostino Rome"
+ },
+ "e_popolo": {
+  "wp": [
+   [
+    "en",
+    "Santa_Maria_del_Popolo"
+   ]
+  ],
+  "q": "Santa Maria del Popolo"
+ },
+ "e_minerva": {
+  "wp": [
+   [
+    "en",
+    "Santa_Maria_sopra_Minerva"
+   ]
+  ],
+  "q": "Santa Maria sopra Minerva"
+ },
+ "e_ignazio": {
+  "wp": [
+   [
+    "en",
+    "Sant'Ignazio,_Rome"
+   ]
+  ],
+  "q": "Sant'Ignazio Rome ceiling"
+ },
+ "e_gesu": {
+  "wp": [
+   [
+    "en",
+    "Church_of_the_Gesù"
+   ]
+  ],
+  "q": "Church of the Gesù"
+ },
+ "e_pietro": {
+  "wp": [
+   [
+    "en",
+    "San_Pietro_in_Vincoli"
+   ]
+  ],
+  "q": "Moses Michelangelo San Pietro in Vincoli"
+ },
+ "e_vittoria": {
+  "wp": [
+   [
+    "en",
+    "Santa_Maria_della_Vittoria"
+   ]
+  ],
+  "q": "Ecstasy of Saint Teresa"
+ },
+ "e_clemente": {
+  "wp": [
+   [
+    "en",
+    "Basilica_of_San_Clemente"
+   ]
+  ],
+  "q": "San Clemente Rome"
+ },
+ "e_cosmedin": {
+  "wp": [
+   [
+    "en",
+    "Santa_Maria_in_Cosmedin"
+   ]
+  ],
+  "q": "Santa Maria in Cosmedin"
+ },
+ "e_prassede": {
+  "wp": [
+   [
+    "en",
+    "Santa_Prassede"
+   ]
+  ],
+  "q": "Santa Prassede"
+ },
+ "e_sabina": {
+  "wp": [
+   [
+    "en",
+    "Santa_Sabina"
+   ]
+  ],
+  "q": "Santa Sabina"
+ },
+ "e_capucins": {
+  "wp": [
+   [
+    "en",
+    "Capuchin_Crypt"
+   ]
+  ],
+  "q": "Capuchin Crypt"
+ },
+ "e_quattro": {
+  "wp": [
+   [
+    "en",
+    "Santi_Quattro_Coronati"
+   ]
+  ],
+  "q": "Santi Quattro Coronati"
+ },
+ "e_cecilia": {
+  "wp": [
+   [
+    "en",
+    "Santa_Cecilia_in_Trastevere"
+   ]
+  ],
+  "q": "Santa Cecilia in Trastevere"
+ },
+ "e_carlino": {
+  "wp": [
+   [
+    "en",
+    "San_Carlo_alle_Quattro_Fontane"
+   ]
+  ],
+  "q": "San Carlo alle Quattro Fontane"
+ },
+ "e_aracoeli": {
+  "wp": [
+   [
+    "en",
+    "Santa_Maria_in_Aracoeli"
+   ]
+  ],
+  "q": "Santa Maria in Aracoeli"
+ },
+ "l_venezia": {
+  "wp": [
+   [
+    "en",
+    "Piazza_Venezia"
+   ]
+  ],
+  "q": "Piazza Venezia"
+ },
+ "l_farnese": {
+  "wp": [
+   [
+    "en",
+    "Piazza_Farnese"
+   ]
+  ],
+  "q": "Piazza Farnese"
+ },
+ "l_minerva": {
+  "wp": [
+   [
+    "en",
+    "Elephant_and_Obelisk"
+   ]
+  ],
+  "q": "Elephant and Obelisk Rome"
+ },
+ "l_repubblica": {
+  "wp": [
+   [
+    "en",
+    "Piazza_della_Repubblica,_Rome"
+   ]
+  ],
+  "q": "Piazza della Repubblica Rome"
+ },
+ "l_mattei": {
+  "wp": [
+   [
+    "it",
+    "Piazza_Mattei"
+   ]
+  ],
+  "q": "Piazza Mattei"
+ },
+ "l_trilussa": {
+  "wp": [
+   [
+    "it",
+    "Piazza_Trilussa"
+   ]
+  ],
+  "q": "Piazza Trilussa"
+ },
+ "l_borgo": {
+  "wp": [
+   [
+    "it",
+    "Borgo_Pio"
+   ]
+  ],
+  "q": "Borgo Pio Rome"
+ },
+ "v_zodiaco": {
+  "wp": [
+   [
+    "it",
+    "Monte_Mario"
+   ]
+  ],
+  "q": "Monte Mario Rome view"
+ },
+ "v_coupole": {
+  "wp": [
+   [
+    "en",
+    "St._Peter's_Basilica"
+   ]
+  ],
+  "q": "St. Peter's Square from dome"
+ },
+ "v_aranci": {
+  "wp": [
+   [
+    "en",
+    "Piazza_dei_Cavalieri_di_Malta"
+   ]
+  ],
+  "q": "Aventine keyhole Rome"
+ },
+ "v_terrazza": {
+  "wp": [
+   [
+    "en",
+    "Victor_Emmanuel_II_Monument"
+   ]
+  ],
+  "q": "View from Vittoriano Rome"
+ },
+ "k_pamphilj": {
+  "wp": [
+   [
+    "en",
+    "Villa_Doria_Pamphili"
+   ]
+  ],
+  "q": "Villa Doria Pamphili"
+ },
+ "k_celimontana": {
+  "wp": [
+   [
+    "en",
+    "Villa_Celimontana"
+   ]
+  ],
+  "q": "Villa Celimontana"
+ },
+ "k_torlonia": {
+  "wp": [
+   [
+    "en",
+    "Villa_Torlonia,_Rome"
+   ]
+  ],
+  "q": "Villa Torlonia Rome"
+ },
+ "k_ada": {
+  "wp": [
+   [
+    "en",
+    "Villa_Ada"
+   ]
+  ],
+  "q": "Villa Ada"
+ },
+ "k_orto": {
+  "wp": [
+   [
+    "en",
+    "Botanical_Garden_of_Rome"
+   ]
+  ],
+  "q": "Orto Botanico di Roma"
+ },
+ "h_borghetto": {
+  "wp": [],
+  "q": "Borghetto Flaminio market"
+ },
+ "h_sannio": {
+  "wp": [],
+  "q": "Via Sannio market Rome"
+ },
+ "h_monti": {
+  "wp": [],
+  "q": "Mercato Monti Rome"
+ },
+ "h_unita": {
+  "wp": [],
+  "q": "Mercato dell'Unità Roma"
+ },
+ "h_mazzini": {
+  "wp": [
+   [
+    "it",
+    "Piazza_Giuseppe_Mazzini_(Roma)"
+   ]
+  ],
+  "q": "Piazza Mazzini Roma"
+ },
+ "h_coppelle": {
+  "wp": [],
+  "q": "Piazza delle Coppelle"
+ },
+ "q_borgo": {
+  "wp": [
+   [
+    "en",
+    "Borgo_(rione_of_Rome)"
+   ]
+  ],
+  "q": "Passetto di Borgo"
+ },
+ "q_aventino": {
+  "wp": [
+   [
+    "en",
+    "Aventine_Hill"
+   ]
+  ],
+  "q": "Aventine Hill"
+ },
+ "q_celio": {
+  "wp": [
+   [
+    "en",
+    "Caelian_Hill"
+   ]
+  ],
+  "q": "Caelian Hill"
+ },
+ "q_ostiense": {
+  "wp": [
+   [
+    "en",
+    "Ostiense"
+   ]
+  ],
+  "q": "Gazometro Ostiense"
+ },
+ "q_garbatella": {
+  "wp": [
+   [
+    "en",
+    "Garbatella"
+   ]
+  ],
+  "q": "Garbatella"
+ },
+ "q_pigneto": {
+  "wp": [
+   [
+    "en",
+    "Pigneto"
+   ]
+  ],
+  "q": "Pigneto"
+ },
+ "q_parioli": {
+  "wp": [
+   [
+    "en",
+    "Parioli"
+   ]
+  ],
+  "q": "Parioli"
+ },
+ "r_pennestri": {
+  "wp": [],
+  "q": "Cacio e pepe pasta"
+ },
+ "r_trippa": {
+  "wp": [],
+  "q": "Trippa alla romana"
+ },
+ "r_domenico": {
+  "wp": [],
+  "q": "Rigatoni carbonara"
+ },
+ "r_grappolo": {
+  "wp": [],
+  "q": "Saltimbocca alla romana"
+ },
+ "r_roscioli": {
+  "wp": [],
+  "q": "Carbonara Roma"
+ },
+ "r_casaletto": {
+  "wp": [],
+  "q": "Polpette di bollito"
+ },
+ "r_pellegrino": {
+  "wp": [],
+  "q": "Fettuccine Roma"
+ },
+ "r_checchino": {
+  "wp": [],
+  "q": "Coda alla vaccinara"
+ },
+ "r_monti": {
+  "wp": [],
+  "q": "Tortelli pasta"
+ },
+ "r_santopalato": {
+  "wp": [],
+  "q": "Roman cuisine"
+ },
+ "r_teo": {
+  "wp": [],
+  "q": "Spaghetti Roma trattoria"
+ },
+ "r_cacioepepe": {
+  "wp": [],
+  "q": "Tonnarelli cacio e pepe"
+ },
+ "r_angelo": {
+  "wp": [],
+  "q": "Roman osteria"
+ },
+ "r_benito": {
+  "wp": [],
+  "q": "Italian seafood dish"
+ },
+ "r_sorpasso": {
+  "wp": [],
+  "q": "Italian charcuterie board"
+ },
+ "r_filettaro": {
+  "wp": [],
+  "q": "Filetti di baccalà"
+ },
+ "r_nonnabetta": {
+  "wp": [],
+  "q": "Carciofi alla giudia"
+ },
+ "r_giggetto": {
+  "wp": [],
+  "q": "Portico d'Ottavia Rome"
+ },
+ "r_piperno": {
+  "wp": [],
+  "q": "Fried artichoke Roman Jewish"
+ },
+ "r_trapizzino": {
+  "wp": [],
+  "q": "Trapizzino"
+ },
+ "z_remo": {
+  "wp": [],
+  "q": "Pizza romana"
+ },
+ "z_marmi": {
+  "wp": [],
+  "q": "Pizza romana thin"
+ },
+ "z_emma": {
+  "wp": [],
+  "q": "Pizza Roma"
+ },
+ "z_180": {
+  "wp": [],
+  "q": "Pizza Napoletana"
+ },
+ "z_sbanco": {
+  "wp": [],
+  "q": "Pizza contemporanea"
+ },
+ "g_fatamorgana": {
+  "wp": [],
+  "q": "Gelato Rome"
+ },
+ "g_gracchi": {
+  "wp": [],
+  "q": "Italian gelato"
+ },
+ "g_cannolo": {
+  "wp": [],
+  "q": "Cannolo siciliano"
+ },
+ "g_fiordiluna": {
+  "wp": [],
+  "q": "Gelato artigianale"
+ },
+ "g_teatro": {
+  "wp": [],
+  "q": "Gelato Roma"
+ },
+ "g_tazzadoro": {
+  "wp": [],
+  "q": "Tazza d'Oro Rome"
+ },
+ "g_greco": {
+  "wp": [
+   [
+    "en",
+    "Antico_Caffè_Greco"
+   ]
+  ],
+  "q": "Antico Caffè Greco"
+ },
+ "g_sciascia": {
+  "wp": [],
+  "q": "Espresso Italy"
+ },
+ "g_regoli": {
+  "wp": [],
+  "q": "Maritozzo"
+ },
+ "g_panificio": {
+  "wp": [],
+  "q": "Italian bakery bread"
+ },
+ "raf": {
+  "wp": [],
+  "q": ""
  }
 }
