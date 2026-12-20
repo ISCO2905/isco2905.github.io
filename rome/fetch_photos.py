@@ -20,7 +20,12 @@ def get(url):
 
 def api(host, **p):
     p.update(format="json", formatversion="2")
-    return json.loads(get(f"https://{host}/w/api.php?" + urllib.parse.urlencode(p)))
+    for attempt in range(5):
+        d = json.loads(get(f"https://{host}/w/api.php?" + urllib.parse.urlencode(p)))
+        if "query" in d:
+            return d
+        print("  api error", d.get("error", d)); time.sleep(10 * (attempt + 1))
+    raise RuntimeError("api failed")
 
 def commons_info(fname):
     d = api("commons.wikimedia.org", action="query", titles="File:" + fname, prop="imageinfo",
@@ -75,7 +80,7 @@ for pid, c in cfg.items():
         print(pid, "ok", info["page"])
     except Exception as e:
         print(pid, "download error", e)
-    time.sleep(1.5)
+    time.sleep(3)
 
 import glob
 for f in glob.glob(os.path.join(out_dir, "*.jpg")):
