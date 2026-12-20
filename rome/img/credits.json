@@ -59,15 +59,15 @@
   "artist": "Arnaud 25",
   "license": "CC BY-SA 3.0"
  },
- "eustachio": {
-  "page": "https://commons.wikimedia.org/wiki/File:Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg",
-  "artist": "Blackcat",
-  "license": "CC BY-SA 4.0"
- },
  "fco": {
   "page": "https://commons.wikimedia.org/wiki/File:Rom_2011_-_Fiumicino_Airport_-_by-RaBoe_002.jpg",
   "artist": "© Ra Boe / Wikipedia  \n\nCreate the proper attribution for your usage by clicking",
   "license": "CC BY-SA 3.0 de"
+ },
+ "felice": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tonnarelli_cacio_e_pepe_Rome.jpg",
+  "artist": "Superchilum",
+  "license": "CC BY-SA 4.0"
  },
  "flavio": {
   "page": "https://commons.wikimedia.org/wiki/File:Polpette_Al_Sugo_-_Nanninella.jpg",
@@ -129,6 +129,11 @@
   "artist": "Jakub Hałun",
   "license": "CC BY-SA 4.0"
  },
+ "q_esquilino": {
+  "page": "https://commons.wikimedia.org/wiki/File:Giardini_di_piazza_Vittorio_9511-01.JPG",
+  "artist": "Lalupa",
+  "license": "Public domain"
+ },
  "q_ghetto": {
   "page": "https://commons.wikimedia.org/wiki/File:ViaRuaInGhettoByRoeslerFranz.jpg",
   "artist": "Ettore Roesler Franz",
@@ -164,6 +169,11 @@
   "artist": "Livioandronico2013",
   "license": "CC BY-SA 4.0"
  },
+ "seu": {
+  "page": "https://commons.wikimedia.org/wiki/File:Pizza_Napoletana_in_Pompei,_Italy.jpg",
+  "artist": "Robot8A",
+  "license": "CC BY-SA 4.0"
+ },
  "stange": {
   "page": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_(_Mausoleo_di_Andriano).jpg",
   "artist": "Livioandronico2013",
@@ -172,6 +182,11 @@
  "stpierre": {
   "page": "https://commons.wikimedia.org/wiki/File:2018-01-04_12-04-48_IMG_4120.jpg",
   "artist": "Max Dawncat",
+  "license": "CC BY 2.0"
+ },
+ "taverna": {
+  "page": "https://commons.wikimedia.org/wiki/File:Tortiglioni_all%27Amatriciana_(17137142927).jpg",
+  "artist": "N i c o l a from Fiumicino (Rome), Italy",
   "license": "CC BY 2.0"
  },
  "trastevere": {
