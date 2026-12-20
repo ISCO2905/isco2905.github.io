@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rome, 25–30 décembre</title>
+<meta name="claude:search" content="Guide de voyage à Rome pour cinq jours à Noël, pensé pour le téléphone : un écran par jour avec les étapes dans l'ordre, plusieurs options de trajet (à pied, transports, taxi) avec boutons Google Maps, et un onglet Tout voir classé par catégories (monuments, musées, marchés, quartiers, restaurants). Chaque lieu et chaque restaurant a sa fiche illustrée avec horaires, prix, liens de réservation et ce qui est possible avec un chien. Comprend une liste des réservations à cocher et des infos pratiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15100e);--ink:light-dark(#1d1512,#f4ece6);--mute:light-dark(#6d5f58,#b6a69d);--red:#8f1d14;--ochre:#e3a23b;--card:light-dark(#f7f1ec,#221a17);--line:light-dark(#e6dad1,#3a2e29);--ok:light-dark(#1f6b3a,#7fd39b);--no:light-dark(#a3261b,#ff8f82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:56px}
+header.top button,header.top a{background:none;border:0;color:#fff;font:600 15px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;text-decoration:none;display:flex;align-items:center}
+header.top button:focus-visible,header.top a:focus-visible{outline:2px solid var(--ochre)}
+header.top .t{flex:1;font:700 17px Cinzel,serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.days{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);scroll-snap-type:x mandatory}
+nav.days a{flex:none;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav.days a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:0 0 60px}
+</style>
+<header class="top"><button id="back" aria-label="Retour" hidden>‹ Retour</button><span class="t" id="ttl">Rome · 25–30 déc.</span><a href="#accueil" aria-label="Accueil">Accueil</a></header>
+<nav class="days" id="days" aria-label="Jours"></nav>
+<main id="app"><p style="padding:20px">Chargement du guide…</p></main>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:18px 16px 22px}
+.hero svg{width:100%;height:auto;display:block;border-radius:14px}
+.hero h1{font-size:clamp(32px,9vw,48px);margin:16px 0 6px}
+.hero p{margin:0;opacity:.92}
+.sec{padding:18px 16px 4px}
+.sec h2{font-size:24px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dayb{display:block;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.dayb svg{width:100%;height:auto;display:block}
+.dayb div{padding:8px 10px 10px}
+.dayb b{display:block;font-size:15px}
+.dayb small{color:var(--mute);font-size:13px;line-height:1.35;display:block}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles a{text-decoration:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 8px;text-align:center;font-weight:600;font-size:14px;min-height:56px;display:flex;align-items:center;justify-content:center}
+.alert{margin:14px 16px;padding:12px 14px;border-radius:12px;background:var(--ochre);color:#2a1a08;font-size:15px}
+.alert b{display:block}
+.dayhead{padding:16px}
+.dayhead .k{color:var(--red);font-weight:700;font-size:14px}
+:root[data-theme=dark] .dayhead .k{color:var(--ochre)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dayhead .k{color:var(--ochre)}}
+.dayhead h1{font-size:clamp(28px,8vw,40px);margin:4px 0 8px}
+.dayhead p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip.dog{color:var(--ok)}.chip.nodog{color:var(--no)}
+</style>
+
+<style>
+.tl{padding:0 16px}
+.step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:10px 0}
+.time{font-weight:700;font-size:15px;padding-top:4px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.st a.pl{display:grid;grid-template-columns:96px minmax(0,1fr);text-decoration:none;color:inherit}
+.st a.pl svg{width:96px;height:72px;display:block}
+.st a.pl div{padding:8px 10px}
+.st b{display:block;font-size:16px;line-height:1.25}
+.st small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.st .more{font-size:13px;font-weight:600;color:var(--red)}
+.st .note{padding:8px 12px 10px;border-top:1px solid var(--line);font-size:14px}
+.st.plain{padding:10px 12px}
+.move{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center}
+.move .bar{border-left:3px dotted var(--mute);height:100%;min-height:44px;margin-left:24px}
+.move{align-items:stretch}
+.mv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding:4px 0}
+.mv a{color:#fff;background:#1a73e8;text-decoration:none;font-weight:600;border-radius:999px;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.tag.y{background:light-dark(#dff3e5,#1d3a26);color:var(--ok)}
+.tag.n{background:light-dark(#fbe2df,#3d1d19);color:var(--no)}
+.tag.r{background:var(--ochre);color:#2a1a08}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 12px;position:sticky;top:56px;background:var(--bg);z-index:3}
+.cats button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:40px;cursor:pointer}
+.cats button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.cath{padding:14px 16px 0;font-size:22px}
+.catp{padding:2px 16px 6px;color:var(--mute);margin:0}
+.opts{display:grid;gap:6px;padding:4px 0;width:100%}
+.opt{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.opt .m{font-weight:700;font-size:13px}
+.opt a{color:#fff;background:#1a73e8;text-decoration:none;font-weight:600;border-radius:999px;padding:6px 10px;min-height:36px;display:inline-flex;align-items:center;font-size:13px}
+.opt.best{border-color:var(--ok)}
+.alt{margin:16px;padding:14px;border:2px dashed var(--line);border-radius:14px}
+.alt h3{font-size:18px;margin-bottom:6px}
+</style>
+
+<style>
+.place .ill svg{width:100%;height:auto;display:block}
+.ph{display:block;background:var(--card)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.hero .ph,.place .ill .ph{aspect-ratio:3/2;overflow:hidden;border-radius:14px}.place .ill .ph{border-radius:0}
+.hero .ph svg,.place .ill .ph svg{height:100%;width:100%}
+.dayb .ph{aspect-ratio:3/2;overflow:hidden}.dayb .ph svg{width:100%;height:100%}
+.st a.pl .ph{width:96px;height:72px;overflow:hidden}
+.cr{padding:6px 16px 0;font-size:13px;color:var(--mute)}.cr a{color:var(--mute)}
+.place .body{padding:16px}
+.place h1{font-size:clamp(28px,8vw,40px);margin:0 0 4px}
+.place .sub{color:var(--mute);margin:0 0 14px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.btns a{text-decoration:none;text-align:center;font-weight:700;border-radius:12px;padding:12px 8px;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.b-map{background:#1a73e8;color:#fff}.b-book{background:var(--red);color:#fff}.b-pic{background:var(--card);border:1px solid var(--line)}.b-web{background:var(--ink);color:var(--bg)}
+.facts{display:grid;gap:8px;margin:0 0 16px}
+.fact{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:10px 12px;background:var(--card);border-radius:12px;font-size:15px}
+.fact span:first-child{font-weight:700}
+.place h2{font-size:20px;margin:18px 0 6px}
+.place p{margin:0 0 10px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk input{width:24px;height:24px;margin:10px;accent-color:var(--red)}
+.chk b{display:block}
+.chk small{color:var(--mute);display:block}
+.chk a{font-weight:600;color:var(--red)}
+.info h2{font-size:20px;margin:18px 0 6px}
+.info ul{padding-left:20px;margin:0 0 10px}
+.info li{margin:4px 0}
+footer{padding:20px 16px;color:var(--mute);font-size:13px;max-width:720px;margin:0 auto}
+</style>
+<footer>Infos vérifiées le 20 décembre 2026. Les horaires des fêtes changent souvent : vérifiez via le bouton Google Maps de chaque lieu. Photos chargées en direct depuis Wikipédia / Wikimedia Commons, sans copie : touchez une photo sur une fiche pour voir son auteur et sa licence. Quand aucune photo libre n'existe (restaurants), un dessin la remplace et le bouton « Photos » ouvre les images en ligne.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const enc=encodeURIComponent;
+const HOTEL='Mama Shelter Roma, Via Luigi Rizzo 20, Roma';
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
+const dir=(a,b,m)=>'https://www.google.com/maps/dir/?api=1'+(a?'&origin='+enc(a):'')+'&destination='+enc(b)+'&travelmode='+m;
+const pics=q=>'https://www.google.com/search?tbm=isch&q='+enc(q);
+
+/* ---------- Illustrations ---------- */
+const S=(bg,inner)=>`<svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><rect width="120" height="80" fill="${bg}"/>${inner}</svg>`;
+const sun=(x,y,c='#ffd27a')=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`;
+const ground=c=>`<rect y="66" width="120" height="14" fill="${c}"/>`;
+const ILL={
+colisee:()=>S('#f6c58a',sun(96,18)+ground('#c98a4b')+`<path d="M14 66V30q46-16 92 0v36z" fill="#d9a066"/><path d="M14 30q46-16 92 0v6q-46-14-92 0z" fill="#b97a42"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${19+i*11}" y="38" width="6" height="9" rx="3" fill="#7a4a24"/><rect x="${19+i*11}" y="51" width="6" height="10" rx="3" fill="#7a4a24"/>`).join('')+`<path d="M78 66V24l28 6v36z" fill="#c48d55"/>`),
+forum:()=>S('#f3d9a8',sun(20,18,'#ffe2a0')+ground('#b99263')+[16,34,52,86].map((x,i)=>`<rect x="${x}" y="${24+i%2*10}" width="8" height="${42-i%2*10}" fill="#e9dcc3"/><rect x="${x-2}" y="${22+i%2*10}" width="12" height="4" fill="#d7c7a8"/>`).join('')+`<rect x="12" y="20" width="52" height="5" fill="#d7c7a8"/><path d="M70 66l8-10 10 4 8-8 10 14z" fill="#8a9a5b"/>`),
+dome:(c='#cfd8e3')=>S(c,ground('#b8a48b')+`<rect x="28" y="44" width="64" height="22" fill="#e9dcc3"/>`+[0,1,2,3,4,5,6].map(i=>`<rect x="${32+i*9}" y="46" width="4" height="20" fill="#cdbb9c"/>`).join('')+`<rect x="40" y="34" width="40" height="10" fill="#ddcdb0"/><path d="M38 34a22 20 0 0 1 44 0z" fill="#9aa9a0"/><rect x="57" y="8" width="6" height="8" fill="#9aa9a0"/><path d="M60 2l3 6h-6z" fill="#e3a23b"/>`),
+pantheon:()=>S('#bfd3e6',ground('#b8a48b')+`<path d="M44 40a30 22 0 0 1 60 0z" fill="#a9a194"/><rect x="44" y="40" width="60" height="26" fill="#cfc4b0"/><path d="M12 36L40 22l28 14z" fill="#e2d6bf"/><rect x="12" y="36" width="56" height="4" fill="#d3c5aa"/>`+[0,1,2,3,4].map(i=>`<rect x="${15+i*11}" y="40" width="5" height="26" fill="#efe5d2"/>`).join('')),
+fontaine:()=>S('#e8d7bd',`<rect x="10" y="8" width="100" height="44" fill="#efe3cc"/>`+[0,1,2,3].map(i=>`<rect x="${16+i*28}" y="10" width="6" height="40" fill="#dccbb0"/>`).join('')+`<path d="M46 50V26a14 14 0 0 1 28 0v24z" fill="#cdb894"/><circle cx="60" cy="32" r="5" fill="#f4efe6"/><rect x="56" y="36" width="8" height="12" fill="#f4efe6"/><rect y="56" width="120" height="24" fill="#5bb3c7"/><path d="M20 62q10-4 20 0t20 0 20 0 20 0" stroke="#bfe6ef" stroke-width="2" fill="none"/><path d="M30 70q15-3 30 0t30 0" stroke="#bfe6ef" stroke-width="2" fill="none"/><circle cx="86" cy="66" r="2" fill="#e3a23b"/><circle cx="40" cy="72" r="2" fill="#e3a23b"/>`),
+chateau:()=>S('#f0b98a',sun(100,14,'#ffd9a8')+`<rect y="60" width="120" height="20" fill="#4f8aa0"/><path d="M0 60h120v4H0z" fill="#3c6f83"/><rect x="34" y="26" width="52" height="34" fill="#c99a6a"/><rect x="30" y="22" width="60" height="6" fill="#b5875a"/><rect x="50" y="10" width="20" height="12" fill="#d8ad7e"/><path d="M60 2l3 4-3 4-3-4z" fill="#5d4a3a"/><path d="M0 64q15-10 30 0t30 0 30 0 30 0v6H0z" fill="#e5cfae"/>`),
+marche:(c='#f4e2c8')=>S(c,ground('#b99a76')+[0,1,2].map(i=>{const x=6+i*38,col=['#8f1d14','#2f6f4e','#e3a23b'][i];return `<rect x="${x}" y="40" width="34" height="26" fill="#a8784c"/><path d="M${x-2} 40l4-14h28l4 14z" fill="${col}"/>`+[0,1,2,3].map(j=>`<path d="M${x+2+j*8} 40l2-14h4l-2 14z" fill="#fff" opacity=".7"/>`).join('')+`<circle cx="${x+8}" cy="46" r="4" fill="#e3a23b"/><circle cx="${x+17}" cy="46" r="4" fill="#c33a2c"/><circle cx="${x+26}" cy="46" r="4" fill="#6c9a3a"/>`}).join('')),
+puces:()=>S('#dfe7ea',ground('#9b8c7c')+`<rect x="8" y="44" width="104" height="10" fill="#8a6a4a"/><rect x="12" y="34" width="14" height="10" fill="#5b7fa6"/><circle cx="40" cy="38" r="7" fill="#e3a23b"/><rect x="54" y="30" width="10" height="14" fill="#8f1d14"/><rect x="70" y="36" width="18" height="8" fill="#2f6f4e"/><path d="M94 44l6-16 6 16z" fill="#c9b18e"/><path d="M4 30q56-24 112 0" stroke="#8f1d14" stroke-width="3" fill="none"/>`),
+marches:()=>S('#f6d3b0',`<rect x="30" y="8" width="60" height="30" fill="#efdfc4"/><rect x="34" y="2" width="12" height="18" fill="#e2cfad"/><rect x="74" y="2" width="12" height="18" fill="#e2cfad"/><path d="M34 2l6-6 6 6zM74 2l6-6 6 6z" fill="#8f1d14"/>`+[0,1,2,3,4,5,6].map(i=>`<rect x="${20-i*3}" y="${38+i*4}" width="${80+i*6}" height="4" fill="${i%2?'#e7d4b4':'#f1e4cb'}"/>`).join('')+`<path d="M44 74a16 6 0 0 1 32 0z" fill="#8fb4c4"/><rect y="74" width="120" height="6" fill="#bfa27f"/>`),
+vue:(c='#f2a06a')=>S(c,`<circle cx="86" cy="40" r="14" fill="#ffd27a"/><path d="M0 52h120v28H0z" fill="#7a3b2e"/><path d="M8 52a10 9 0 0 1 20 0zM44 52a14 12 0 0 1 28 0zM90 52a9 8 0 0 1 18 0z" fill="#5a2a22"/><rect x="56" y="30" width="4" height="12" fill="#5a2a22"/><rect y="58" width="120" height="22" fill="#4a231c"/><path d="M10 60h8v20h-8zM30 62h12v18H30zM60 58h10v22H60zM86 62h14v18H86z" fill="#3a1b16"/>`),
+rue:(c='#f2d4b0')=>S(c,`<rect x="0" y="0" width="34" height="80" fill="#d98a4e"/><rect x="86" y="0" width="34" height="80" fill="#e6b36a"/><path d="M34 80L50 30h20l16 50z" fill="#9f8a74"/>`+[0,1,2].map(i=>`<rect x="8" y="${10+i*22}" width="12" height="14" fill="#6b3b22"/><rect x="96" y="${10+i*22}" width="12" height="14" fill="#6b4a22"/>`).join('')+`<path d="M0 6q20 14 34 4v20q-16 6-34-6z" fill="#3f7a3a"/><circle cx="40" cy="22" r="3" fill="#ffd27a"/><circle cx="80" cy="22" r="3" fill="#ffd27a"/>`),
+musee:()=>S('#2b3a55',`<path d="M10 80V30q50-30 100 0v50z" fill="#c9a35b"/><path d="M18 80V34q42-24 84 0v46z" fill="#3a5a8a"/>`+[0,1,2,3].map(i=>`<rect x="${24+i*20}" y="${36}" width="14" height="10" fill="#e8c88a"/>`).join('')+`<path d="M40 60q20-14 40 0" stroke="#e8c88a" stroke-width="2" fill="none"/><circle cx="46" cy="58" r="5" fill="#f2d3b5"/><circle cx="74" cy="58" r="5" fill="#f2d3b5"/><path d="M50 60h10M60 60h10" stroke="#f2d3b5" stroke-width="2"/>`),
+piazza:(c='#c9dbe8')=>S(c,ground('#c9b18e')+`<rect x="0" y="40" width="120" height="26" fill="#e9c79a"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${6+i*20}" y="46" width="8" height="10" fill="#b5835a"/>`).join('')+`<path d="M58 10l2-6 2 6v44h-4z" fill="#e5dccb"/><path d="M40 66a20 8 0 0 1 40 0z" fill="#e5dccb"/><path d="M44 62a16 5 0 0 1 32 0" fill="#6fb6c9"/>`),
+aventin:()=>S('#dfe9d0',ground('#a88f6c')+`<rect x="70" y="30" width="40" height="36" fill="#e6d2b0"/><rect x="82" y="40" width="16" height="26" rx="2" fill="#6b4a2a"/><circle cx="90" cy="48" r="2.5" fill="#1d1512"/><path d="M89 49h2l1 5h-4z" fill="#1d1512"/>`+[[22,40],[44,36]].map(([x,y])=>`<rect x="${x-2}" y="${y}" width="4" height="${66-y}" fill="#6b4a2a"/><circle cx="${x}" cy="${y-4}" r="14" fill="#3f7a3a"/><circle cx="${x-6}" cy="${y-6}" r="2.5" fill="#f08a24"/><circle cx="${x+5}" cy="${y-1}" r="2.5" fill="#f08a24"/><circle cx="${x+2}" cy="${y-12}" r="2.5" fill="#f08a24"/>`).join('')),
+gianicolo:()=>S('#f0956a',`<circle cx="30" cy="34" r="12" fill="#ffd27a"/><rect y="50" width="120" height="30" fill="#6f3328"/><path d="M60 50a14 12 0 0 1 28 0zM14 52a8 7 0 0 1 16 0z" fill="#4f241d"/><rect x="0" y="64" width="120" height="16" fill="#3f7a3a"/><rect x="0" y="62" width="120" height="3" fill="#e5dccb"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${4+i*15}" y="56" width="3" height="8" fill="#e5dccb"/>`).join('')),
+assiette:(c='#8f1d14')=>S(c,`<ellipse cx="60" cy="44" rx="40" ry="26" fill="#f4efe6"/><ellipse cx="60" cy="44" rx="28" ry="17" fill="#fff"/><path d="M42 44q6-10 12 0t12 0 12 0" stroke="#e3a23b" stroke-width="3" fill="none"/><path d="M44 48q6-8 12 0t12 0 10 0" stroke="#f1c46a" stroke-width="3" fill="none"/><circle cx="54" cy="40" r="2.5" fill="#7a2a1a"/><circle cx="68" cy="46" r="2.5" fill="#7a2a1a"/><rect x="104" y="18" width="3" height="50" rx="1.5" fill="#d9d2c6"/><rect x="12" y="22" width="3" height="46" rx="1.5" fill="#d9d2c6"/>`),
+pizza:()=>S('#2f6f4e',`<path d="M24 20l76 6-40 46z" fill="#e8b25c"/><path d="M28 22l68 6-36 40z" fill="#c9402e"/><circle cx="52" cy="34" r="5" fill="#f4efe6"/><circle cx="72" cy="40" r="5" fill="#f4efe6"/><circle cx="60" cy="52" r="4" fill="#f4efe6"/><path d="M44 30l3 3M80 32l2 3M62 44l3 2" stroke="#3f7a3a" stroke-width="3"/>`),
+cafe:()=>S('#6b3b22',`<ellipse cx="56" cy="62" rx="34" ry="8" fill="#f4efe6"/><path d="M36 30h40v18a20 16 0 0 1-40 0z" fill="#f4efe6"/><path d="M76 34h6a7 7 0 0 1 0 14h-6" stroke="#f4efe6" stroke-width="4" fill="none"/><ellipse cx="56" cy="31" rx="18" ry="4" fill="#a0612f"/><path d="M48 22q4-6 0-12M60 22q4-6 0-12" stroke="#e8c88a" stroke-width="2" fill="none"/>`),
+avion:()=>S('#bfe0f0',`<circle cx="22" cy="20" r="7" fill="#fff"/><circle cx="30" cy="22" r="6" fill="#fff"/><path d="M20 52l80-24 4 4-30 18 6 20-4 2-12-16-26 8z" fill="#8f1d14"/><path d="M96 28l8-2 2 4-6 2z" fill="#e3a23b"/>`),
+hotel:()=>S('#f3c6d0',ground('#b9a08a')+`<rect x="30" y="14" width="60" height="52" fill="#fbe9ee"/>`+[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${36+c*13}" y="${20+r*10}" width="8" height="6" fill="${(r+c)%3?'#2b2b3b':'#e3a23b'}"/>`).join('')).join('')+`<rect x="54" y="54" width="12" height="12" fill="#8f1d14"/><text x="60" y="12" text-anchor="middle" font-size="7" font-family="Inter,sans-serif" font-weight="700" fill="#8f1d14">MAMA</text>`),
+chien:()=>S('#e8d7bd',ground('#9bb07a')+`<ellipse cx="60" cy="50" rx="30" ry="9" fill="#7a3e1c"/><circle cx="32" cy="42" r="8" fill="#7a3e1c"/><path d="M26 42q-6 10 0 14l4-10z" fill="#5a2c12"/><circle cx="30" cy="40" r="1.5" fill="#000"/><path d="M90 46l10-8" stroke="#7a3e1c" stroke-width="4"/>`+[40,48,72,80].map(x=>`<rect x="${x}" y="56" width="4" height="10" fill="#5a2c12"/>`).join('')),
+};
+const ill=k=>{const [n,a]=k.split(':');return (ILL[n]||ILL.vue)(a)};
+const ph=(id,k,big)=>`<span class="ph" data-id="${id}"${big?' data-big="1"':''}>${ill(k)}</span>`;
+
+/* ---------- Lieux ---------- */
+const P={
+fco:{n:"Aéroport de Fiumicino",i:'avion',q:"Aeroporto di Roma Fiumicino",d:"Terminal d'arrivée (FCO)",what:"Aéroport principal de Rome, à environ 30 km de l'hôtel.",why:"Vous atterrissez vers 11h15. Prévoyez 45 min de trajet.",f:[["Taxi","Taxis blancs officiels « Roma Capitale », à l'étage Arrivées. Tarif fixe 55 € pour le centre (intérieur des murs Auréliens). L'hôtel est à la limite : faites confirmer le prix avant de monter. Évitez les taxis « Comune di Fiumicino », plus chers."],["Train","Leonardo Express → Termini, 14 €, 32 min, puis métro A jusqu'à Cipro/Ottaviano."],["Chien","En taxi : dans son sac de transport, c'est le plus simple. En métro : laisse + muselière obligatoires."]],web:"https://www.adr.it/web/aeroporti-di-roma-en/pax-fco-taxi",webl:"Infos taxis"},
+hotel:{n:"Mama Shelter Roma",i:'hotel',q:HOTEL,d:"Votre hôtel · Prati / Trionfale",what:"Hôtel 4★ du quartier de Prati, à 900 m des musées du Vatican. Restaurant, pizzeria, terrasse, piscine et sauna (Mama Bath) inclus.",why:"Base idéale : le Vatican et le marché Trionfale sont à pied. Métro A (Cipro / Ottaviano) à 10-15 min.",f:[["Check-in","À partir de 15h · check-out 12h"],["Tél.","+39 06 9453 8901"],["Chien","Animaux acceptés. Demandez si le chien peut rester seul dans la chambre (accroche « Ne pas déranger »)."]],web:"https://mamashelter.com/roma/",webl:"Site de l'hôtel"},
+stpierre:{n:"Place Saint-Pierre",i:'piazza:#cfe0ee',q:"Piazza San Pietro, Città del Vaticano",d:"Vatican · gratuit · avec chien ✓",what:"L'immense place en ellipse dessinée par Bernin, entourée de 284 colonnes, devant la basilique Saint-Pierre.",why:"À Noël : grand sapin et crèche géante au centre. Le 25 à midi, le pape donne la bénédiction Urbi et Orbi : la place est bondée le matin, plus calme l'après-midi.",f:[["Horaires","Place ouverte en permanence (contrôles de sécurité les jours de fête)"],["Prix","Gratuit"],["Chien","Oui sur la place, en laisse"]]},
+stange:{n:"Château et pont Saint-Ange",i:'chateau',q:"Castel Sant'Angelo, Roma",d:"Bord du Tibre · vu de l'extérieur",what:"Mausolée de l'empereur Hadrien devenu forteresse des papes. Le pont devant est bordé de 10 anges sculptés par l'atelier du Bernin.",why:"Le plus beau passage pour traverser le Tibre vers le centre, surtout au coucher du soleil (vers 16h45).",f:[["Visite","On le voit de l'extérieur dans ce programme (intérieur fermé le 25)"],["Chien","Oui sur le pont et les quais"]]},
+navona:{n:"Piazza Navona",i:'piazza:#cbd9e6',q:"Piazza Navona, Roma",d:"Centre historique · marché de Noël",what:"Place baroque construite sur l'ancien stade de Domitien, avec la fontaine des Quatre-Fleuves du Bernin.",why:"En décembre, elle accueille le marché de Noël de Rome : stands de crèches, nougat (torrone), friandises, manège. Ouvert jusqu'au 6 janvier.",f:[["Marché","Jusqu'au 6 janvier ; horaires 2026 non publiés, en général jusqu'au soir. Le 25, certains stands peuvent être fermés."],["Chien","Oui"]]},
+pantheon:{n:"Panthéon",i:'pantheon',q:"Pantheon, Piazza della Rotonda, Roma",d:"Centre historique · 7 € · à réserver",what:"Temple romain vieux de presque 1 900 ans, le monument antique le mieux conservé de Rome. Coupole de 43 m avec un grand oculus ouvert sur le ciel. Tombe de Raphaël.",why:"Incontournable et rapide (20-30 min). L'effet de lumière par l'oculus est saisissant.",f:[["Horaires","9h-18h environ · fermé le 25 déc."],["Prix","7 € depuis juillet 2026"],["Réserver","Sur pantheonroma.com (fortement conseillé)"],["Chien","Non : entrez chacun votre tour"]],book:"https://www.pantheonroma.com/"},
+trevi:{n:"Fontaine de Trevi",i:'fontaine',q:"Fontana di Trevi, Roma",d:"Centre · 2 € pour approcher du bassin",what:"La plus célèbre fontaine de Rome (1762). Tradition : jeter une pièce de dos, par-dessus l'épaule, pour revenir à Rome.",why:"Magique illuminée le soir. Depuis février 2026, l'accès au bord du bassin est payant pour les non-résidents.",f:[["Accès payant","2 €, paiement par carte aux portiques. Lun. et ven. 11h30-22h, autres jours 9h-22h."],["Pièce","Jetée depuis un point prévu pour ça"],["Chien","À vérifier à l'entrée ; sinon vue depuis la place"],["Attention","Zone n°1 des pickpockets"]]},
+colisee:{n:"Colisée",i:'colisee',q:"Colosseo, Piazza del Colosseo, Roma",d:"Rome antique · sans chien · à réserver",what:"Le plus grand amphithéâtre romain (inauguré en 80 apr. J.-C.), 50 000 spectateurs pour les combats de gladiateurs.",why:"LE monument de Rome. Le billet « 24h » inclut aussi le Forum romain et le Palatin.",f:[["Horaires hiver","8h30-16h30 · dernière entrée 15h30 · fermé le 25 déc."],["Prix","Billet 24h Colisée + Forum + Palatin : 18 € (vérifier au moment de réserver)"],["Réserver","Billets nominatifs, pièce d'identité demandée. Créneau conseillé : 11h30."],["Chien","Non"]],book:"https://ticketing.colosseo.it/"},
+monti:{n:"Quartier Monti",i:'rue:#f2c9a0',q:"Rione Monti, Roma",d:"Quartier bohème · à 5 min du Colisée",what:"Le plus vieux quartier populaire de Rome devenu le coin « hipster » : ruelles, lierre, boutiques vintage, cafés.",why:"Parfait pour déjeuner entre le Colisée et le Forum. Piazza della Madonna dei Monti pour un café en terrasse.",f:[["Chien","Oui"]]},
+forum:{n:"Forum romain et Palatin",i:'forum',q:"Foro Romano, Via della Salara Vecchia 5/6, Roma",d:"Rome antique · même billet que le Colisée",what:"Le cœur politique de la Rome antique (temples, arcs de triomphe, Sénat), dominé par le Palatin, la colline des palais impériaux.",why:"Avec le Colisée, c'est la Rome antique en vrai. Comptez 1h30 minimum. Entrée conseillée : Via della Salara Vecchia.",f:[["Horaires hiver","Dernière entrée 15h30 · fermeture 16h30"],["Prix","Inclus dans le billet 24h du Colisée"],["Chien","Non"]],book:"https://ticketing.colosseo.it/"},
+campidoglio:{n:"Capitole et Vittoriano",i:'vue:#f2a06a',q:"Piazza del Campidoglio, Roma",d:"Point de vue gratuit sur le Forum",what:"La place du Capitole dessinée par Michel-Ange. Derrière, une terrasse domine tout le Forum. Juste à côté : l'Altare della Patria (Vittoriano), le monument blanc géant.",why:"La plus belle vue gratuite sur le Forum au coucher du soleil, juste après votre visite.",f:[["Prix","Gratuit (terrasse panoramique du Vittoriano en ascenseur payante)"],["Chien","Oui à l'extérieur"]]},
+portaportese:{n:"Marché de Porta Portese",i:'puces',q:"Mercato di Porta Portese, Roma",d:"Trastevere · dimanche matin uniquement",what:"Le plus grand marché aux puces de Rome, en plein air, depuis 1945 : vintage, brocante, vinyles, vêtements, bric-à-brac.",why:"Un vrai rituel romain du dimanche, des centaines de stands dans les rues. Parfait pour votre copine.",f:[["Horaires","Dimanche ~7h-14h"],["Accès","Piazza di Porta Portese / Via Portuense"],["Chien","Oui, mais foule : portez-le par moments"],["Attention","Pickpockets : sac fermé devant vous"]]},
+trastevere:{n:"Trastevere",i:'rue',q:"Piazza di Santa Maria in Trastevere, Roma",d:"Quartier typique · avec chien ✓",what:"Quartier de ruelles pavées, façades ocre et lierre, sur l'autre rive du Tibre. Basilique Santa Maria in Trastevere et ses mosaïques dorées.",why:"Le quartier le plus charmant de Rome pour flâner et manger. Rues à voir : Via della Lungaretta, Via della Scala, Vicolo del Cinque.",f:[["Basilique","Entrée gratuite (sans le chien)"],["Chien","Oui dans les rues et en terrasse"]]},
+gianicolo:{n:"Gianicolo",i:'gianicolo',q:"Terrazza del Gianicolo, Roma",d:"Belvédère au-dessus de Trastevere",what:"Colline qui domine Trastevere, avec la Fontana dell'Acqua Paola (le « Fontanone ») et la grande terrasse panoramique.",why:"La plus belle vue d'ensemble de Rome, toutes les coupoles. Idéal au coucher du soleil (vers 16h45). 20 min de montée à pied.",f:[["Prix","Gratuit"],["Chien","Oui, parfait pour lui"]]},
+trionfale:{n:"Marché Trionfale",i:'marche',q:"Mercato Trionfale, Via Andrea Doria 41, Roma",d:"Prati · à 10 min de l'hôtel",what:"Le plus grand marché couvert de Rome : plus de 270 stands de fruits, légumes, fromages, charcuterie, poissons.",why:"Le marché des Romains, pas des touristes. Idéal pour goûter et acheter (pecorino, guanciale, épices).",f:[["Horaires","Lun-sam 7h-14h · mar. et ven. jusqu'à 19h · fermé dimanche"],["Chien","Oui en laisse (sinon dans les bras)"]]},
+vatican:{n:"Musées du Vatican et chapelle Sixtine",i:'musee',q:"Musei Vaticani, Viale Vaticano, Roma",d:"Sans chien · à réserver",what:"L'une des plus grandes collections d'art au monde : Laocoon, chambres de Raphaël, galerie des Cartes, et pour finir la chapelle Sixtine de Michel-Ange.",why:"Indispensable. Comptez 3h. Dans la Sixtine : silence et pas de photos.",f:[["Horaires","Lun-sam 8h-20h · dernière entrée 18h · fermés le dimanche (sauf le dernier du mois), les 25 et 26 déc."],["Prix","20 € + frais de réservation en ligne"],["Créneau","14h le lundi 28"],["Tenue","Épaules et genoux couverts"],["Chien","Non"]],book:"https://tickets.museivaticani.va/"},
+basilique:{n:"Basilique Saint-Pierre",i:'dome',q:"Basilica di San Pietro, Città del Vaticano",d:"Gratuit · file de sécurité",what:"La plus grande église du monde. La Pietà de Michel-Ange, le baldaquin du Bernin, la coupole de Michel-Ange.",why:"Après les musées. Entrée gratuite, après une file de contrôle (souvent 20-40 min).",f:[["Horaires","Tous les jours, jusqu'en début de soirée (vérifier le jour même)"],["Prix","Gratuit (montée à la coupole payante)"],["Tenue","Épaules et genoux couverts"],["Chien","Non"]]},
+campo:{n:"Marché de Campo de' Fiori",i:'marche:#f6dcc0',q:"Campo de' Fiori, Roma",d:"Marché en plein air · le matin",what:"Marché historique en plein air depuis 1869, au milieu d'une place animée, sous la statue de Giordano Bruno.",why:"Fruits, légumes, fleurs, épices, pâtes séchées. Un peu touristique, mais l'ambiance est belle. À côté : la boulangerie Antico Forno Roscioli.",f:[["Horaires","Lun-sam ~7h-13h"],["Chien","Oui"]]},
+espagne:{n:"Place d'Espagne",i:'marches',q:"Piazza di Spagna, Roma",d:"Escalier de la Trinité-des-Monts",what:"Le grand escalier baroque (135 marches) qui monte à l'église de la Trinité-des-Monts, avec la fontaine de la Barcaccia en bas.",why:"Montez les marches pour la vue sur les toits. Interdit de s'asseoir sur les marches (amende).",f:[["Chien","Oui"]]},
+pincio:{n:"Pincio et Piazza del Popolo",i:'vue:#f5a876',q:"Terrazza del Pincio, Roma",d:"Belvédère + parc Villa Borghese",what:"La terrasse du Pincio, à l'entrée du parc de la Villa Borghese, domine la Piazza del Popolo et son obélisque.",why:"Coucher de soleil sur les coupoles, puis descente par les escaliers vers la Piazza del Popolo. Le parc est parfait pour le chien.",f:[["Prix","Gratuit"],["Chien","Oui, le meilleur coin pour lui"]]},
+testaccio:{n:"Marché de Testaccio",i:'marche:#efe0cb',q:"Mercato di Testaccio, Via Aldo Manuzio, Roma",d:"Quartier populaire · street food",what:"Marché couvert moderne du quartier le plus « cuisine romaine » de la ville, avec stands de street food.",why:"Goûtez un sandwich au bœuf braisé ou des supplì. Ambiance 100 % locale.",f:[["Horaires","Lun-sam, matin et midi"],["Chien","Oui en général"]]},
+aventin:{n:"Aventin : jardin des Orangers et trou de serrure",i:'aventin',q:"Giardino degli Aranci, Roma",d:"À 15 min à pied de Testaccio",what:"Le jardin des Orangers offre une vue sur le Tibre. 200 m plus loin, par le trou de serrure de la porte des Chevaliers de Malte, on aperçoit la coupole de Saint-Pierre parfaitement cadrée.",why:"Calme, gratuit, magnifique. Petite file au trou de serrure.",f:[["Prix","Gratuit"],["Chien","Oui"]]},
+};
+/* Restaurants */
+const R={
+mama:{n:"Restaurant du Mama Shelter",i:'pizza',q:HOTEL,d:"À l'hôtel · solution sûre le 25",what:"Le restaurant de l'hôtel : déco d'osteria, grand four à pizza, cuisine italienne et romaine.",why:"Le jour de Noël, beaucoup de trattorias ferment, surtout le soir. Réservez ici le midi et le soir du 25.",f:[["Réserver","Auprès de l'hôtel : +39 06 9453 8901"],["Chien","À demander"]],web:"https://mamashelter.com/roma/",webl:"Site de l'hôtel"},
+taverna:{n:"La Taverna dei Fori Imperiali",i:'assiette',q:"La Taverna dei Fori Imperiali, Via della Madonna dei Monti 9, Roma",d:"Monti · trattoria familiare",what:"Petite trattoria familiale tenue par la même famille depuis des décennies, cuisine romaine faite maison.",why:"À 5 min du Colisée et du Forum, mais fréquentée par les Romains. Pâtes maison, carbonara, cacio e pepe.",f:[["Réserver","Indispensable (salle petite). Le 26 est férié : faire confirmer l'ouverture."],["Chien","À demander"]]},
+romane:{n:"Romanè",i:'assiette:#5a2a22',q:"Romanè, Via Cipro 106, Roma",d:"Prati · 10 min à pied de l'hôtel",what:"Trattoria romaine recommandée par le guide Michelin : carte du jour selon le marché, grands classiques romains toujours à la carte.",why:"Excellente cuisine romaine sans touristes, juste à côté de l'hôtel.",f:[["Réserver","Conseillé · 26 férié : confirmer l'ouverture"],["Chien","À demander"]]},
+gensola:{n:"Osteria La Gensola",i:'assiette:#2f4f6f',q:"Osteria La Gensola, Piazza della Gensola 15, Roma",d:"Trastevere · cuisine romaine et poisson",what:"Osteria de Trastevere réputée pour la cuisine romaine et le poisson (carbonara, amatriciana, spaghetti alle vongole).",why:"Ouverte tous les jours, donc fiable un dimanche de fêtes. Un peu plus chic que la moyenne.",f:[["Réserver","Oui, à l'avance"],["Chien","À demander"]]},
+seu:{n:"Seu Pizza Illuminati",i:'pizza',q:"Seu Pizza Illuminati, Via Angelo Bargoni 10, Roma",d:"Trastevere / Porta Portese · pizza",what:"L'une des pizzerias les plus célèbres d'Italie : pâte légère et aérée, garnitures créatives.",why:"Était dans votre liste et le mérite. Juste à côté de Porta Portese.",f:[["Service","Le soir"],["Réserver","Fortement conseillé"],["Chien","À demander"]]},
+bonci:{n:"Pizzarium Bonci",i:'pizza',q:"Pizzarium Bonci, Via della Meloria 43, Roma",d:"Prati · pizza à la part",what:"La pizzeria al taglio de Gabriele Bonci, star de la pizza romaine. On choisit au comptoir, payé au poids.",why:"Déjeuner rapide et excellent entre le marché et le Vatican. Peu de places assises, on mange debout ou dehors avec le chien.",f:[["Réserver","Non"],["Chien","Oui dehors"]]},
+flavio:{n:"Velavevodetto ai Quiriti",i:'assiette:#7a3b2e',q:"Velavevodetto ai Quiriti, Piazza dei Quiriti 4, Roma",d:"Prati · la 2ᵉ adresse de Flavio al Velavevodetto",what:"Annexe à Prati de Flavio al Velavevodetto (Testaccio), qui était dans votre liste. Cacio e pepe, carbonara, polpette.",why:"La même cuisine que l'original de Testaccio, à 15 min à pied de l'hôtel.",f:[["Réserver","Conseillé"],["Chien","À demander"]]},
+armando:{n:"Armando al Pantheon",i:'assiette',q:"Armando al Pantheon, Salita de' Crescenzi 31, Roma",d:"Panthéon · institution depuis 1961",what:"Trattoria familiale à 30 m du Panthéon. Le guide Michelin classe sa carbonara parmi les meilleures de Rome.",why:"Rare adresse authentique en plein centre touristique. Petite salle.",f:[["Réserver","Indispensable, longtemps à l'avance"],["Fermé","Le dimanche"],["Chien","Salle petite : à demander"]],book:"https://www.armandoalpantheon.it/"},
+enzo:{n:"Da Enzo al 29",i:'assiette:#3f7a3a',q:"Da Enzo al 29, Via dei Vascellari 29, Roma",d:"Trastevere · trattoria culte",what:"Minuscule trattoria de Trastevere, cuisine romaine de marché : carbonara, cacio e pepe, artichauts à la juive, tiramisù.",why:"L'adresse culte de Trastevere. Peu de tables : réservez ou venez tôt (file d'attente).",f:[["Fermé","Le dimanche"],["Chien","Terrasse : à demander"]],book:"https://www.daenzoal29.com/"},
+felice:{n:"Felice a Testaccio",i:'assiette:#8f1d14',q:"Felice a Testaccio, Via Mastro Giorgio 29, Roma",d:"Testaccio · cacio e pepe",what:"Institution de Testaccio depuis 1936. Les tonnarelli cacio e pepe sont mélangés à votre table.",why:"Dans votre liste, et à garder. Pour le dernier jour si votre vol le permet.",f:[["Réserver","Indispensable"],["Chien","À demander"]],book:"https://www.feliceatestaccio.com/"},
+roscioli:{n:"Antico Forno Roscioli",i:'pizza',q:"Antico Forno Roscioli, Via dei Chiavari 34, Roma",d:"À côté de Campo de' Fiori",what:"Boulangerie historique : pizza bianca, pizza rossa, biscuits.",why:"L'en-cas parfait pendant le marché. On commande au comptoir.",f:[["Chien","Dehors"]]},
+eustachio:{n:"Sant'Eustachio Il Caffè",i:'cafe',q:"Sant'Eustachio Il Caffè, Piazza di Sant'Eustachio 82, Roma",d:"Près du Panthéon · café mythique",what:"Torréfaction au feu de bois depuis 1938. Leur « gran caffè » est crémeux et déjà sucré (demandez « amaro » sans sucre).",why:"Le meilleur café de Rome selon beaucoup de Romains. On le boit au comptoir.",f:[["Chien","Au comptoir, rapide"]]},
+};
+
+
+/* ---------- Lieux hors programme (de votre liste et en plus) ---------- */
+const X={
+borghese:{n:"Galerie Borghèse",i:'musee',q:"Galleria Borghese, Piazzale Scipione Borghese 5, Roma",d:"Villa Borghese · sur réservation · hors programme",what:"Petit musée d'exception dans une villa du XVIIᵉ siècle : les sculptures du Bernin (Apollon et Daphné, l'Enlèvement de Proserpine), des Caravage, Raphaël, Titien.",why:"Le plus beau musée de Rome après le Vatican, et à taille humaine (2h). À caser le 29 à la place du Pincio, si vous en avez envie.",f:[["Réserver","Obligatoire, créneaux de 2h"],["Fermé","Le lundi et le 25 déc."],["Chien","Non"]],book:"https://galleriaborghese.beniculturali.it/"},
+villaborghese:{n:"Parc de la Villa Borghèse",i:'aventin',q:"Villa Borghese, Roma",d:"Le grand parc de Rome · avec chien ✓",what:"80 hectares de jardins, allées de pins parasols, petit lac avec temple, fontaines. On peut y louer des voiturettes électriques pour en faire le tour.",why:"Le paradis du chien, à côté du Pincio. Idéal pour souffler entre deux visites.",f:[["Prix","Gratuit"],["Chien","Oui, en laisse"]]},
+domus:{n:"Domus Aurea",i:'musee',q:"Domus Aurea, Via della Domus Aurea, Roma",d:"Palais de Néron · visites guidées limitées · hors programme",what:"Les restes du palais doré de l'empereur Néron, enfouis sous la colline : salles voûtées décorées de fresques, visite avec casque de réalité virtuelle.",why:"Original, mais les créneaux sont rares (souvent le week-end seulement). À ne réserver que si un créneau colle avec le samedi 26.",f:[["Réserver","Obligatoire, sur le site du Colisée"],["Chien","Non"]],book:"https://ticketing.colosseo.it/"},
+colonna:{n:"Palazzo Colonna",i:'musee',q:"Galleria Colonna, Via della Pilotta 17, Roma",d:"Palais privé · ouverture très restreinte · hors programme",what:"Palais d'une grande famille romaine encore habité, avec une galerie baroque spectaculaire (vue dans le film Vacances romaines).",why:"Superbe mais ouvert surtout le samedi matin. Le 26 étant férié, vérifiez avant.",f:[["Horaires","En général le samedi matin, à vérifier"],["Chien","Non"]],web:"https://www.galleriacolonna.it/",webl:"Site officiel"},
+mariamaggiore:{n:"Sainte-Marie-Majeure",i:'dome:#d7dfe8',q:"Basilica di Santa Maria Maggiore, Roma",d:"Basilique papale · gratuit · hors programme",what:"L'une des quatre basiliques majeures de Rome, avec des mosaïques du Vᵉ siècle et un plafond doré. Le pape François y est enterré.",why:"Très belle et gratuite, près de Termini et de Monti. Possible le 26 après le Forum si vous avez de l'énergie.",f:[["Prix","Gratuit"],["Tenue","Épaules et genoux couverts"],["Chien","Non"]]},
+latran:{n:"Saint-Jean-de-Latran",i:'dome:#dfe3d6',q:"Basilica di San Giovanni in Laterano, Roma",d:"Cathédrale de Rome · gratuit · hors programme",what:"La cathédrale de Rome, plus ancienne que Saint-Pierre, avec sa façade monumentale. Juste en face : la Scala Santa.",why:"Impressionnante, mais excentrée par rapport à votre programme.",f:[["Prix","Gratuit"],["Chien","Non"]]},
+caracalla:{n:"Thermes de Caracalla",i:'forum',q:"Terme di Caracalla, Roma",d:"Rome antique · hors programme",what:"Ruines géantes des bains publics construits au IIIᵉ siècle, pouvant accueillir 1 600 baigneurs. Murs de 30 m, mosaïques au sol.",why:"Spectaculaire et peu fréquenté. Possible le 30 depuis l'Aventin (15 min à pied).",f:[["Fermé","Le lundi et le 25 déc."],["Prix","Payant (vérifier sur place)"],["Chien","Non"]]},
+appia:{n:"Via Appia et catacombes",i:'aventin',q:"Parco Regionale dell'Appia Antica, Roma",d:"Voie romaine · demi-journée · hors programme",what:"La « reine des routes » antique, encore pavée, bordée de pins et de tombeaux. Sous terre : les catacombes de Saint-Calixte et de Saint-Sébastien.",why:"Hors du temps, superbe avec le chien. Sans vélo : bus ou taxi jusqu'à l'entrée, puis à pied.",f:[["Accès","Taxi ~20 min depuis le centre, ou bus 118 / 218"],["Catacombes","Visites guidées payantes, sans chien"],["Chien","Oui sur la Via Appia"]]},
+santange_in:{n:"Château Saint-Ange (intérieur)",i:'chateau',q:"Museo Nazionale di Castel Sant'Angelo, Roma",d:"Musée · payant · hors programme",what:"À l'intérieur : la rampe antique du mausolée, les appartements des papes, et la terrasse de l'Ange tout en haut.",why:"La terrasse offre une vue splendide sur Saint-Pierre. À faire si vous avez une heure le 28.",f:[["Fermé","Le lundi (à vérifier)"],["Chien","Non"]]},
+popolo:{n:"Piazza del Popolo",i:'piazza:#e0d3c0',q:"Piazza del Popolo, Roma",d:"Grande place néoclassique",what:"Vaste place ovale avec un obélisque égyptien au centre et deux églises jumelles. L'église Santa Maria del Popolo abrite deux Caravage.",why:"Au pied du Pincio, c'est la fin de la balade du 29.",f:[["Chien","Oui"]]},
+eataly:{n:"Eataly Roma",i:'marche:#f0e4d0',q:"Eataly Roma, Piazzale XII Ottobre 1492, Roma",d:"Ostiense · épicerie italienne géante · hors programme",what:"Quatre étages de produits italiens (pâtes, huiles, fromages, vins) et des comptoirs pour manger sur place.",why:"Pratique pour rapporter des souvenirs gourmands, mais moins authentique qu'un marché. Ouvert tous les jours.",f:[["Horaires","Tous les jours, environ 9h-minuit"],["Chien","Peu probable (magasin alimentaire)"]]},
+cosimato:{n:"Marché de San Cosimato",i:'marche:#f3e6cf',q:"Mercato di San Cosimato, Piazza di San Cosimato, Roma",d:"Trastevere · marché de quartier en plein air",what:"Le marché en plein air des habitants de Trastevere : fruits, légumes, fromages, fleurs.",why:"Plus authentique que Campo de' Fiori. Ouvert chaque matin sauf le dimanche : possible le 28, 29 ou 30.",f:[["Horaires","Lun-sam, ~6h-13h30"],["Chien","Oui"]]},
+esquilino:{n:"Marché de l'Esquilino",i:'marche:#efd9c2',q:"Nuovo Mercato Esquilino, Via Principe Amedeo, Roma",d:"Près de Termini · marché cosmopolite",what:"Marché couvert multiculturel : épices, produits d'Asie, d'Afrique et du Moyen-Orient à côté des produits romains.",why:"Pour une autre facette de Rome. Fermé le dimanche.",f:[["Chien","Oui en général"]]},
+campagna:{n:"Marché paysan du Circo Massimo",i:'marche:#e6efd6',q:"Mercato Campagna Amica Circo Massimo, Via di San Teodoro 74, Roma",d:"Producteurs du Latium · week-end",what:"Marché couvert de petits producteurs de la région : fromages, charcuterie, huile, vins, fruits.",why:"Ouvert le samedi et le dimanche, à côté du Forum. Possible le 26 ou le 27 (jours fériés : vérifiez).",f:[["Horaires","Sam-dim, en journée"],["Chien","À vérifier"]]},
+q_centro:{n:"Centro storico",i:'piazza',q:"Centro Storico, Roma",d:"Le cœur de Rome",what:"Le centre historique dans la boucle du Tibre : Navona, Panthéon, Campo de' Fiori, ruelles médiévales.",why:"Tout se fait à pied. Beau mais très touristique : mangez dans les ruelles plutôt que sur les grandes places.",f:[["Jour","Mar 29"]]},
+q_tridente:{n:"Le Tridente",i:'marches',q:"Via dei Condotti, Roma",d:"Quartier chic et commerçant",what:"Le triangle entre la Piazza del Popolo et la place d'Espagne : Via del Corso, Via dei Condotti (grandes marques), Via Margutta (artistes).",why:"Pour le lèche-vitrine et les rues illuminées à Noël. Via Margutta est la plus charmante.",f:[["Jour","Mar 29"]]},
+q_testaccio:{n:"Testaccio",i:'rue:#e9c39a',q:"Testaccio, Roma",d:"Quartier populaire · capitale de la cuisine romaine",what:"Ancien quartier des abattoirs, berceau de la cuisine romaine « du cinquième quart » (abats). Trattorias de quartier, marché, ambiance locale.",why:"Le meilleur quartier pour manger romain et pas cher.",f:[["Jour","Mer 30"]]},
+q_prati:{n:"Prati",i:'rue:#efd2b8',q:"Prati, Roma",d:"Votre quartier",what:"Quartier bourgeois du XIXᵉ siècle, larges avenues, à côté du Vatican. Via Cola di Rienzo pour le shopping.",why:"Calme, bonnes adresses de quartier, loin des pièges à touristes.",f:[["Chien","Parfait pour les balades du soir"]]},
+q_ghetto:{n:"Le Ghetto juif",i:'rue:#e7cfae',q:"Ghetto Ebraico, Roma",d:"Entre Campo de' Fiori et le Tibre",what:"L'un des plus anciens quartiers juifs d'Europe : la Grande Synagogue, le Portique d'Octavie, la cuisine judéo-romaine (artichauts frits).",why:"À 5 min de Campo de' Fiori, à glisser le 29 au matin. Attention : beaucoup d'adresses ferment le vendredi soir et le samedi.",f:[["Chien","Oui"]]},
+q_sanlorenzo:{n:"San Lorenzo",i:'rue:#d9c0a8',q:"San Lorenzo, Roma",d:"Quartier étudiant · hors programme",what:"Quartier de l'université, street art, bars et pizzerias pas chers.",why:"Animé le soir, mais excentré et sans grand monument.",f:[]},
+q_esquilino:{n:"Esquilino",i:'rue:#e3caa8',q:"Piazza Vittorio Emanuele II, Roma",d:"Quartier cosmopolite · hors programme",what:"Autour de la Piazza Vittorio : le quartier le plus multiculturel de Rome, avec son marché.",why:"Intéressant pour l'ambiance, moins pour la cuisine romaine.",f:[]},
+q_trieste:{n:"Trieste et quartier Coppedè",i:'aventin',q:"Quartiere Coppedè, Roma",d:"Excentré · hors programme",what:"Quartier résidentiel du nord, avec le quartier Coppedè (architecture de conte de fées) et le parc de la Villa Ada et son petit lac.",why:"Seulement si vous voulez sortir des sentiers battus : 20 min en taxi.",f:[["Chien","Villa Ada : parfait"]]},
+giolitti:{n:"Giolitti",i:'cafe',q:"Giolitti, Via degli Uffici del Vicario 40, Roma",d:"Glacier historique · près du Panthéon",what:"Glacier ouvert depuis 1900, une institution romaine. Prenez la panna (chantilly) sur le dessus.",why:"Pause glace parfaite le 29, à 3 min du Panthéon.",f:[["Chien","Pour emporter"]]},
+suppli:{n:"Supplì Roma",i:'pizza',q:"Supplì Roma, Via di San Francesco a Ripa 137, Roma",d:"Trastevere · friterie romaine",what:"Minuscule boutique de supplì (croquette de riz à la tomate avec mozzarella fondante) et de pizza à la part.",why:"L'en-cas typique de Rome, à manger en marchant dans Trastevere le 27.",f:[["Chien","Pour emporter"]]},
+};
+/* Votre liste d'origine : adresses non retenues dans le programme */
+const L=[
+["Tonnarello","Trastevere","Bonne cuisine, très populaire auprès des touristes : longues files. Gardé hors programme."],
+["Osteria da Fortunata","Centre","Pâtes faites en vitrine, très fréquentée par les touristes. Gardé hors programme."],
+["Flavio al Velavevodetto","Testaccio","L'original de Velavevodetto ai Quiriti (prévu le 28)."],
+["Eggs","Trastevere","Spécialiste de la carbonara. Bonne alternative à Da Enzo."],
+["Angelina a Testaccio","Testaccio","Trattoria de quartier, alternative à Felice le 30."],
+["Bucatino","Testaccio","Trattoria de quartier à Testaccio."],
+["Dal Toscano","Prati","Cuisine toscane (viande grillée) près du Vatican : alternative pour le 28."],
+["Osteria delle Coppelle","Centre","Près du Panthéon."],
+["Trattoria Polese","Centre","Près de la Via Giulia."],
+["Osteria Peroni","Centre","Cuisine romaine."],
+["Di Matteo","Centre","Pizza."],
+["Hostaria da Pietro","Centre","Cuisine romaine."],
+["Da Gildo","Trastevere","Trattoria et pizza."],
+["Zi'mberto","Trastevere","Trattoria."],
+["La Vacca 'Mbriaca","Centre","Cuisine romaine."],
+["Ginetto","Rome","Pizza."],
+["Brando","Rome",""],["Quinto","Rome",""],["La Villetta","Rome",""],["Mattarello","Rome",""],["Artisticinaro","San Lorenzo",""],["Osteria Chiana","Rome",""],
+];
+const CAT={
+monument:{t:"Monuments",d:"Les grands sites antiques et baroques.",ids:['colisee','forum','pantheon','trevi','stange','domus','caracalla','appia']},
+musee:{t:"Musées",d:"Les collections à ne pas manquer.",ids:['vatican','borghese','santange_in','colonna']},
+eglise:{t:"Églises",d:"Entrée gratuite, épaules et genoux couverts, sans le chien.",ids:['basilique','mariamaggiore','latran']},
+marche:{t:"Marchés",d:"Marchés de rue et marchés couverts à stands. Tous le matin.",ids:['portaportese','campo','cosimato','trionfale','testaccio','campagna','esquilino','navona','eataly']},
+quartier:{t:"Quartiers",d:"Où flâner et manger.",ids:['trastevere','monti','q_centro','q_tridente','q_testaccio','q_ghetto','q_prati','q_sanlorenzo','q_esquilino','q_trieste']},
+place:{t:"Places",d:"Les places à traverser.",ids:['stpierre','navona','espagne','popolo','campidoglio']},
+vue:{t:"Points de vue",d:"À garder pour le coucher du soleil (~16h45).",ids:['gianicolo','pincio','campidoglio','aventin','espagne']},
+parc:{t:"Parcs",d:"Pour le chien.",ids:['villaborghese','pincio','gianicolo','aventin','appia']},
+resto:{t:"Restaurants",d:"Cuisine romaine typique, choisis pour éviter les attrape-touristes.",ids:['taverna','romane','gensola','seu','flavio','armando','enzo','felice','mama']},
+encas:{t:"Cafés, glaces, en-cas",d:"Les pauses gourmandes.",ids:['eustachio','giolitti','roscioli','bonci','suppli']},
+liste:{t:"Votre liste",d:"Les restos de votre liste non retenus dans le programme, avec ce que j'en sais. Vérifiez avis et horaires via Google Maps.",ids:[]},
+};
+
+/* ---------- Jours ---------- */
+/* trajet: mv(a,b,[[mode,texte],...]) — mode: walking | transit | driving (taxi) ; la 1re option est la conseillée */
+const mv=(a,b,o)=>({a,b,o});
+const D=[
+{id:'j1',ph:'trevi',tab:'Ven 25',date:'Vendredi 25 décembre',t:"Arrivée et Noël tranquille",sub:"Tout est fermé : on se pose, on se balade avec le chien dans Rome illuminée.",chips:[['Avec le chien','dog'],['~3 km à pied','']],il:'avion',
+s:[["09:00",null,"Vol Paris → Rome Fiumicino","Arrivée vers 11h15. Muselière dans le sac (obligatoire dans les transports).",1],
+mv("Aeroporto di Roma Fiumicino",HOTEL,[['driving',"Taxi blanc officiel · ~45 min · ~55 € (tarif fixe centre, faites confirmer pour l'hôtel)"],['transit',"Leonardo Express → Termini (32 min, 14 €), puis métro A → Cipro (~20 min)"],['transit',"Navette bus SIT jusqu'au Vatican (Via Crescenzio) · ~1h · env. 7 € · chien à vérifier"]]),
+["13:00",'hotel',null,"Déposez les bagages (chambre à partir de 15h).",1],
+["13:15",'mama',null,"Déjeuner à l'hôtel (réservé).",1],
+["15:00",null,"Check-in et repos","Petite sieste après le voyage.",1],
+mv(HOTEL,"Piazza San Pietro",[['walking',"À pied · ~20 min"],['transit',"Métro A Cipro → Ottaviano + 10 min à pied"],['driving',"Taxi · ~8 min · ~10 €"]]),
+["16:00",'stpierre',null,"Sapin et crèche géante. Plus calme qu'au matin.",1],
+mv("Piazza San Pietro","Ponte Sant'Angelo, Roma",[['walking',"À pied · 10 min par la Via della Conciliazione"],['transit',"Bus 40 ou 64 (1-2 arrêts)"],['driving',"Taxi · 5 min"]]),
+["16:40",'stange',null,"Traversez le pont au coucher du soleil.",1],
+mv("Ponte Sant'Angelo, Roma","Piazza Navona, Roma",[['walking',"À pied · 10 min"],['transit',"Bus 40 ou 64 → Corso Vittorio Emanuele"],['driving',"Taxi · 5 min"]]),
+["17:00",'navona',null,"Marché de Noël et lumières.",1],
+mv("Piazza Navona, Roma","Pantheon, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
+["17:45",'pantheon',null,"Vu de l'extérieur ce soir (fermé le 25).",1],
+mv("Pantheon, Roma","Fontana di Trevi, Roma",[['walking',"À pied · 8 min"],['transit',"Bus (voir trajet) · ~10 min"],['driving',"Taxi · 5 min"]]),
+["18:15",'trevi',null,"Illuminée. 2 € pour descendre au bassin (carte bancaire). Jetez votre pièce !",1],
+mv("Fontana di Trevi, Roma",HOTEL,[['transit',"Métro A Barberini → Ottaviano · 15 min + 10 min à pied"],['driving',"Taxi · ~15 min · ~15 €"],['walking',"À pied · ~45 min (en longeant le Tibre)"]]),
+["20:00",'mama',null,"Dîner à l'hôtel (réservé), ou trattoria confirmée ouverte le 25 au soir.",1]]},
+{id:'j2',ph:'colisee',tab:'Sam 26',date:'Samedi 26 décembre',t:"Rome antique",sub:"Colisée, Monti, Forum, puis vue sur le Forum au coucher du soleil. Le chien reste à l'hôtel l'après-midi.",chips:[['Sans le chien','nodog'],['Réservation : Colisée','']],il:'colisee',
+s:[["10:30",null,"Balade du chien dans Prati","Puis il reste à la chambre.",1],
+mv(HOTEL,"Colosseo, Roma",[['transit',"Métro A Cipro → Termini, puis B → Colosseo · ~30 min"],['driving',"Taxi · ~25 min · ~20 €"],['transit',"Bus (voir trajet) · ~40 min"]]),
+["11:30",'colisee',null,"Créneau réservé 11h30 · 1h15 de visite.",0],
+mv("Colosseo, Roma","Via della Madonna dei Monti 9, Roma",[['walking',"À pied · 8 min"],['driving',"Taxi · 5 min"]]),
+["13:00",'taverna',null,"Déjeuner (réservé). Puis café sur la Piazza della Madonna dei Monti.",0],
+mv("Via della Madonna dei Monti 9, Roma","Foro Romano, Via della Salara Vecchia 5, Roma",[['walking',"À pied · 8 min → entrée Via della Salara Vecchia"],['driving',"Taxi · 5 min"]]),
+["14:30",'forum',null,"Même billet. Dernière entrée 15h30, on sort vers 16h15.",0],
+mv("Foro Romano, Roma","Piazza del Campidoglio, Roma",[['walking',"À pied · 5 min"]]),
+["16:30",'campidoglio',null,"Coucher de soleil sur le Forum depuis la terrasse.",0],
+mv("Piazza del Campidoglio, Roma",HOTEL,[['driving',"Taxi depuis Piazza Venezia · ~20 min · ~18 €"],['transit',"Bus 40 ou 64 de Piazza Venezia → Borgo, puis 15 min à pied"],['transit',"Métro B Colosseo → Termini → A Cipro · ~35 min"]]),
+["18:00",null,"Retour à l'hôtel","Balade du chien, piscine ou sauna du Mama Bath.",1],
+mv(HOTEL,"Romanè, Via Cipro 106, Roma",[['walking',"À pied · 10 min"],['driving',"Taxi · 5 min"]]),
+["20:00",'romane',null,"Dîner (réservé).",null]]},
+{id:'j3',ph:'trastevere',tab:'Dim 27',date:'Dimanche 27 décembre',t:"Puces de Porta Portese et Trastevere",sub:"La journée marché et balade, avec le chien du début à la fin.",chips:[['Avec le chien','dog'],['Marché aux puces','']],il:'puces',
+s:[mv(HOTEL,"Piazza di Porta Portese, Roma",[['driving',"Taxi · ~20 min · ~20 € (le plus simple avec le chien)"],['transit',"Bus 23 depuis Prati jusqu'à Porta Portese · ~35 min"],['transit',"Métro A → Termini, puis tram 8 · ~45 min"]]),
+["11:00",'portaportese',null,"Le marché aux puces. Il ferme vers 14h.",1],
+mv("Piazza di Porta Portese, Roma","Piazza della Gensola, Roma",[['walking',"À pied · 10 min"],['transit',"Tram 8 (Viale Trastevere) · 2 arrêts"],['driving',"Taxi · 5 min"]]),
+["13:15",'gensola',null,"Déjeuner (réservé).",1],
+mv("Piazza della Gensola, Roma","Piazza di Santa Maria in Trastevere, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
+["14:45",'trastevere',null,"Flânerie : Via della Lungaretta, Via della Scala, basilique (l'un après l'autre). En-cas : Supplì Roma.",1],
+mv("Piazza di Santa Maria in Trastevere, Roma","Terrazza del Gianicolo, Roma",[['walking',"À pied · 20 min (ça monte)"],['transit',"Bus 115 qui monte au Gianicolo"],['driving',"Taxi · ~8 min"]]),
+["16:15",'gianicolo',null,"Fontanone puis terrasse. Coucher de soleil vers 16h45.",1],
+mv("Terrazza del Gianicolo, Roma","Piazza di Santa Maria in Trastevere, Roma",[['walking',"À pied · 15 min (descente)"],['transit',"Bus 115"],['driving',"Taxi · ~8 min"]]),
+["17:30",null,"Apéritif à Trastevere","Un spritz en terrasse, avec le chien.",1],
+mv("Piazza di Santa Maria in Trastevere, Roma","Seu Pizza Illuminati, Via Angelo Bargoni 10, Roma",[['walking',"À pied · 12 min"],['transit',"Tram 8 · 3 arrêts"],['driving',"Taxi · 5 min"]]),
+["19:30",'seu',null,"Dîner pizza (réservé).",1],
+mv("Via Angelo Bargoni 10, Roma",HOTEL,[['driving',"Taxi · ~20 min · ~20 €"],['transit',"Tram 8 → Largo Argentina, puis bus 40/64 et marche · ~45 min"]])]},
+{id:'j4',ph:'basilique',tab:'Lun 28',date:'Lundi 28 décembre',t:"Marché Trionfale et Vatican",sub:"Matin au marché avec le chien, après-midi au Vatican, à 15 min de l'hôtel.",chips:[['Matin avec le chien','dog'],['Après-midi sans','nodog'],['Réservation : Vatican','']],il:'musee',
+s:[mv(HOTEL,"Mercato Trionfale, Via Andrea Doria 41, Roma",[['walking',"À pied · ~10 min"],['transit',"Métro A → Cipro, sortie Via Andrea Doria"],['driving',"Taxi · 5 min"]]),
+["11:00",'trionfale',null,"Goûtez et faites vos courses (pecorino, guanciale).",1],
+mv("Mercato Trionfale, Roma","Pizzarium Bonci, Via della Meloria 43, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 3 min (inutile)"]]),
+["12:30",'bonci',null,"Pizza à la part, dehors avec le chien.",1],
+mv("Via della Meloria 43, Roma",HOTEL,[['walking',"À pied · 10 min"],['driving',"Taxi · 5 min"]]),
+["13:15",null,"Le chien rentre à la chambre","Tenue : épaules et genoux couverts.",0],
+mv(HOTEL,"Musei Vaticani, Viale Vaticano, Roma",[['walking',"À pied · 15 min"],['transit',"Métro A → Cipro + 5 min à pied"],['driving',"Taxi · 5 min"]]),
+["14:00",'vatican',null,"Créneau 14h réservé · ~3h.",0],
+mv("Musei Vaticani, Roma","Basilica di San Pietro",[['walking',"À pied · 15 min le long des remparts"],['transit',"Bus 49 / 32 (voir trajet)"],['driving',"Taxi · 5 min"]]),
+["17:15",'basilique',null,"File de sécurité puis la Pietà.",0],
+mv("Piazza San Pietro",HOTEL,[['walking',"À pied · 20 min"],['transit',"10 min à pied → métro Ottaviano → Cipro"],['driving',"Taxi · 8 min"]]),
+["18:30",null,"Retour et balade du chien","",1],
+mv(HOTEL,"Velavevodetto ai Quiriti, Piazza dei Quiriti, Roma",[['walking',"À pied · ~15 min"],['transit',"Métro A Cipro → Ottaviano + 5 min"],['driving',"Taxi · 5 min"]]),
+["20:00",'flavio',null,"Dîner (réservé).",null]]},
+{id:'j5',ph:'pantheon',tab:'Mar 29',date:'Mardi 29 décembre',t:"Centre historique",sub:"Marché, places, Panthéon, Trevi, Espagne, Pincio. Tout se fait à pied, avec le chien.",chips:[['Avec le chien','dog'],['~5 km à pied','']],il:'pantheon',
+s:[mv(HOTEL,"Campo de' Fiori, Roma",[['driving',"Taxi · ~15 min · ~15 €"],['transit',"Bus 40 ou 64 depuis le Borgo · ~30 min"],['walking',"À pied · ~40 min en longeant le Tibre (belle balade)"]]),
+["11:00",'campo',null,"Le marché en plein air (jusqu'à 13h). Option : 5 min de plus pour le Ghetto juif.",1],
+["11:40",'roscioli',null,"Pizza bianca encore chaude, à 2 min.",1],
+mv("Campo de' Fiori, Roma","Piazza Navona, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
+["12:00",'navona',null,"Le marché de Noël, en journée cette fois.",1],
+mv("Piazza Navona, Roma","Pantheon, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 5 min (inutile)"]]),
+["12:30",'pantheon',null,"Visite chacun votre tour (réservé) pendant que l'autre garde le chien.",0],
+["13:15",'armando',null,"Déjeuner (réservé), à 30 m.",null],
+["14:45",'eustachio',null,"Café au comptoir, à 2 min. Ou glace chez Giolitti.",1],
+mv("Sant'Eustachio Il Caffè, Roma","Fontana di Trevi, Roma",[['walking',"À pied · 10 min"],['transit',"Bus (voir trajet)"],['driving',"Taxi · 5 min"]]),
+["15:15",'trevi',null,"De jour cette fois.",1],
+mv("Fontana di Trevi, Roma","Piazza di Spagna, Roma",[['walking',"À pied · 10 min"],['transit',"Métro A Barberini → Spagna (1 arrêt)"],['driving',"Taxi · 5 min"]]),
+["15:45",'espagne',null,"Montez les marches. Via Margutta et Via dei Condotti à côté.",1],
+mv("Trinità dei Monti, Roma","Terrazza del Pincio, Roma",[['walking',"À pied · 15 min par la Viale della Trinità dei Monti"],['driving',"Taxi · 8 min"]]),
+["16:30",'pincio',null,"Coucher de soleil, puis descente vers la Piazza del Popolo.",1],
+mv("Piazza del Popolo, Roma",HOTEL,[['transit',"Métro A Flaminio → Ottaviano · 10 min + 10 min à pied"],['driving',"Taxi · ~15 min · ~15 €"],['walking',"À pied · ~40 min"]]),
+["18:00",null,"Repos à l'hôtel","",1],
+mv(HOTEL,"Da Enzo al 29, Via dei Vascellari 29, Roma",[['driving',"Taxi · ~20 min · ~18 €"],['transit',"Métro A → Termini, puis tram 8 · ~45 min"]]),
+["20:00",'enzo',null,"Dernier dîner (réservé).",null]]},
+{id:'j6',ph:'aventin',tab:'Mer 30',date:'Mercredi 30 décembre',t:"Testaccio et départ",sub:"Selon l'heure de votre vol. Check-out à midi : laissez les bagages à l'hôtel.",chips:[['Avec le chien','dog']],il:'aventin',
+s:[["10:30",null,"Check-out","Bagages à la consigne de l'hôtel.",1],
+mv(HOTEL,"Mercato di Testaccio, Roma",[['driving',"Taxi · ~20 min · ~20 €"],['transit',"Métro A → Termini, puis B → Piramide + 10 min à pied · ~40 min"],['transit',"Bus 23 jusqu'à Testaccio · ~40 min"]]),
+["11:00",'testaccio',null,"Le marché du quartier.",1],
+mv("Mercato di Testaccio, Roma","Felice a Testaccio, Via Mastro Giorgio 29, Roma",[['walking',"À pied · 5 min"],['driving',"Taxi · 3 min (inutile)"]]),
+["12:30",'felice',null,"Cacio e pepe d'adieu (réservé).",null],
+mv("Via Mastro Giorgio 29, Roma","Giardino degli Aranci, Roma",[['walking',"À pied · 15 min (ça monte un peu)"],['driving',"Taxi · 5 min"]]),
+["14:00",'aventin',null,"Jardin des Orangers et trou de serrure.",1],
+mv("Giardino degli Aranci, Roma",HOTEL,[['driving',"Taxi · ~25 min · ~22 €"],['transit',"Métro B Circo Massimo → Termini → A Cipro · ~40 min"]]),
+["",'fco',null,"Soyez à l'aéroport 2h avant le vol.",1],
+mv(HOTEL,"Aeroporto di Roma Fiumicino",[['driving',"Taxi · ~45 min · ~55 €"],['transit',"Métro A → Termini + Leonardo Express · ~1h10"],['transit',"Navette bus SIT depuis le Vatican · ~1h"]])],
+alt:"Vol avant 15h ? Remplacez la journée par une dernière balade dans Prati et un café, puis taxi pour l'aéroport 3h avant le décollage."},
+];
+
+const ALL={...P,...R,...X};
+const WP={"fco": [["fr", "Aéroport_de_Rome-Fiumicino"]], "stpierre": [["fr", "Place_Saint-Pierre"], ["en", "St._Peter's_Square"]], "stange": [["fr", "Château_Saint-Ange"], ["en", "Castel_Sant'Angelo"]], "navona": [["fr", "Piazza_Navona"], ["en", "Piazza_Navona"]], "pantheon": [["fr", "Panthéon_(Rome)"], ["en", "Pantheon,_Rome"]], "trevi": [["fr", "Fontaine_de_Trevi"], ["en", "Trevi_Fountain"]], "colisee": [["fr", "Colisée"], ["en", "Colosseum"]], "monti": [["fr", "Monti_(rione_de_Rome)"], ["en", "Monti_(rione_of_Rome)"]], "forum": [["fr", "Forum_Romain"], ["en", "Roman_Forum"]], "campidoglio": [["fr", "Place_du_Capitole"], ["en", "Piazza_del_Campidoglio"]], "portaportese": [["it", "Porta_Portese"], ["en", "Porta_Portese"]], "trastevere": [["fr", "Trastevere"], ["en", "Trastevere"]], "gianicolo": [["fr", "Janicule"], ["en", "Janiculum"]], "trionfale": [["it", "Mercato_Trionfale"], ["fr", "Trionfale"]], "vatican": [["fr", "Musées_du_Vatican"], ["en", "Vatican_Museums"]], "basilique": [["fr", "Basilique_Saint-Pierre"], ["en", "St._Peter's_Basilica"]], "campo": [["fr", "Campo_de'_Fiori"], ["en", "Campo_de'_Fiori"]], "espagne": [["fr", "Place_d'Espagne"], ["en", "Spanish_Steps"]], "pincio": [["fr", "Pincio"], ["en", "Pincian_Hill"]], "testaccio": [["it", "Mercato_di_Testaccio"], ["fr", "Testaccio"]], "aventin": [["it", "Giardino_degli_Aranci"], ["fr", "Aventin"]], "borghese": [["fr", "Galerie_Borghèse"], ["en", "Galleria_Borghese"]], "villaborghese": [["fr", "Villa_Borghèse"], ["en", "Villa_Borghese_gardens"]], "domus": [["fr", "Domus_aurea"], ["en", "Domus_Aurea"]], "colonna": [["fr", "Palais_Colonna"], ["en", "Palazzo_Colonna"]], "mariamaggiore": [["fr", "Basilique_Sainte-Marie-Majeure"], ["en", "Santa_Maria_Maggiore"]], "latran": [["fr", "Basilique_Saint-Jean-de-Latran"], ["en", "Archbasilica_of_Saint_John_Lateran"]], "caracalla": [["fr", "Thermes_de_Caracalla"], ["en", "Baths_of_Caracalla"]], "appia": [["fr", "Via_Appia"], ["en", "Appian_Way"]], "santange_in": [["fr", "Château_Saint-Ange"], ["en", "Castel_Sant'Angelo"]], "popolo": [["fr", "Piazza_del_Popolo"], ["en", "Piazza_del_Popolo"]], "eataly": [["en", "Eataly"]], "cosimato": [["it", "Piazza_di_San_Cosimato"]], "esquilino": [["it", "Mercato_Esquilino"], ["fr", "Esquilin"]], "q_centro": [["fr", "Centre_historique_de_Rome"], ["en", "Historic_Centre_of_Rome"]], "q_tridente": [["it", "Tridente_(Roma)"], ["fr", "Via_dei_Condotti"]], "q_testaccio": [["fr", "Testaccio"], ["en", "Testaccio"]], "q_prati": [["it", "Prati"], ["en", "Prati"]], "q_ghetto": [["fr", "Ghetto_de_Rome"], ["en", "Roman_Ghetto"]], "q_sanlorenzo": [["it", "San_Lorenzo_(Roma)"], ["en", "San_Lorenzo_(Rome)"]], "q_esquilino": [["it", "Esquilino"], ["en", "Esquilino"]], "q_trieste": [["fr", "Quartier_Coppedè"], ["en", "Coppedè"]], "giolitti": [["it", "Giolitti_(gelateria)"]], "eustachio": [["it", "Sant'Eustachio_Il_Caffè"]]};
+/* ---------- Réservations ---------- */
+const BK=[
+["Colisée + Forum + Palatin","Sam 26 · créneau 11h30 · nominatif","https://ticketing.colosseo.it/","ticketing.colosseo.it"],
+["Musées du Vatican","Lun 28 · créneau 14h","https://tickets.museivaticani.va/","tickets.museivaticani.va"],
+["Panthéon","Mar 29 · vers 12h30 · 7 €","https://www.pantheonroma.com/","pantheonroma.com"],
+["Mama Shelter : déjeuner + dîner du 25","+39 06 9453 8901","https://mamashelter.com/roma/","mamashelter.com"],
+["Hôtel : le chien peut-il rester seul ?","À demander pour le 26 et le 28 après-midi","https://mamashelter.com/roma/","mamashelter.com"],
+["La Taverna dei Fori Imperiali","Sam 26 · 13h · confirmer l'ouverture",maps("La Taverna dei Fori Imperiali Roma"),"Google Maps (tél.)"],
+["Romanè","Sam 26 · 20h",maps("Romanè Via Cipro 106 Roma"),"Google Maps (tél.)"],
+["Osteria La Gensola","Dim 27 · 13h15",maps("Osteria La Gensola Roma"),"Google Maps (tél.)"],
+["Seu Pizza Illuminati","Dim 27 · 19h30",maps("Seu Pizza Illuminati Roma"),"Google Maps (tél.)"],
+["Velavevodetto ai Quiriti","Lun 28 · 20h",maps("Velavevodetto ai Quiriti Roma"),"Google Maps (tél.)"],
+["Armando al Pantheon","Mar 29 · 13h15","https://www.armandoalpantheon.it/","armandoalpantheon.it"],
+["Da Enzo al 29","Mar 29 · 20h","https://www.daenzoal29.com/","daenzoal29.com"],
+["Felice a Testaccio","Mer 30 · 12h30 (si le vol le permet)","https://www.feliceatestaccio.com/","feliceatestaccio.com"],
+];
+
+/* ---------- Rendu ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),ttl=$('#ttl'),back=$('#back');
+$('#days').innerHTML='<a href="#lieux" data-d="lieux">Tout voir</a>'+D.map(d=>`<a href="#${d.id}" data-d="${d.id}">${d.tab}</a>`).join('');
+let lastDay='accueil';
+const dogTag=v=>v===1?'<span class="tag y">chien ✓</span>':v===0?'<span class="tag n">sans chien</span>':'';
+const modeIcon={walking:'',transit:'',taxi:''};
+
+function home(){
+ ttl.textContent='Rome · 25–30 déc.';
+ return `<section class="hero">${ph('gianicolo','vue:#f2a06a',1)}<h1>Rome à Noël</h1><p>Du ven. 25 au mer. 30 décembre · Mama Shelter, Prati · avec le chien</p></section>
+ <div class="alert"><b>À faire avant de partir</b>Réserver le Colisée, le Vatican, le Panthéon et les restos. Prendre une muselière pour le chien (obligatoire dans le métro et le bus). <a href="#reserver"><b style="display:inline">Voir la liste →</b></a></div>
+ <section class="sec"><h2>Les 6 jours</h2><div class="grid">${D.map(d=>`<a class="dayb" href="#${d.id}">${ph(d.ph,d.il)}<div><b>${d.tab} · ${esc(d.t)}</b><small>${d.chips.map(c=>c[0]).join(' · ')}</small></div></a>`).join('')}</div></section>
+ <section class="sec"><h2>Pratique</h2><div class="tiles"><a href="#lieux">Tout voir</a><a href="#reserver">Réservations</a><a href="#infos">Transports</a><a href="#p-hotel">Hôtel</a><a href="#restos">Restos</a><a href="#chien">Le chien</a><a href="#infos-urgence">Urgences</a></div></section>`;
+}
+function stepHTML(x){
+ if(!Array.isArray(x)){
+  const lab={walking:'À pied',transit:'Transport',driving:'Taxi'};
+  return `<div class="move"><div class="bar"></div><div class="opts">${x.o.map((o,i)=>`<div class="opt${i?'':' best'}"><span class="m">${i?'':'Conseillé<br>'}${lab[o[0]]}</span><span>${esc(o[1])}</span><a href="${dir(x.a,x.b,o[0])}">Trajet</a></div>`).join('')}</div></div>`;
+ }
+ const [h,id,title,note,dog]=x;
+ if(id){const p=ALL[id];
+  return `<div class="step"><div class="time">${h}</div><div class="st"><a class="pl" href="#p-${id}">${ph(id,p.i)}<div><b>${esc(p.n)}${dogTag(dog)}${p.book?'<span class="tag r">à réserver</span>':''}</b><small>${esc(p.d)}</small><span class="more">Voir la fiche ›</span></div></a>${note?`<div class="note">${esc(note)}</div>`:''}</div></div>`;}
+ return `<div class="step"><div class="time">${h}</div><div class="st plain"><b>${esc(title)}${dogTag(dog)}</b>${note?`<small>${esc(note)}</small>`:''}</div></div>`;
+}
+function day(d){
+ ttl.textContent=d.date;
+ return `<section class="hero" style="padding-bottom:14px">${ph(d.ph,d.il,1)}</section>
+ <div class="dayhead"><div class="k">${d.date}</div><h1>${esc(d.t)}</h1><p>${esc(d.sub)}</p><div class="chips">${d.chips.map(c=>`<span class="chip ${c[1]}">${c[0]}</span>`).join('')}</div></div>
+ <div class="tl">${d.s.map(stepHTML).join('')}</div>
+ ${d.alt?`<div class="alt"><h3>Variante</h3><p>${esc(d.alt)}</p></div>`:''}
+ ${nextPrev(d)}`;
+}
+function nextPrev(d){const i=D.indexOf(d),p=D[i-1],n=D[i+1];
+ return `<div class="btns" style="padding:16px">${p?`<a class="b-pic" href="#${p.id}">‹ ${p.tab}</a>`:'<span></span>'}${n?`<a class="b-web" href="#${n.id}">${n.tab} ›</a>`:'<a class="b-web" href="#reserver">Réservations ›</a>'}</div>`}
+function place(id){
+ const p=ALL[id];ttl.textContent=p.n;
+ const when=D.flatMap(d=>d.s.filter(x=>Array.isArray(x)&&x[1]===id).map(x=>`<a href="#${d.id}">${d.tab}${x[0]?' · '+x[0]:''}</a>`));
+ return `<article class="place"><div class="ill">${ph(id,p.i,1)}</div><div class="cr" data-cr="${id}"></div><div class="body">
+ <h1>${esc(p.n)}</h1><p class="sub">${esc(p.d)}</p>
+ <div class="btns"><a class="b-map" href="${maps(p.q)}">Google Maps</a>${p.book?`<a class="b-book" href="${p.book}">Réserver</a>`:p.web?`<a class="b-web" href="${p.web}">${esc(p.webl)}</a>`:`<a class="b-web" href="${dir(HOTEL,p.q,'transit')}">Depuis l'hôtel</a>`}<a class="b-pic" href="${pics(p.q.split(',')[0]+' Roma')}">Photos</a><a class="b-pic" href="${dir('',p.q,'walking')}">Y aller à pied</a></div>
+ <h2>C'est quoi ?</h2><p>${esc(p.what)}</p>
+ <h2>Pourquoi y aller</h2><p>${esc(p.why)}</p>
+ <h2>Pratique</h2><div class="facts">${p.f.map(([a,b])=>`<div class="fact"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>
+ ${when.length?`<h2>Dans votre programme</h2><div class="chips">${when.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`:''}
+ </div></article>`;
+}
+let curCat='monument';
+function lieux(){
+ ttl.textContent='Tout voir';
+ const inPlan=id=>D.some(d=>d.s.some(x=>Array.isArray(x)&&x[1]===id));
+ const c=CAT[curCat];
+ const items=curCat==='liste'
+  ? L.map(([n,z,w])=>`<div class="step" style="grid-template-columns:0 minmax(0,1fr)"><div></div><div class="st plain"><b>${esc(n)}</b><small>${esc(z)}${w?' · '+esc(w):''}</small><a class="more" href="${maps(n+' Roma')}">Google Maps (avis, horaires) ›</a></div></div>`).join('')
+  : c.ids.map(id=>{const p=ALL[id];return `<div class="step" style="grid-template-columns:0 minmax(0,1fr)"><div></div><div class="st"><a class="pl" href="#p-${id}">${ph(id,p.i)}<div><b>${esc(p.n)}${inPlan(id)?'<span class="tag y">au programme</span>':''}${p.book?'<span class="tag r">à réserver</span>':''}</b><small>${esc(p.d)}</small></div></a><div class="note">${esc(p.what)}</div></div></div>`}).join('');
+ return `<div class="cats" role="tablist">${Object.entries(CAT).map(([k,v])=>`<button role="tab" aria-selected="${k===curCat}" class="${k===curCat?'on':''}" data-cat="${k}">${v.t}</button>`).join('')}</div>
+ <h2 class="cath">${c.t}</h2><p class="catp">${esc(c.d)}</p><div class="tl">${items}</div>`;
+}
+function load(){try{return JSON.parse(localStorage.getItem('rome-bk')||'{}')}catch(e){return {}}}
+function reserver(){
+ ttl.textContent='Réservations';const st=load();
+ return `<div class="place"><div class="body"><h1>À réserver</h1><p class="sub">Cochez au fur et à mesure (enregistré sur ce téléphone).</p>
+ <ul class="chk">${BK.map((b,i)=>`<li><input type="checkbox" id="bk${i}" ${st['bk'+i]?'checked':''} aria-label="${esc(b[0])}"><label for="bk${i}"><b>${esc(b[0])}</b><small>${esc(b[1])}</small><a href="${b[2]}">${esc(b[3])} ›</a></label></li>`).join('')}</ul></div></div>`;
+}
+function restos(){
+ ttl.textContent='Restos';
+ return `<div class="place"><div class="body"><h1>Les restos</h1><p class="sub">Cuisine romaine typique, pas d'attrape-touristes. Un par repas, dans le quartier du jour.</p></div></div><div class="tl">${Object.keys(R).map(id=>stepHTML(['',id,null,'',null])).join('')}</div>
+ <div class="place"><div class="body"><h2>Quoi commander</h2><p><b>Les 4 pâtes romaines :</b> carbonara (œuf, guanciale, pecorino), cacio e pepe (pecorino, poivre), amatriciana (tomate, guanciale), gricia (guanciale, pecorino).<br><b>Aussi :</b> supplì (croquette de riz frite), carciofi alla giudia (artichaut frit, en saison), saltimbocca, coda alla vaccinara (queue de bœuf), tiramisù, maritozzo (brioche à la crème).<br><b>Repère :</b> le coperto (couvert, 1-3 €) est normal. Le pourboire n'est pas obligatoire.</p></div></div>`;
+}
+function infos(){
+ ttl.textContent='Infos pratiques';
+ return `<div class="place info"><div class="body"><h1>Infos pratiques</h1>
+ <h2>Se déplacer</h2><ul>
+ <li><b>À pied</b> d'abord : le centre se fait très bien en marchant.</li>
+ <li><b>Métro, bus, tram :</b> payez directement avec votre carte bancaire sans contact au portique ou dans le bus (Tap&Go). Ticket BIT 1,50 € valable 100 min. Plafond 8,50 € par jour.</li>
+ <li><b>Votre ligne :</b> métro A, stations Cipro ou Ottaviano. Elle dessert Spagna, Barberini (Trevi), Flaminio (Popolo) et Termini.</li>
+ <li><b>Taxi :</b> taxis blancs officiels uniquement, aux stations ou par appli (FreeNow, itTaxi). Évitez les chauffeurs qui abordent les gens.</li>
+ <li><b>Aéroport :</b> taxi tarif fixe 55 € (centre) ou Leonardo Express 14 € jusqu'à Termini.</li></ul>
+ <h2 id="chien">Le chien</h2><ul>
+ <li><b>Bus et métro :</b> chiens petits et moyens acceptés, avec <b>laisse et muselière</b>, 2 maximum par véhicule. Dans le métro : seulement le premier ou le dernier wagon. Un ticket peut être demandé.</li>
+ <li><b>Interdit :</b> Colisée, Forum, musées du Vatican, Saint-Pierre, Panthéon, églises.</li>
+ <li><b>Parfait pour lui :</b> Villa Borghese / Pincio, Gianicolo, Trastevere, les marchés, l'Aventin.</li>
+ <li><b>Restos :</b> beaucoup acceptent les chiens, surtout en terrasse. Demandez en réservant.</li>
+ <li>Sacs à crottes obligatoires. Prévoyez de l'eau.</li></ul>
+ <h2>Noël à Rome</h2><ul>
+ <li><b>25 déc. :</b> musées et sites fermés, beaucoup de restos fermés le soir.</li>
+ <li><b>26 déc. :</b> férié. Les sites de l'État (Colisée) sont ouverts, le Vatican est fermé.</li>
+ <li><b>Coucher du soleil</b> vers 16h45 : gardez les vues pour cette heure-là.</li></ul>
+ <h2>Pickpockets</h2><ul><li>Métro ligne A, bus 64 et 40, Trevi, Porta Portese, Termini. Sac fermé devant vous, téléphone jamais dans la poche arrière.</li></ul>
+ <h2 id="infos-urgence">Urgences</h2><ul><li><b>112</b> : numéro d'urgence européen (police, ambulance, pompiers).</li><li>Hôtel : +39 06 9453 8901</li><li>Pharmacie : croix verte allumée = ouverte.</li></ul>
+ </div></div>`;
+}
+
+const IMG={};
+async function wpImg(id){
+ if(id in IMG)return IMG[id];
+ IMG[id]=(async()=>{for(const [lang,t] of (WP[id]||[])){try{
+  const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
+  if(!r.ok)continue;const j=await r.json();if(!j.thumbnail)continue;
+  const orig=(j.originalimage||j.thumbnail).source;const file=decodeURIComponent(orig.split('/').pop());
+  if(/\.svg$/i.test(file))continue;
+  return {src:j.thumbnail.source,big:j.thumbnail.source.replace(/\/\d+px-/,'/960px-'),page:`https://${lang}.wikipedia.org/wiki/File:${encodeURIComponent(file)}`,art:`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(t)}`};
+ }catch(e){}}return null})();
+ return IMG[id];
+}
+function hydrate(){
+ document.querySelectorAll('.ph[data-id]').forEach(async el=>{
+  const id=el.dataset.id,im=await wpImg(id);if(!im||!el.isConnected)return;
+  const img=new Image();img.alt=(ALL[id]||{}).n||'';img.loading='lazy';img.decoding='async';
+  img.src=el.dataset.big?im.big:im.src;img.onerror=()=>{if(img.src!==im.src)img.src=im.src};
+  img.onload=()=>{el.innerHTML='';el.appendChild(img);el.classList.add('on')};
+  const cr=document.querySelector(`.cr[data-cr="${id}"]`);
+  if(cr)cr.innerHTML=`<a href="${im.page}">Photo : Wikimedia Commons · auteur et licence ›</a>`;
+  if(el.dataset.big&&el.closest('.ill')){el.addEventListener('click',()=>{location.href=im.page},{once:true});el.style.cursor='pointer'}
+ });
+}
+function render(){
+ const h=(location.hash||'#accueil').slice(1);
+ let html,isDay=false;
+ const d=D.find(x=>x.id===h);
+ if(d){html=day(d);isDay=true;lastDay=h}
+ else if(h.startsWith('p-')&&ALL[h.slice(2)])html=place(h.slice(2));
+ else if(h==='reserver')html=reserver();
+ else if(h==='lieux')html=lieux();
+ else if(h==='restos')html=restos();
+ else if(h==='infos'||h==='chien'||h==='infos-urgence')html=infos();
+ else{html=home();lastDay='accueil'}
+ app.innerHTML=html;hydrate();
+ back.hidden=!(h.startsWith('p-')||h==='reserver'||h==='restos'||h.startsWith('infos')||h==='chien');
+ document.querySelectorAll('#days a').forEach(a=>{const on=a.dataset.d===h;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
+ if(h==='chien'||h==='infos-urgence'){const el=document.getElementById(h);el&&el.scrollIntoView()}else window.scrollTo(0,0);
+}
+back.addEventListener('click',()=>{history.length>1?history.back():(location.hash=lastDay)});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){curCat=b.dataset.cat;app.innerHTML=lieux();hydrate();try{localStorage.setItem('rome-cat',curCat)}catch(_){}}});
+try{const c=localStorage.getItem('rome-cat');if(c&&CAT[c])curCat=c}catch(_){}
+app.addEventListener('change',e=>{if(e.target.matches('.chk input')){const st=load();st[e.target.id]=e.target.checked;try{localStorage.setItem('rome-bk',JSON.stringify(st))}catch(_){}}});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
