@@ -1687,5 +1687,55 @@ class Component extends DCLogic {
 
 DCLogic.mount(Component, document.getElementById('tpl'), document.getElementById('root'), { nameFont: 'Instrument Serif', speed: 1 });
 </script>
+<script>
+/* Alerte e-mail discrète : un mail par visite, envoyé quand le visiteur quitte la page (ou après 10 min).
+   Ouvrir une fois le site avec ?moi à la fin de l'adresse pour ne plus être notifié de ses propres visites. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('moi')) { localStorage.setItem('ic_moi', '1'); return; }
+    if (localStorage.getItem('ic_moi')) return;
+    var ua = navigator.userAgent;
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|linkedinbot|headless|lighthouse/i.test(ua)) return;
+    var key = 'ic_vu_' + location.pathname;
+    if (sessionStorage.getItem(key)) return;
+    var to = (typeof CONTACT_EMAIL !== 'undefined' && CONTACT_EMAIL) || '';
+    if (!to) { var ml = document.querySelector('a[href^="mailto:"]'); if (ml) to = decodeURIComponent(ml.getAttribute('href').slice(7).split('?')[0]); }
+    if (!to) return;
+    var t0 = Date.now(), clicks = [], sent = false;
+    var page = /CV/i.test(location.pathname) ? 'ton CV' : 'ton portfolio';
+    var sys = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'autre';
+    var mobile = /iPhone|iPad|Android|Mobi/i.test(ua);
+    var from = 'lien direct (mail, message, favori…)';
+    try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname) from = h; } } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest && e.target.closest('a,button,[role="button"]');
+      if (!el) return;
+      var txt = (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70);
+      if (txt && clicks.indexOf(txt) < 0 && clicks.length < 20) clicks.push(txt);
+    }, true);
+    var send = function () {
+      if (sent) return; sent = true; sessionStorage.setItem(key, '1');
+      var s = Math.round((Date.now() - t0) / 1000);
+      if (s < 3) return;
+      var dur = s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
+      var data = {
+        _subject: 'Quelqu’un a ouvert ' + page + ' (' + dur + ')',
+        _template: 'table', _captcha: 'false',
+        'Page': page,
+        'Ouvert à': new Date(t0).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
+        'Temps passé': dur,
+        'Appareil': (mobile ? 'téléphone' : 'ordinateur') + ' · ' + sys,
+        'Venu depuis': from,
+        'A cliqué sur': clicks.length ? clicks.join(' · ') : 'rien (a seulement regardé)'
+      };
+      try { fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
+    };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(); });
+    window.addEventListener('pagehide', send);
+    setTimeout(send, 10 * 60 * 1000);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
