@@ -269,7 +269,7 @@ document.addEventListener('click',e=>{if(!ph.contains(e.target))ph.classList.rem
 </script>
 <script>(function(){function f(){var k=Math.min(1,(window.innerWidth-16)/794);document.body.style.zoom=k<1?k:''}window.addEventListener('resize',f);f()})()</script>
 <script>
-/* Alerte e-mail discrète : un mail par visite, envoyé quand le visiteur quitte la page (ou après 10 min).
+/* Alerte e-mail discrète : un mail par visite, envoyé 5 secondes après l'ouverture de la page.
    Ouvrir une fois le site avec ?moi à la fin de l'adresse pour ne plus être notifié de ses propres visites. */
 (function () {
   try {
@@ -298,23 +298,19 @@ document.addEventListener('click',e=>{if(!ph.contains(e.target))ph.classList.rem
     var send = function () {
       if (sent) return; sent = true; sessionStorage.setItem(key, '1');
       var s = Math.round((Date.now() - t0) / 1000);
-      if (s < 3) return;
       var dur = s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
       var data = {
-        _subject: 'Quelqu’un a ouvert ' + page + ' (' + dur + ')',
+        _subject: 'Quelqu’un vient d’ouvrir ' + page,
         _template: 'table', _captcha: 'false',
         'Page': page,
         'Ouvert à': new Date(t0).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }),
-        'Temps passé': dur,
         'Appareil': (mobile ? 'téléphone' : 'ordinateur') + ' · ' + sys,
         'Venu depuis': from,
-        'A cliqué sur': clicks.length ? clicks.join(' · ') : 'rien (a seulement regardé)'
+        'A cliqué sur (5 premières secondes)': clicks.length ? clicks.join(' · ') : 'rien pour l’instant'
       };
       try { fetch('https://formsubmit.co/ajax/' + encodeURIComponent(to), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
     };
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') send(); });
-    window.addEventListener('pagehide', send);
-    setTimeout(send, 10 * 60 * 1000);
+    setTimeout(send, 5000);
   } catch (e) {}
 })();
 </script>
